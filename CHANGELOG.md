@@ -1,3 +1,12 @@
+## 2026-11-29 — Runbook A Step 1 Tools LIVE: Six Items, One-or-Many Playbooks, Firewall Hold
+
+Lucky's Step 1 sequence (Nov 29, 2026) completed: unified playbook filed first, its Slides deck second, then the final tool update, then the samples. The three Step 1 tools in `runbook-a-tools/` now ship the final versions built against the filed unified playbook v3.0.
+
+- **Tool 1 — Artifact Pull Script (`step1_tool_artifact_pull_script.md`):** client email frames six evidence categories (not six physical files); item (f) asks the client to confirm their playbook shape (Combined / Separate / Per-Product / None), carries the access-firewall ask (the Pricing Lead sends the restricted book directly), the CONFIRMED_NONE completion path, and the RED-hold exception when a separate pricing book is missing.
+- **Tool 2 — Artifact Intake Checker (`step1_tool_artifact_intake_checker.py`):** six items with the pricing playbooks as the standalone sixth; one-or-many pull (every playbook file verified and hashed); register classification — a sales-book-only pull fires a FIREWALL HOLD (YELLOW, gate holds RED), a CONFIRMED_NONE file completes the pricing slot in writing; exit codes 0/1/2 for GREEN/YELLOW/RED. Tested on 8 folders (combined, separate, per-product GREEN; sales-only YELLOW hold; sales+CONFIRMED_NONE GREEN; playbook missing YELLOW; price book missing YELLOW with (e) named on its own; CRM screenshot RED).
+- **Tool 3 — Primary Source Gate (`step1_tool_primary_source_gate.html`):** firewall rule in the §2b playbook card plus a new playbook-shape/firewall audit check wired into the gate's pass logic.
+- **Not changed:** no site pages, no prices, no other tools. The Step 1 samples for the separate shape (02i-1 sales book, 02i-2 pricing book) live as Docs in the Website build folder, linked from the Runbook A Simple Checklist.
+
 ## 2026-11-24 — Booking-Page Wording Pass LIVE: 25-Minute Live Deal Red-Flag Teardown Replaces the 60-Minute Phone Call; $5,000 Contracts-Only Option and Introductory Discounts Removed
 
 Lucky's order (Nov 24, 2026, 8:09 PM PT, "website build tasks"): execute the recovered Neon booking-build answer (Answer 3 — Website Pages to Update) and save the file. One-price policy as ruled Nov 24: $6,500 flat, no discounts, no bargaining.
