@@ -46,6 +46,11 @@
   .pb-ledger { margin-top: var(--s-24); }
   .pb-ledger-row { display: grid; grid-template-columns: 1fr auto; gap: var(--s-24); align-items: center; border-top: 1px solid var(--line); padding: var(--s-24) 0; }
   .pb-ledger-row:last-child { border-bottom: 1px solid var(--line); }
+  .pb-viewer-bar { display: flex; gap: var(--s-8); flex-wrap: wrap; margin: var(--s-24) 0 var(--s-16); }
+  .pb-viewer-bar button { font: inherit; font-size: var(--t-14); padding: var(--s-8) var(--s-16); background: var(--frame-bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-btn); cursor: pointer; }
+  .pb-viewer-bar button.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+  .pb-stage { position: relative; width: 100%; padding-top: 56.25%; background: #17181B; border: 1px solid var(--line); }
+  .pb-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .pb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-32); margin-top: var(--s-24); }
   @media (max-width: 720px) {
     .pb-guide, .pb-matrix-head, .pb-row, .pb-cols { grid-template-columns: 1fr; }
@@ -162,6 +167,26 @@
     </div>
   </section>
 
+
+  <section>
+    <div class="wrap">
+      <h2>Slide Through Them Here</h2>
+      <div class="reading">
+        <p>Every deck, right on this page — pick an edition and slide through it. The internal jump links work in the full presentation view (Open Presentation on any deck above); downloads carry them as well.</p>
+      </div>
+      <div class="pb-viewer-bar" role="tablist" aria-label="Choose a deck to view">
+        <button type="button" class="active" data-embed="https://docs.google.com/presentation/d/1zUqxyW5HnBtyEoG4qvlczv07ICKBY8zHC-dIiJ9ynYs/embed?start=false&amp;loop=false" data-cap="Edition I — Presentation Deck · 70 slides">Edition I · Short (70)</button>
+        <button type="button" data-embed="https://docs.google.com/presentation/d/1cszGQSOtblBN-f0Rs_2wklOkEjRbYhX7SIsfundmPBA/embed?start=false&amp;loop=false" data-cap="Edition I — Complete Reference Deck · 426 slides · 1,402 jump links">Edition I · Long (426)</button>
+        <button type="button" data-embed="https://docs.google.com/presentation/d/1rW2k4sTUYbN4l1pQ-U9mIql74NJA6Rb03GzP9Pw2aeM/embed?start=false&amp;loop=false" data-cap="Edition II — Presentation Deck · 53 slides">Edition II · Short (53)</button>
+        <button type="button" data-embed="https://docs.google.com/presentation/d/1y57SZNgOA-XUE1Zg-W0y4PQki41tsu2eiNzjcqh0FPM/embed?start=false&amp;loop=false" data-cap="Edition II — Complete Reference Deck · 206 slides · 469 jump links">Edition II · Long (206)</button>
+      </div>
+      <div class="pb-stage">
+        <iframe id="pb-frame" title="Sample Playbook deck viewer" src="https://docs.google.com/presentation/d/1zUqxyW5HnBtyEoG4qvlczv07ICKBY8zHC-dIiJ9ynYs/embed?start=false&amp;loop=false" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="pb-meta" id="pb-cap" style="margin-top: var(--s-12);">Edition I — Presentation Deck · 70 slides</p>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <h2>Written Manuscripts (Version 4.2)</h2>
@@ -237,5 +262,20 @@
   </div>
 </footer>
 
+<script>
+  (function () {
+    var frame = document.getElementById('pb-frame');
+    var cap = document.getElementById('pb-cap');
+    var btns = document.querySelectorAll('.pb-viewer-bar button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        frame.src = b.getAttribute('data-embed');
+        cap.textContent = b.getAttribute('data-cap');
+      });
+    });
+  })();
+</script>
 </body>
 </html>
