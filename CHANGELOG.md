@@ -1,3 +1,10 @@
+## 2026-11-30 — S6-P07 Viewer Added: Slide Through Every Deck On the Page
+
+Lucky's order (Nov 30, 2026, ~9:58 AM PT): the playbooks should be demonstrated as sample playbooks — people see them and slide through them on the page, not just follow links out.
+
+- **S6-P07 + index copy:** new "Slide Through Them Here" section between the Slide Editions matrix and the Written Manuscripts — a four-edition deck picker (Edition I Short 70 / Edition I Long 426 / Edition II Short 53 / Edition II Long 206) over one full-width 16:9 stage; picking an edition swaps the embedded deck and its caption. All four Google Slides embed endpoints verified HTTP 200 before deploy. Open Presentation and Download links unchanged; the full jump-link navigation lives in presentation view and the downloads.
+- **Verification:** Cloudflare deploy 4c3e93ef (worker: true, stage success); live page HTTP 200 with the viewer section and frame present; GitHub mirror synced. CODE-MAP v84.
+
 ## 2026-11-30 — S6-P07 Sample Playbooks Page LIVE: Unified Playbook v4.2 Published in Full (2 Manuscripts + 4 Slide Editions, Long AND Short)
 
 Lucky's unified playbooks round (Nov 30, 2026): both models built both sizes; the Sample Playbooks page presents long AND short on one page. Structure from Neon's page design (2x2 matrix — columns = scale, rows = edition); copy and failure-mode discipline from ChatGPT's design. Editions named I / II publicly, never by producing model. All counts verified by Muse from the built deck files before publishing.
