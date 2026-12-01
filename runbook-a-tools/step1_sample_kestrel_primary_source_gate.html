@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Runbook A — Step 1 Completed Gate: Kestrel Industrial Holdings</title>
+<title>Runbook A — Step 1 Kestrel Sample (6 Items)</title>
 <style>
   :root {
     --ink: #111827;
@@ -19,6 +19,8 @@
     --amber-ink: #92400e;
     --red-bg: #fee2e2;
     --red-ink: #991b1b;
+    --purple-bg: #ede9fe;
+    --purple-ink: #5b21b6;
   }
   * { box-sizing: border-box; }
   body {
@@ -28,7 +30,7 @@
     background: var(--bg);
     line-height: 1.45;
   }
-  .wrap { max-width: 1180px; margin: 20px auto; padding: 0 16px 40px; }
+  .wrap { max-width: 1220px; margin: 20px auto; padding: 0 16px 40px; }
   .topbar {
     background: var(--navy);
     color: #fff;
@@ -42,7 +44,24 @@
   }
   .topbar h1 { margin: 0; font-size: 20px; }
   .topbar p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
-  .pill { background: #16a34a; color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e293b;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  .timer-readout {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    min-width: 72px;
+    text-align: center;
+    color: #38bdf8;
+  }
+  .timer-readout.warn { color: #fbbf24; }
+  .timer-readout.over { color: #f87171; }
   button {
     border: 1px solid var(--line);
     background: #fff;
@@ -54,6 +73,8 @@
     cursor: pointer;
   }
   button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.dark { background: #334155; border-color: #475569; color: #fff; }
+  button:hover { opacity: 0.92; }
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -66,6 +87,10 @@
     font-size: 16px;
     border-bottom: 1px solid #e5e7eb;
     padding-bottom: 8px;
+  }
+  .card.playbook-card {
+    border-left: 4px solid var(--blue);
+    background: #f8fafc;
   }
   .grid {
     display: grid;
@@ -82,7 +107,7 @@
     color: var(--ink);
     background: #fff;
   }
-  textarea { min-height: 62px; resize: vertical; }
+  textarea { min-height: 54px; resize: vertical; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { border: 1px solid #e5e7eb; padding: 8px; text-align: left; vertical-align: top; }
   th { background: #f9fafb; font-size: 12px; color: var(--muted); }
@@ -103,10 +128,16 @@
   .metrics { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
   .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #dcfce7; color: #166534; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-top: 3px; }
+  .badge-req { background: #e0e7ff; color: #3730a3; }
+  .badge-sec { background: var(--amber-bg); color: var(--amber-ink); }
+  .badge-prop { background: var(--purple-bg); color: var(--purple-ink); }
+  .badge-ok { background: var(--green-bg); color: var(--green-ink); }
+  .small { font-size: 12px; color: var(--muted); }
+  .divider-note { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
   @media print {
     body { background: #fff; }
-    .toolbar, .no-print { display: none !important; }
+    .toolbar, .timer-box button, .no-print { display: none !important; }
     .card { break-inside: avoid; }
   }
 </style>
@@ -115,85 +146,143 @@
 <div class="wrap">
   <div class="topbar">
     <div>
-      <h1>Runbook A — Step 1 Sample: Kestrel Industrial Holdings (Primary-Source Gate)</h1>
-      <p>Slot #1 in Validation Mode | Completed 10-Minute Primary-Source Check before Step 2 Focused History</p>
+      <h1>Runbook A — Step 1: Kestrel Sample — Six-Category Intake</h1>
+      <p class="small">Kestrel training sample — aligned to gate v1.1. Five existing Kestrel artifacts are prefilled; the sixth is not supplied in this sample. No real playbook or confirmation has been invented.</p>
+      <p>Rule: Pull all 6 raw artifacts — (a)–(e) plus (f) Pricing Playbooks — BEFORE accepting the AE's story. Item (f) pulls EVERY pricing playbook the company has, in whatever shape it exists: one combined document, the sales playbook and the pricing-team playbook as separate documents, or several per product — both count, because both govern concessions. One proprietary refusal logs a YELLOW gap, not a hard stop.</p>
     </div>
-    <span class="pill">COMPLETED SAMPLE — KESTREL</span>
+    <div class="timer-box">
+      <span class="small" style="color:#cbd5e1;">STEP 1 TIMER</span>
+      <div id="timerReadout" class="timer-readout">10:00</div>
+      <button class="dark" onclick="toggleTimer()" id="timerBtn">Start</button>
+      <button class="dark" onclick="resetTimer()">Reset</button>
+    </div>
   </div>
 
-  <div id="gateBanner" class="gate-banner gate-green">
-    <div id="gateText">GREEN — GATE PASSED: All 5 raw primary-source artifacts verified. Proceed to Step 2 (Focused History).</div>
+  <div id="gateBanner" class="gate-banner gate-red">
+    <div id="gateText">RED — HARD STOP: Pull all 6 raw primary-source artifacts before diagnosing.</div>
     <div class="metrics">
-      <span id="mReceived">Received: 5 / 5</span>
-      <span id="mVerified">Primary-Source Verified: 5 / 5</span>
-      <span id="mQuarantine">AE Quarantine: Complete</span>
+      <span id="mReceived">Received: 0 / 6</span>
+      <span id="mVerified">Primary-Source Verified: 0 / 6</span>
+      <span id="mPlaybook">Playbook (f): Missing</span>
+      <span id="mQuarantine">AE Quarantine: Incomplete</span>
     </div>
   </div>
 
   <div class="card">
     <h2>1. Deal Intake Header</h2>
     <div class="grid">
-      <label class="field">Account Name<input type="text" id="accountName" oninput="recalc()"></label>
-      <label class="field">CRM Opportunity ID<input type="text" id="oppId" oninput="recalc()"></label>
+      <label class="field">Account Name<input type="text" id="accountName" placeholder="e.g., Kestrel Industrial Holdings" oninput="recalc()"></label>
+      <label class="field">CRM Opportunity ID<input type="text" id="oppId" placeholder="e.g., 0068c00000xR9pLQAS" oninput="recalc()"></label>
       <label class="field">Diagnostic Date<input type="date" id="diagDate" oninput="recalc()"></label>
-      <label class="field">Headline Deal Value ($)<input type="text" id="dealValue" oninput="recalc()"></label>
-      <label class="field">Account Executive (AE)<input type="text" id="aeName" oninput="recalc()"></label>
-      <label class="field">Client Diagnostic Lead<input type="text" id="clientLead" oninput="recalc()"></label>
-      <label class="field">Clinician / Facilitator<input type="text" id="clinician" oninput="recalc()"></label>
+      <label class="field">Headline Deal Value ($)<input type="text" id="dealValue" placeholder="e.g., $783,900" oninput="recalc()"></label>
+      <label class="field">Account Executive (AE)<input type="text" id="aeName" placeholder="Name" oninput="recalc()"></label>
+      <label class="field">Client Diagnostic Lead<input type="text" id="clientLead" placeholder="Name / Title" oninput="recalc()"></label>
+      <label class="field">Clinician / Facilitator<input type="text" id="clinician" placeholder="Name" oninput="recalc()"></label>
       <label class="field">Session Mode
         <select id="sessionMode" onchange="recalc()">
           <option value="Slot #1 — Validation Mode">Slot #1 — Validation Mode</option>
           <option value="5-Deal Forensic Diagnostic">5-Deal Forensic Diagnostic</option>
+          <option value="Internal Practice Drill">Internal Practice Drill</option>
         </select>
       </label>
     </div>
   </div>
 
   <div class="card">
-    <h2>2. Verified 5-Artifact Primary-Source Register (Kestrel Industrial Holdings)</h2>
+    <h2>2. Mandatory 6-Artifact Primary-Source Check</h2>
+    <p class="small" style="margin:-4px 0 10px;">For <strong>(e) Standard Price Book and Discount Rules</strong>: if discount policies live outside the price book (different doc, wiki, or intranet), note where they live and bring in that site's export or printout. For <strong>(f) Pricing Playbooks</strong>: complete the standalone provenance card in Section 2b below — one card covers the whole set; list every playbook pulled (sales, pricing-team, per-product).</p>
     <table>
       <thead>
         <tr>
-          <th style="width:17%;">Required Artifact</th>
-          <th style="width:11%;">Status</th>
-          <th style="width:20%;">Exact File Name / Doc ID</th>
-          <th style="width:12%;">Source System</th>
+          <th style="width:18%;">Required Artifact</th>
+          <th style="width:13%;">Status</th>
+          <th style="width:17%;">Exact File Name / Doc ID</th>
+          <th style="width:13%;">Source System / Site</th>
           <th style="width:11%;">Last Modified</th>
-          <th style="width:8%;">Native?</th>
-          <th style="width:21%;">Initial Red Flag Spotted (Fact Only)</th>
+          <th style="width:9%;">Native File?</th>
+          <th style="width:19%;">Initial Red Flag / Gap Note (Fact Only)</th>
         </tr>
       </thead>
       <tbody id="artifactBody"></tbody>
     </table>
   </div>
 
-  <div class="card">
-    <h2>3. AE-Story Quarantine Compliance (Kestrel)</h2>
-    <label class="check-row"><input type="checkbox" id="qPullFirst" onchange="recalc()"> All 5 raw files were opened BEFORE accepting Jordan Reyes's verbal framing.</label>
-    <label class="check-row"><input type="checkbox" id="qNoSummary" onchange="recalc()"> AE forecast slide and CRM v2 PDF attachment were rejected; native v4 quote &amp; raw thread pulled.</label>
-    <label class="check-row"><input type="checkbox" id="qLoggedClaims" onchange="recalc()"> All 4 verbal AE claims are quarantined below for formal forensic testing in Step 4.</label>
+  <div class="card playbook-card">
+    <h2>2b. Artifact (f) Pricing Playbooks — Provenance &amp; Proprietary Opt-Out Card</h2>
+    <p class="small" style="margin:-4px 0 10px;">Item <strong>(f) Pricing Playbooks</strong> is a standalone sixth item, and it is one-or-many: the check passes when the company's pricing playbooks are pulled in whatever shape they exist — one combined document, sales + pricing-team as separate documents, or several per-product playbooks. A playbook never covers for a missing (e) price book + discount rules. A playbook from another site comes in as that site's export or printout (primary); a phone screenshot is <strong>SECONDARY-ONLY</strong>; a proprietary refusal logs a <strong>PROPRIETARY-HELD</strong> gap under YELLOW instead of hard-stopping. <strong>Firewall rule:</strong> first confirm the company's playbook shape (Combined / Separate / Per-Product / None). If the shape is Separate and only the Sales Playbook is in, this gate holds at <strong>RED — HOLD</strong> until the restricted Pricing / Deal Desk Playbook is logged or a written <strong>CONFIRMED_NONE</strong> from the Pricing Lead is filed — never proceed blind to confidential floors. The sub-files are tracked as register slots under this one item: combined = one file; separate = Sales slot + Pricing slot; per-product = one slot per product quoted on the deal.</p>
+    <div class="grid">
+      <label class="field">Where the (f) Pricing Playbooks Live (list each one)
+        <select id="fLocationType" onchange="syncFCardToRow()">
+          <option value="Standalone Playbook File">Standalone Playbook File (PDF / Doc / Sheet)</option>
+          <option value="Separate Doc / SharePoint / Drive">Separate Doc (Drive / SharePoint)</option>
+          <option value="Internal Wiki / Confluence / Intranet">Internal Wiki / Intranet Page</option>
+          <option value="CPQ / Pricing System Portal">CPQ / Pricing System Portal</option>
+          <option value="Not Disclosed (Proprietary)">Not Disclosed (Proprietary)</option>
+        </select>
+      </label>
+      <label class="field">Exact Site / System / Path for (f)
+        <input type="text" id="fLocationDetail" placeholder="e.g., Confluence > Deal Desk > 2026 Pricing Playbook" oninput="syncFCardToRow()">
+      </label>
+      <label class="field">(f) Playbook Version or Effective Date
+        <input type="text" id="fVersionDate" placeholder="e.g., v2.3 / Effective 2026-02-01" oninput="syncFCardToRow()">
+      </label>
+      <label class="field">(f) Evidence Provenance &amp; Handling Path
+        <select id="fEvidenceType" onchange="syncFCardToRow()">
+          <option value="primary_export">Native File / Wiki Export / Site Printout (Primary)</option>
+          <option value="secondary_phone">Phone Screenshot of Playbook Page (SECONDARY-ONLY)</option>
+          <option value="screen_shown">Shown on Screen / Read Aloud Only (Quarantined)</option>
+          <option value="proprietary_held">PROPRIETARY-HELD Refusal (Logged Gap — Go On)</option>
+        </select>
+      </label>
+    </div>
+    <div id="fStatusPill" style="margin-top:8px;"></div>
 
-    <h3 style="font-size:14px; margin:14px 0 8px;">Quarantined Verbal Claims Log</h3>
+    <div class="divider-note">
+      <div class="grid">
+        <label class="field">(e) Separate Discount Rules / Policies Location (If Outside Price Book)
+          <input type="text" id="eSeparateLocation" placeholder="Leave blank if inside Price Book; else list doc, wiki, or intranet URL" oninput="recalc()">
+        </label>
+        <label class="field">(e) Separate Policies Version / Date (If Separate)
+          <input type="text" id="eSeparateVersion" placeholder="e.g., Policy v2026.2 / 2026-02-01" oninput="recalc()">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. AE-Story &amp; Screen-Shown Rule Quarantine Compliance</h2>
+    <label class="check-row"><input type="checkbox" id="qPullFirst" onchange="recalc()"> All available raw files were opened BEFORE letting the AE narrate the deal backstory.</label>
+    <label class="check-row"><input type="checkbox" id="qNoSummary" onchange="recalc()"> Screenshots, slide decks, and verbal paraphrases were rejected as primary proof (any phone photo of a playbook/policy page is marked SECONDARY-ONLY).</label>
+    <label class="check-row"><input type="checkbox" id="qLoggedClaims" onchange="recalc()"> Every verbal AE claim — AND any proprietary playbook or policy rule shown on screen or read aloud — is logged below as UNVERIFIED until backed by a document.</label>
+    <label class="check-row"><input type="checkbox" id="qFirewall" onchange="recalc()"> Playbook shape &amp; restricted-book firewall check: the company's playbook shape is confirmed (Combined / Separate / Per-Product / None); if Separate, BOTH the Sales Playbook and the restricted Pricing / Deal Desk Playbook are logged (restricted file firewalled from Sales distribution), or a written CONFIRMED_NONE is on file.</label>
+
+    <h3 style="font-size:14px; margin:14px 0 8px;">Quarantined Verbal &amp; Screen-Shown Claims Log</h3>
     <table>
       <thead>
         <tr>
           <th style="width:7%;">#</th>
-          <th style="width:45%;">Verbal Claim (AE Jordan Reyes)</th>
-          <th style="width:24%;">Artifact Required to Test Claim</th>
-          <th style="width:24%;">Intake Observation</th>
+          <th style="width:45%;">Verbal Claim or Proprietary Rule Shown on Screen / Read Aloud</th>
+          <th style="width:22%;">Artifact Required to Test Claim</th>
+          <th style="width:18%;">Intake Status</th>
+          <th class="no-print" style="width:8%;">Remove</th>
         </tr>
       </thead>
       <tbody id="claimsBody"></tbody>
     </table>
+    <div class="toolbar no-print">
+      <button onclick="addClaimRow()">+ Add Quarantined Claim</button>
+    </div>
   </div>
 
   <div class="card">
     <h2>4. Step 1 Clinician Sign-Off &amp; Export</h2>
-    <label class="field">Gate Notes &amp; Handoff to Step 2
-      <textarea id="gateNotes"></textarea>
+    <label class="field">Gate Notes / Missing or Proprietary-Held Evidence Action (if Yellow or Red)
+      <textarea id="gateNotes" placeholder="Record exact missing artifacts, separate policy system locations, PROPRIETARY-HELD gap notes, or handoff readiness for Step 2..."></textarea>
     </label>
     <div class="toolbar no-print">
       <button class="primary" onclick="exportJSON()">Save JSON Snapshot</button>
+      <button onclick="document.getElementById('jsonLoader').click()">Load JSON Snapshot</button>
+      <input type="file" id="jsonLoader" accept=".json" style="display:none" onchange="loadJSON(event)">
       <button onclick="exportCSV()">Export CSV Register</button>
       <button onclick="window.print()">Print / Save PDF</button>
     </div>
@@ -201,7 +290,16 @@
 </div>
 
 <script>
-const KESTREL_STATE = {
+const DEFAULT_ARTIFACTS = [
+  { key: "a", label: "(a) CRM Opportunity Record", status: "Missing", file: "", source: "Salesforce / HubSpot", modified: "", native: false, flag: "" },
+  { key: "b", label: "(b) Quote / Pricing Spreadsheet", status: "Missing", file: "", source: "Excel / CPQ Export", modified: "", native: false, flag: "" },
+  { key: "c", label: "(c) Latest Redlined Contract / Order Form", status: "Missing", file: "", source: "Word / PDF Redline", modified: "", native: false, flag: "" },
+  { key: "d", label: "(d) Approval / Slack / Email Thread", status: "Missing", file: "", source: "Slack / Email Export", modified: "", native: false, flag: "" },
+  { key: "e", label: "(e) Standard Price Book and Discount Rules", status: "Missing", file: "", source: "Price Book / Policy Wiki", modified: "", native: false, flag: "" },
+  { key: "f", label: "(f) Pricing Playbooks (all of them)", status: "Missing", file: "", source: "Playbook File / Wiki / Portal", modified: "", native: false, flag: "" }
+];
+
+const INITIAL_STATE = {
   header: {
     accountName: "Kestrel Industrial Holdings, Inc.",
     oppId: "OPP-2026-4819",
@@ -262,9 +360,11 @@ const KESTREL_STATE = {
       modified: "2026-01-01",
       native: true,
       flag: "PB-3.0 (>25% = Tier 4 CFO/Controller), PB-4.1 (75% GM floor), PB-4.3 (verbal approval invalid), PB-5.3 (opt-out prohibited on discounted ramps)."
-    }
+    },
+    { key: "f", label: "(f) Pricing Playbooks (all of them)", status: "Missing", file: "", source: "Not supplied in this Kestrel sample", modified: "", native: false, flag: "Playbook shape and restricted-book firewall are unconfirmed. Do not substitute the price book in (e)." }
   ],
-  quarantine: { qPullFirst: true, qNoSummary: true, qLoggedClaims: true },
+  playbookProvenance: { locationType: "Standalone Playbook File", locationDetail: "Unknown — confirm shape with Pricing Lead", versionDate: "", evidenceType: "primary_export", eSeparateLocation: "", eSeparateVersion: "" },
+  quarantine: { qPullFirst: true, qNoSummary: true, qLoggedClaims: true, qFirewall: false },
   claims: [
     {
       text: "Kestrel's legal team is just slow turning minor redlines over the holiday month.",
@@ -287,104 +387,349 @@ const KESTREL_STATE = {
       status: "Contradicted at Intake"
     }
   ],
-  gateNotes: "GREEN GATE PASSED in 9 minutes. All 5 primary-source files pulled intact with exact timestamps. Immediate visual discrepancies logged across CRM vs Quote v4 vs Redline vs Policy. Four AE verbal claims quarantined for formal disconfirming-evidence testing in Step 4. Proceeding to Step 2 (Focused History)."
+  gateNotes: "RED — HOLD under current six-category rules. Five Kestrel sources are available; no Kestrel pricing playbook or written CONFIRMED_NONE is supplied. Confirm the playbook structure and clear the firewall before Step 2. Existing CRM, quote, redline, approval and policy observations are retained. This is an intentionally incomplete training sample, not a cleared client intake."
 };
+
+let secondsLeft = 600;
+let timerHandle = null;
+
+function formatTime(sec) {
+  const neg = sec < 0;
+  const abs = Math.abs(sec);
+  const m = String(Math.floor(abs / 60)).padStart(2, "0");
+  const s = String(abs % 60).padStart(2, "0");
+  return (neg ? "-" : "") + m + ":" + s;
+}
+
+function updateTimerUI() {
+  const el = document.getElementById("timerReadout");
+  el.textContent = formatTime(secondsLeft);
+  el.className = "timer-readout" + (secondsLeft <= 0 ? " over" : secondsLeft <= 120 ? " warn" : "");
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("timerBtn");
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = "Resume";
+  } else {
+    timerHandle = setInterval(() => { secondsLeft -= 1; updateTimerUI(); }, 1000);
+    btn.textContent = "Pause";
+  }
+}
+
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  secondsLeft = 600;
+  document.getElementById("timerBtn").textContent = "Start";
+  updateTimerUI();
+}
 
 function esc(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function render(st) {
-  Object.entries(st.header).forEach(([k, v]) => {
-    const el = document.getElementById(k);
-    if (el) el.value = v;
-  });
-  const ab = document.getElementById("artifactBody");
-  ab.innerHTML = "";
-  st.artifacts.forEach((a, i) => {
+function renderArtifacts(list) {
+  const body = document.getElementById("artifactBody");
+  body.innerHTML = "";
+  list.forEach((a, idx) => {
+    const allowOptOut = (a.key === "e" || a.key === "f");
+    const statusOpts = allowOptOut
+      ? `
+          <option value="Missing" ${a.status==="Missing"?"selected":""}>Missing</option>
+          <option value="SECONDARY-ONLY" ${a.status==="SECONDARY-ONLY"?"selected":""}>SECONDARY-ONLY (Photo)</option>
+          <option value="Received" ${a.status==="Received"?"selected":""}>Received</option>
+          <option value="PROPRIETARY-HELD" ${a.status==="PROPRIETARY-HELD"?"selected":""}>PROPRIETARY-HELD</option>
+        `
+      : `
+          <option value="Missing" ${a.status==="Missing"?"selected":""}>Missing</option>
+          <option value="Partial" ${a.status==="Partial"?"selected":""}>Partial</option>
+          <option value="Received" ${a.status==="Received"?"selected":""}>Received</option>
+        `;
+    const badgeLabel = a.key === "f" ? "STANDALONE 6TH ITEM (OPT-OUT)" : (a.key === "e" ? "REQUIRED (OPT-OUT IF PROP.)" : "REQUIRED");
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><strong>${esc(a.label)}</strong><br><span class="badge">VERIFIED</span></td>
-      <td><select id="art_status_${i}" onchange="recalc()">
-        <option ${a.status==="Missing"?"selected":""}>Missing</option>
-        <option ${a.status==="Partial"?"selected":""}>Partial</option>
-        <option ${a.status==="Received"?"selected":""}>Received</option>
-      </select></td>
-      <td><input type="text" id="art_file_${i}" value="${esc(a.file)}" oninput="recalc()"></td>
-      <td><input type="text" id="art_source_${i}" value="${esc(a.source)}" oninput="recalc()"></td>
-      <td><input type="text" id="art_mod_${i}" value="${esc(a.modified)}" oninput="recalc()"></td>
-      <td style="text-align:center;"><input type="checkbox" id="art_native_${i}" ${a.native?"checked":""} onchange="recalc()"></td>
-      <td><textarea id="art_flag_${i}" oninput="recalc()">${esc(a.flag)}</textarea></td>
+      <td><strong>${esc(a.label)}</strong><br><span class="badge badge-req">${badgeLabel}</span></td>
+      <td><select id="art_status_${idx}" onchange="syncRowToFCard(${idx})">${statusOpts}</select></td>
+      <td><input type="text" id="art_file_${idx}" value="${esc(a.file)}" placeholder="${a.key==='f' ? 'Playbook file / export / Proprietary-Held' : 'Exact file name'}" oninput="recalc()"></td>
+      <td><input type="text" id="art_source_${idx}" value="${esc(a.source)}" placeholder="${allowOptOut ? 'File, wiki, or intranet site' : 'System'}" oninput="recalc()"></td>
+      <td><input type="text" id="art_mod_${idx}" value="${esc(a.modified)}" placeholder="YYYY-MM-DD" oninput="recalc()"></td>
+      <td style="text-align:center;"><input type="checkbox" id="art_native_${idx}" ${a.native?"checked":""} onchange="recalc()"></td>
+      <td><textarea id="art_flag_${idx}" placeholder="${allowOptOut ? 'Observed gap, separate site, or quarantined rule' : 'Observed fact only'}" oninput="recalc()">${esc(a.flag)}</textarea></td>
     `;
-    ab.appendChild(tr);
+    body.appendChild(tr);
   });
-  document.getElementById("qPullFirst").checked = st.quarantine.qPullFirst;
-  document.getElementById("qNoSummary").checked = st.quarantine.qNoSummary;
-  document.getElementById("qLoggedClaims").checked = st.quarantine.qLoggedClaims;
+}
 
-  const cb = document.getElementById("claimsBody");
-  cb.innerHTML = "";
-  st.claims.forEach((c, i) => {
+function syncRowToFCard(idx) {
+  if (idx === 4) {
+    const st = document.getElementById("art_status_4").value;
+    if (st === "PROPRIETARY-HELD" || st === "SECONDARY-ONLY") {
+      document.getElementById("art_native_4").checked = false;
+    }
+  }
+  if (idx === 5) {
+    const st = document.getElementById("art_status_5").value;
+    const ev = document.getElementById("fEvidenceType");
+    const nat = document.getElementById("art_native_5");
+    if (st === "PROPRIETARY-HELD") {
+      if (ev.value !== "screen_shown") ev.value = "proprietary_held";
+      nat.checked = false;
+    } else if (st === "SECONDARY-ONLY") {
+      ev.value = "secondary_phone";
+      nat.checked = false;
+    } else if (st === "Received") {
+      ev.value = "primary_export";
+    }
+  }
+  recalc();
+}
+
+function syncFCardToRow() {
+  const ev = document.getElementById("fEvidenceType").value;
+  const stEl = document.getElementById("art_status_5");
+  const natEl = document.getElementById("art_native_5");
+  const locDetail = document.getElementById("fLocationDetail").value.trim();
+  const verDate = document.getElementById("fVersionDate").value.trim();
+  if (locDetail) document.getElementById("art_source_5").value = locDetail;
+  if (verDate) document.getElementById("art_mod_5").value = verDate;
+
+  if (ev === "secondary_phone") {
+    stEl.value = "SECONDARY-ONLY";
+    natEl.checked = false;
+  } else if (ev === "proprietary_held" || ev === "screen_shown") {
+    stEl.value = "PROPRIETARY-HELD";
+    natEl.checked = false;
+  } else if (ev === "primary_export" && (stEl.value === "PROPRIETARY-HELD" || stEl.value === "SECONDARY-ONLY")) {
+    stEl.value = "Received";
+  }
+  recalc();
+}
+
+function renderClaims(claims) {
+  const body = document.getElementById("claimsBody");
+  body.innerHTML = "";
+  claims.forEach((c, idx) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><strong>C-${i+1}</strong></td>
-      <td>${esc(c.text)}</td>
-      <td>${esc(c.target)}</td>
-      <td><strong>${esc(c.status)}</strong></td>
+      <td><strong>C-${idx + 1}</strong></td>
+      <td><input type="text" class="claim-text" value="${esc(c.text)}" placeholder="Quote exact verbal claim or screen-shown playbook/policy rule..."></td>
+      <td><input type="text" class="claim-target" value="${esc(c.target)}" placeholder="Artifact(s) to verify"></td>
+      <td>
+        <select class="claim-status">
+          <option ${c.status==="Quarantined — Unverified"?"selected":""}>Quarantined — Unverified</option>
+          <option ${c.status==="Quarantined — Screen-Shown Policy/Playbook"?"selected":""}>Quarantined — Screen-Shown Policy/Playbook</option>
+          <option ${c.status==="Contradicted at Intake"?"selected":""}>Contradicted at Intake</option>
+          <option ${c.status==="Deferred to Step 4"?"selected":""}>Deferred to Step 4</option>
+        </select>
+      </td>
+      <td class="no-print" style="text-align:center;"><button onclick="removeClaimRow(${idx})">X</button></td>
     `;
-    cb.appendChild(tr);
+    body.appendChild(tr);
   });
-  document.getElementById("gateNotes").value = st.gateNotes;
+}
+
+function addClaimRow() {
+  const state = collectState();
+  state.claims.push({ text: "", target: "", status: "Quarantined — Unverified" });
+  renderClaims(state.claims);
+}
+
+function removeClaimRow(idx) {
+  const state = collectState();
+  state.claims.splice(idx, 1);
+  if (state.claims.length === 0) state.claims.push({ text: "", target: "", status: "Quarantined — Unverified" });
+  renderClaims(state.claims);
+}
+
+function collectState() {
+  const artifacts = DEFAULT_ARTIFACTS.map((a, idx) => ({
+    key: a.key,
+    label: a.label,
+    status: document.getElementById(`art_status_${idx}`).value,
+    file: document.getElementById(`art_file_${idx}`).value,
+    source: document.getElementById(`art_source_${idx}`).value,
+    modified: document.getElementById(`art_mod_${idx}`).value,
+    native: document.getElementById(`art_native_${idx}`).checked,
+    flag: document.getElementById(`art_flag_${idx}`).value
+  }));
+  const claimRows = Array.from(document.querySelectorAll("#claimsBody tr")).map(tr => ({
+    text: tr.querySelector(".claim-text").value,
+    target: tr.querySelector(".claim-target").value,
+    status: tr.querySelector(".claim-status").value
+  }));
+  return {
+    header: {
+      accountName: document.getElementById("accountName").value,
+      oppId: document.getElementById("oppId").value,
+      diagDate: document.getElementById("diagDate").value,
+      dealValue: document.getElementById("dealValue").value,
+      aeName: document.getElementById("aeName").value,
+      clientLead: document.getElementById("clientLead").value,
+      clinician: document.getElementById("clinician").value,
+      sessionMode: document.getElementById("sessionMode").value
+    },
+    artifacts,
+    playbookProvenance: {
+      locationType: document.getElementById("fLocationType").value,
+      locationDetail: document.getElementById("fLocationDetail").value,
+      versionDate: document.getElementById("fVersionDate").value,
+      evidenceType: document.getElementById("fEvidenceType").value,
+      eSeparateLocation: document.getElementById("eSeparateLocation").value,
+      eSeparateVersion: document.getElementById("eSeparateVersion").value
+    },
+    quarantine: {
+      qPullFirst: document.getElementById("qPullFirst").checked,
+      qNoSummary: document.getElementById("qNoSummary").checked,
+      qLoggedClaims: document.getElementById("qLoggedClaims").checked,
+      qFirewall: document.getElementById("qFirewall").checked
+    },
+    claims: claimRows,
+    gateNotes: document.getElementById("gateNotes").value
+  };
+}
+
+function applyState(state) {
+  Object.entries(state.header || {}).forEach(([k, v]) => {
+    const el = document.getElementById(k);
+    if (el) el.value = v || "";
+  });
+  const incoming = state.artifacts || [];
+  const merged = DEFAULT_ARTIFACTS.map((def, idx) => Object.assign({}, def, incoming[idx] || {}));
+  renderArtifacts(merged);
+  const prov = state.playbookProvenance || INITIAL_STATE.playbookProvenance;
+  document.getElementById("fLocationType").value = prov.locationType || "Standalone Playbook File";
+  document.getElementById("fLocationDetail").value = prov.locationDetail || "";
+  document.getElementById("fVersionDate").value = prov.versionDate || "";
+  document.getElementById("fEvidenceType").value = prov.evidenceType || "primary_export";
+  document.getElementById("eSeparateLocation").value = prov.eSeparateLocation || "";
+  document.getElementById("eSeparateVersion").value = prov.eSeparateVersion || "";
+  document.getElementById("qPullFirst").checked = !!(state.quarantine && state.quarantine.qPullFirst);
+  document.getElementById("qNoSummary").checked = !!(state.quarantine && state.quarantine.qNoSummary);
+  document.getElementById("qLoggedClaims").checked = !!(state.quarantine && state.quarantine.qLoggedClaims);
+  document.getElementById("qFirewall").checked = !!(state.quarantine && state.quarantine.qFirewall);
+  renderClaims(state.claims && state.claims.length ? state.claims : INITIAL_STATE.claims);
+  document.getElementById("gateNotes").value = state.gateNotes || "";
   recalc();
 }
 
 function recalc() {
-  let rec = 0, ver = 0;
-  for (let i = 0; i < 5; i++) {
-    const st = document.getElementById(`art_status_${i}`).value;
-    const nat = document.getElementById(`art_native_${i}`).checked;
-    const fn = document.getElementById(`art_file_${i}`).value.trim();
-    if (st === "Received") rec++;
-    if (st === "Received" && nat && fn !== "") ver++;
-  }
-  const qDone = document.getElementById("qPullFirst").checked &&
-                document.getElementById("qNoSummary").checked &&
-                document.getElementById("qLoggedClaims").checked;
-  document.getElementById("mReceived").textContent = `Received: ${rec} / 5`;
-  document.getElementById("mVerified").textContent = `Primary-Source Verified: ${ver} / 5`;
-  document.getElementById("mQuarantine").textContent = `AE Quarantine: ${qDone ? "Complete" : "Incomplete"}`;
-  const b = document.getElementById("gateBanner");
-  const t = document.getElementById("gateText");
-  if (rec === 5 && ver === 5 && qDone) {
-    b.className = "gate-banner gate-green";
-    t.textContent = "GREEN — GATE PASSED: All 5 raw primary-source artifacts verified. Proceed to Step 2 (Focused History).";
+  const st = collectState();
+  const coreAD = st.artifacts.slice(0, 4);
+  const e = st.artifacts[4];
+  const f = st.artifacts[5];
+  const ev = st.playbookProvenance.evidenceType;
+
+  const received = st.artifacts.filter(a => a.status === "Received").length;
+  const verified = st.artifacts.filter((a, idx) => {
+    if (idx === 5) return a.status === "Received" && a.native && ev === "primary_export" && a.file.trim() !== "";
+    return a.status === "Received" && a.native && a.file.trim() !== "";
+  }).length;
+
+  const coreADBad = coreAD.filter(a => a.status === "Partial").length;
+  const propItems = st.artifacts.filter(a => a.status === "PROPRIETARY-HELD");
+  const secItems = st.artifacts.filter(a => a.status === "SECONDARY-ONLY");
+  const fVerified = f.status === "Received" && f.native && ev === "primary_export" && f.file.trim() !== "";
+  const fSecondary = f.status === "SECONDARY-ONLY" || ev === "secondary_phone";
+  const fProprietary = f.status === "PROPRIETARY-HELD" || ev === "proprietary_held" || ev === "screen_shown";
+  const qDone = st.quarantine.qPullFirst && st.quarantine.qNoSummary && st.quarantine.qLoggedClaims && st.quarantine.qFirewall;
+
+  const pill = document.getElementById("fStatusPill");
+  if (fVerified) {
+    pill.innerHTML = '<span class="badge badge-ok">PRIMARY VERIFIED — Playbook File / Wiki Export / Site Printout</span>';
+  } else if (fProprietary) {
+    pill.innerHTML = '<span class="badge badge-prop">PROPRIETARY-HELD — Named Gap Logged (Go on under YELLOW; quarantine screen-shown or read-aloud rules)</span>';
+  } else if (fSecondary) {
+    pill.innerHTML = '<span class="badge badge-sec">SECONDARY-ONLY — Phone Screenshot of Playbook Page (Not Primary Source; pull printout or log gap)</span>';
   } else {
-    b.className = "gate-banner gate-amber";
-    t.textContent = "YELLOW — CHECK REQUIRED: One or more verification flags unchecked.";
+    pill.innerHTML = '<span class="small">Status: Awaiting the (f) Pricing Playbooks — file(s), wiki export/site printout, in whatever shape the company holds them — or PROPRIETARY-HELD flag.</span>';
+  }
+
+  document.getElementById("mReceived").textContent = `Received: ${received} / 6`;
+  document.getElementById("mVerified").textContent = `Primary-Source Verified: ${verified} / 6`;
+  document.getElementById("mPlaybook").textContent = `Playbook (f): ${
+    fVerified ? "Verified" : fProprietary ? "PROPRIETARY-HELD" : fSecondary ? "SECONDARY-ONLY" : f.status
+  }`;
+  document.getElementById("mQuarantine").textContent = `AE Quarantine: ${qDone ? "Complete" : "Incomplete"}`;
+
+  const banner = document.getElementById("gateBanner");
+  const text = document.getElementById("gateText");
+
+  if (received === 6 && verified === 6 && qDone) {
+    banner.className = "gate-banner gate-green";
+    text.textContent = "GREEN — GATE PASSED: All 6 raw primary-source artifacts verified. Proceed to Step 2 (Focused History).";
+  } else if (coreADBad > 0) {
+    banner.className = "gate-banner gate-red";
+    text.textContent = "RED — HARD STOP: Non-native or partial core artifact in (a)–(d). Pull native files before diagnosing.";
+  } else if (!st.quarantine.qFirewall) {
+    banner.className = "gate-banner gate-red";
+    text.textContent = "RED — HARD STOP: Pricing Book Firewall check incomplete — the playbook shape & restricted-book firewall validation is mandatory. Confirm the playbook shape, log BOTH the Sales Playbook and the restricted Pricing / Deal Desk Playbook (or file a written CONFIRMED_NONE), before Step 2.";
+  } else if (received === 5 && verified === 5 && propItems.length === 1 && qDone) {
+    const named = propItems[0].label;
+    banner.className = "gate-banner gate-amber";
+    text.textContent = `YELLOW — PROCEED WITH LOGGED GAP: 5 of 6 artifacts verified; ${named} is PROPRIETARY-HELD and logged as an evidence gap. Quarantine any rule shown on screen or read aloud. Proceed to Step 2.`;
+  } else if (received === 5 && verified === 5 && secItems.length === 1 && qDone) {
+    const named = secItems[0].label;
+    banner.className = "gate-banner gate-amber";
+    text.textContent = `YELLOW — CONDITIONAL HOLD: ${named} screenshot is SECONDARY-ONLY. Request wiki export/site printout or log named gap before Step 2.`;
+  } else if (verified === 5 || (received >= 5 && verified >= 4)) {
+    banner.className = "gate-banner gate-amber";
+    text.textContent = "YELLOW — CONDITIONAL HOLD: One of the six items is missing/unverified or quarantine sign-off is incomplete. Name and log the gap before Step 2.";
+  } else {
+    banner.className = "gate-banner gate-red";
+    text.textContent = "RED — HARD STOP: Insufficient primary-source artifacts (fewer than 5 of 6 verified). Do NOT diagnose from AE story.";
   }
 }
 
-function downloadFile(name, text, mime) {
-  const blob = new Blob([text], { type: mime });
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = name;
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(a.href);
 }
 
 function exportJSON() {
-  downloadFile("kestrel_step1_primary_source_gate.json", JSON.stringify(KESTREL_STATE, null, 2), "application/json");
+  const st = collectState();
+  const slug = (st.header.accountName || "deal").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  downloadFile(`${slug}_step1_primary_source_gate.json`, JSON.stringify(st, null, 2), "application/json");
+}
+
+function loadJSON(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { applyState(JSON.parse(e.target.result)); };
+  reader.readAsText(file);
 }
 
 function exportCSV() {
-  const rows = [["Artifact","Status","File_Name","Source_System","Last_Modified","Native","Initial_Red_Flag"]];
-  KESTREL_STATE.artifacts.forEach(a => rows.push([a.label, a.status, a.file, a.source, a.modified, a.native ? "YES" : "NO", a.flag]));
-  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-  downloadFile("kestrel_step1_artifact_register.csv", csv, "text/csv");
+  const st = collectState();
+  const p = st.playbookProvenance;
+  const rows = [["Artifact", "Status", "File_Name", "Source_System", "Last_Modified", "Native_Primary_Source", "Provenance_Note", "Initial_Red_Flag"]];
+  st.artifacts.forEach(a => {
+    let nativeCol = a.native ? "YES" : "NO";
+    let provNote = a.native ? "NATIVE" : "UNVERIFIED";
+    if (a.key === "e") {
+      if (a.status === "PROPRIETARY-HELD") nativeCol = "PROPRIETARY-HELD";
+      else if (a.status === "SECONDARY-ONLY") nativeCol = "SECONDARY-ONLY";
+      provNote = p.eSeparateLocation ? `Separate Policy Site: ${p.eSeparateLocation}${p.eSeparateVersion ? " | " + p.eSeparateVersion : ""}` : provNote;
+    } else if (a.key === "f") {
+      if (a.status === "PROPRIETARY-HELD") nativeCol = "PROPRIETARY-HELD";
+      else if (a.status === "SECONDARY-ONLY") nativeCol = "SECONDARY-ONLY";
+      provNote = `${p.locationType}${p.locationDetail ? " | " + p.locationDetail : ""}${p.versionDate ? " | " + p.versionDate : ""} | ${p.evidenceType}`;
+    }
+    rows.push([a.label, a.status, a.file, a.source, a.modified, nativeCol, provNote, a.flag]);
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  const slug = (st.header.accountName || "deal").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  downloadFile(`${slug}_step1_artifact_register.csv`, csv, "text/csv");
 }
 
-render(KESTREL_STATE);
+applyState(INITIAL_STATE);
+updateTimerUI();
 </script>
 </body>
 </html>

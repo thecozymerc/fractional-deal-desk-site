@@ -6,7 +6,7 @@
 - **Minutes 25–30:** Synthesize ONLY verified facts into the **60–90 Second UW FCM Problem Representation** and confirm alignment with the client before Step 3.
 
 ## Non-Negotiable Evidence Rule
-Every answer given during the interview is tagged **CLAIMED** until matched to a specific line or cell in the five Step 1 raw artifacts (`a` CRM, `b` Quote Sheet, `c` Redlined Contract, `d` Approval Thread, `e` Price Book & Policy). Anything absent from primary sources is tagged **`UNVERIFIED`**.
+Every answer given during the interview is tagged **CLAIMED** until matched to a specific line or cell in the six Step 1 evidence categories (`a` CRM, `b` Quote Sheet, `c` Redlined Contract, `d` Approval Thread, `e` Price Book & Policy, `f` Pricing Playbooks). Begin Step 2 only after Step 1 permits proceeding; carry forward any named evidence gaps. Anything absent from primary sources is tagged **`UNVERIFIED`**.
 
 ---
 
@@ -68,10 +68,10 @@ Every answer given during the interview is tagged **CLAIMED** until matched to a
 2. **Margin & Unit Economics:** "What is the consolidated gross margin % on the live pricing sheet versus our policy margin floor?"
 3. **Term & Exit Structure:** "Is the contract genuinely non-cancellable for the full term, or does the latest redline include an opt-out, termination for convenience, or seat true-down?"
 4. **Billing & Payment Terms:** "When can we legally invoice, and when does the payment clock start — contract signature or customer acceptance?"
-5. **Written Approvals vs Verbal Support:** "Which approvals required by our written Discount Policy (`Artifact e`) exist in writing on the final P&L, and which are verbal-only or missing?"
+5. **Written Approvals vs Verbal Support:** "Which approvals required by our written Discount Policy (`Artifact e`) and applicable Pricing Playbooks (`Artifact f`) exist in writing on the final P&L, and which are verbal-only or missing?"
 
 ### Block A3 Capture Table
-| Deal Shape Dimension | CRM Record (`Artifact a`) | Quote Sheet (`Artifact b`) | Redlined Contract (`Artifact c`) | Policy Rule (`Artifact e`) | Verification Status |
+| Deal Shape Dimension | CRM Record (`Artifact a`) | Quote Sheet (`Artifact b`) | Redlined Contract (`Artifact c`) | Policy / Playbook Rule (`Artifacts e, f`) | Verification Status |
 |---|---|---|---|---|---|
 | **Headline TCV / Ramp** | | | | | |
 | **Subscription Discount %** | | | | | |
