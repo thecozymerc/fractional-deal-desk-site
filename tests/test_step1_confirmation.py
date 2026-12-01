@@ -37,6 +37,17 @@ class ConfirmationTests(unittest.TestCase):
         p = self.write("confirmed_none_approval.eml", good_email())
         self.assertTrue(checker._confirmed_none_has_content(p))
 
+    def test_published_style_sample_is_valid_in_simulation(self):
+        fixture = Path(__file__).resolve().parent / "fixtures" / "SAMPLE_CONFIRMED_NONE_ExampleCo_Pricing_Lead.eml"
+        self.assertTrue(fixture.exists())
+        self.assertTrue(checker._confirmed_none_has_content(fixture))
+        self.sample_folder()
+        (self.path / "sample_CONFIRMED_NONE_ExampleCo_Pricing_Lead.eml").write_bytes(fixture.read_bytes())
+        rows = checker.audit_folder(self.path)
+        verdict, _ = checker.evaluate_verdict(rows)
+        self.assertEqual(verdict, "GREEN")
+        self.assertEqual(len(rows), 6)
+
     def test_empty_and_whitespace(self):
         for data in ("", "  \n\t"):
             with self.subTest(data=data):
