@@ -147,8 +147,8 @@
   <div class="topbar">
     <div>
       <h1>Runbook A — Step 1: Kestrel Sample — Six-Category Intake</h1>
-      <p class="small">Kestrel training sample — aligned to gate v1.1. Five existing Kestrel artifacts are prefilled; the sixth is not supplied in this sample. No real playbook or confirmation has been invented.</p>
-      <p>Rule: Pull all 6 raw artifacts — (a)–(e) plus (f) Pricing Playbooks — BEFORE accepting the AE's story. Item (f) pulls EVERY pricing playbook the company has, in whatever shape it exists: one combined document, the sales playbook and the pricing-team playbook as separate documents, or several per product — both count, because both govern concessions. One proprietary refusal logs a YELLOW gap, not a hard stop.</p>
+      <p class="small">Current Meridian / Kestrel training case — v7 $783,900, six categories. The green example assumes authorized receipt of both sample books; no real firewall clearance or deal approval is implied. Uncheck the firewall to demonstrate the RED hold.</p>
+      <p>Rule: Pull all 6 raw artifacts — (a)–(e) plus (f) Pricing Playbooks — BEFORE accepting the AE's story. Item (f) pulls EVERY pricing playbook the company has, in whatever shape it exists: one combined document, the sales playbook and the pricing-team playbook as separate documents, or several per product — both count, because both govern concessions. A proprietary gap permits YELLOW only when the mandatory firewall is complete.</p>
     </div>
     <div class="timer-box">
       <span class="small" style="color:#cbd5e1;">STEP 1 TIMER</span>
@@ -168,6 +168,7 @@
     </div>
   </div>
 
+  <div class="card"><h2>Current sample source files</h2><p>Existing Google Drive access controls apply. These are evidence categories, not a requirement for exactly six physical files.</p><ul><li><a href="https://drive.google.com/file/d/18vIrOw7zLdvCbyYe2Xu5QSDjn9iDM269/view" target="_blank" rel="noopener">(a) CRM export</a></li><li><a href="https://drive.google.com/file/d/1tt_vBTzxxY6rW9xUWpRzqIS1fzwQZdei/view" target="_blank" rel="noopener">(b) CPQ v6 quote</a></li><li><a href="https://drive.google.com/file/d/1Ton5dg3Z6jxUoMbNi4_EXAcfgXBVEpyP/view" target="_blank" rel="noopener">(b) v7 pricing sheet</a></li><li><a href="https://drive.google.com/file/d/1ycket2mSsPO8JI2eYfrZDT53Q2Im0oq1/view" target="_blank" rel="noopener">(c) MSA</a></li><li><a href="https://drive.google.com/file/d/1gZnymNL4C_t0NNEnDIcOoCWRR91gl9Ry/view" target="_blank" rel="noopener">(c) Order form</a></li><li><a href="https://drive.google.com/file/d/1AGohHlXpeqiR0jcqAkVdvQzY-YjQMAIu/view" target="_blank" rel="noopener">(d) Approval thread</a></li><li><a href="https://drive.google.com/file/d/1IO66JDsDMzUS1MYBZEpJNGWY5F5uBRJA/view" target="_blank" rel="noopener">(e) Price book</a></li><li><a href="https://drive.google.com/file/d/1RjYFUETnNKY7bDwMNtNkdXuSItASZOh5/view" target="_blank" rel="noopener">(e) Discount policy</a></li><li><a href="https://docs.google.com/document/d/1mkfsV1Lw77rZ8DYDWAA_UP4x_Dxpa3R6sJ_gDmlvCog/edit" target="_blank" rel="noopener">(f) Sales playbook</a></li><li><a href="https://docs.google.com/document/d/1CuZrp37BdGG2nHbxQtLkbb5nlerPG23iakB-_FHArk4/edit" target="_blank" rel="noopener">(f) Restricted pricing playbook (authorized access only)</a></li></ul></div>
   <div class="card">
     <h2>1. Deal Intake Header</h2>
     <div class="grid">
@@ -300,94 +301,110 @@ const DEFAULT_ARTIFACTS = [
 ];
 
 const INITIAL_STATE = {
-  header: {
-    accountName: "Kestrel Industrial Holdings, Inc.",
-    oppId: "OPP-2026-4819",
-    diagDate: "2026-11-25",
-    dealValue: "$240,000 (3-Year Enterprise Ramp)",
-    aeName: "Jordan Reyes (Enterprise AE)",
-    clientLead: "VP Revenue Operations (Client Sponsor)",
-    clinician: "Runbook A Lead Clinician",
-    sessionMode: "Slot #1 — Validation Mode"
+  "header": {
+    "accountName": "Kestrel Industrial Holdings, Inc. (+ Kestrel UK Ltd.)",
+    "oppId": "0068c00000xR9pLQAS",
+    "diagDate": "2026-11-25",
+    "dealValue": "$783,900 (v7 draft, 3-year TCV)",
+    "aeName": "Jordan Mercer (Enterprise AE)",
+    "clientLead": "",
+    "clinician": "Runbook A training sample",
+    "sessionMode": "Slot #1 — Validation Mode"
   },
-  artifacts: [
+  "artifacts": [
     {
-      key: "a",
-      label: "(a) CRM Opportunity Record",
-      status: "Received",
-      file: "step1_sample_kestrel_a_crm_opportunity.csv",
-      source: "Salesforce Native CSV",
-      modified: "2026-11-20",
-      native: true,
-      flag: "CRM logs 20% discount, Net-30, no opt-out, and old v2 quote PDF; Economic Buyer listed as VP Ops Derek Halvorsen."
+      "key": "a",
+      "label": "(a) CRM Opportunity Record",
+      "status": "Received",
+      "file": "step1_01_kestrel_crm_deal_page.pdf",
+      "source": "Salesforce record export",
+      "modified": "2026-11-25",
+      "native": true,
+      "flag": "Sync off Nov 18; manual $351,600 exit ARR; synced v3 $834,200."
     },
     {
-      key: "b",
-      label: "(b) Quote / Pricing Spreadsheet",
-      status: "Received",
-      file: "step1_sample_kestrel_b_pricing_spreadsheet.xlsx",
-      source: "Offline Excel (QT-2026-4819-v4)",
-      modified: "2026-11-03",
-      native: true,
-      flag: "True 28% sub discount, Impl list cell overwritten $30K->$24K, Gross Margin = 70.8% (below 75% floor by $10K), Net-60."
+      "key": "b",
+      "label": "(b) Quote / Pricing Spreadsheet",
+      "status": "Received",
+      "file": "step1_02a_kestrel_live_quote.pdf; step1_02b_kestrel_pricing_sheet.xlsx",
+      "source": "CPQ v6 / offline v7",
+      "modified": "2026-11-23",
+      "native": true,
+      "flag": "v6 $798,400 vs v7 $783,900; displayed 28.1% vs true recurring 39.2% and total 40.4%; billing hardcode +$5,775."
     },
     {
-      key: "c",
-      label: "(c) Latest Redlined Contract / Order Form",
-      status: "Received",
-      file: "step1_sample_kestrel_c_redlined_contract.md",
-      source: "OF-2026-4819-v3-KESTREL-REDLINE",
-      modified: "2026-11-06",
-      native: true,
-      flag: "Returned Nov 6 (19 days ago). Inserts Month-12 penalty-free opt-out, Net-60 post-acceptance, 3x liability cap; signatory is CFO Gregory Cho."
+      "key": "c",
+      "label": "(c) Latest Redlined Contract / Order Form",
+      "status": "Received",
+      "file": "step1_03b_kestrel_edited_contract.docx; step1_03_kestrel_edited_order_form.docx",
+      "source": "MSA LEG-2026-1184 / OF-2026-004812-v5",
+      "modified": "",
+      "native": true,
+      "flag": "Stale order form $806,500; $0 month-12 exit, 20% seat down-sell, Net 90 UAT terms."
     },
     {
-      key: "d",
-      label: "(d) Approval / Slack / Email Thread",
-      status: "Received",
-      file: "step1_sample_kestrel_d_approval_thread.md",
-      source: "Slack #deal-desk-approvals + Email",
-      modified: "2026-11-25",
-      native: true,
-      flag: "Deal Desk put HARD HOLD Nov 9 (16 days unaddressed by AE). Verbal VP nod only; zero Finance margin sign-off. Buyer CFO has NOT approved budget."
+      "key": "d",
+      "label": "(d) Approval / Slack / Email Thread",
+      "status": "Received",
+      "file": "step1_04_kestrel_approval_thread_email_slack.pdf",
+      "source": "SFDC approvals / Slack / Google Vault",
+      "modified": "2026-11-25",
+      "native": true,
+      "flag": "No formal submissions for v4–v7; v7 sent after PS VP hard no; CFO condition cropped from Slack."
     },
     {
-      key: "e",
-      label: "(e) Standard Price Book / Discount Policy",
-      status: "Received",
-      file: "step1_sample_kestrel_e_price_book_policy.md",
-      source: "Commercial Policy v2026.3",
-      modified: "2026-01-01",
-      native: true,
-      flag: "PB-3.0 (>25% = Tier 4 CFO/Controller), PB-4.1 (75% GM floor), PB-4.3 (verbal approval invalid), PB-5.3 (opt-out prohibited on discounted ramps)."
-    },
-    { key: "f", label: "(f) Pricing Playbooks (all of them)", status: "Missing", file: "", source: "Not supplied in this Kestrel sample", modified: "", native: false, flag: "Playbook shape and restricted-book firewall are unconfirmed. Do not substitute the price book in (e)." }
-  ],
-  playbookProvenance: { locationType: "Standalone Playbook File", locationDetail: "Unknown — confirm shape with Pricing Lead", versionDate: "", evidenceType: "primary_export", eSeparateLocation: "", eSeparateVersion: "" },
-  quarantine: { qPullFirst: true, qNoSummary: true, qLoggedClaims: true, qFirewall: false },
-  claims: [
-    {
-      text: "Kestrel's legal team is just slow turning minor redlines over the holiday month.",
-      target: "(c) Redlined Contract + (d) Approval Thread",
-      status: "Contradicted at Intake"
+      "key": "e",
+      "label": "(e) Standard Price Book / Discount Policy",
+      "status": "Received",
+      "file": "step1_05a_meridian_price_book.pdf; step1_05b_meridian_discount_rules.pdf",
+      "source": "POL-REV-2026-01 v2.3",
+      "modified": "",
+      "native": true,
+      "flag": "Meridian policy effective Feb 1 2026; >30% or floor breach requires CFO; effective discounts include all credits and provisioned SKUs."
     },
     {
-      text: "VP Sales Marcus Vance already approved the $240K deal structure.",
-      target: "(d) Approval Thread + (e) Price Book Policy PB-4.3",
-      status: "Contradicted at Intake"
-    },
-    {
-      text: "Derek Halvorsen (VP Ops) is the Economic Buyer and ready to sign this Friday.",
-      target: "(a) CRM + (c) Signature Block + (d) GC Email Nov 6",
-      status: "Contradicted at Intake"
-    },
-    {
-      text: "Pricing is clean and under our standard approval threshold.",
-      target: "(a) CRM vs (b) Quote v4 vs (e) Policy PB-3.0/PB-4.1",
-      status: "Contradicted at Intake"
+      "key": "f",
+      "label": "(f) Pricing Playbooks (all of them)",
+      "status": "Received",
+      "file": "Sample 02i-1 Meridian Sales v2.0; Sample 02i-2 Meridian Pricing & Deal Desk v2.0",
+      "source": "Drive — separate-book training samples",
+      "modified": "",
+      "native": true,
+      "flag": "Both sample books available; restricted pricing book must be supplied directly by its authorized owner."
     }
   ],
-  gateNotes: "RED — HOLD under current six-category rules. Five Kestrel sources are available; no Kestrel pricing playbook or written CONFIRMED_NONE is supplied. Confirm the playbook structure and clear the firewall before Step 2. Existing CRM, quote, redline, approval and policy observations are retained. This is an intentionally incomplete training sample, not a cleared client intake."
+  "playbookProvenance": {
+    "locationType": "Separate Doc / SharePoint / Drive",
+    "locationDetail": "Separate sales and restricted pricing sample books; see source links below",
+    "versionDate": "v2.0 — Nov 29, 2026",
+    "evidenceType": "primary_export",
+    "eSeparateLocation": "Meridian discount rules PDF",
+    "eSeparateVersion": "POL-REV-2026-01 v2.3"
+  },
+  "quarantine": {
+    "qPullFirst": true,
+    "qNoSummary": true,
+    "qLoggedClaims": true,
+    "qFirewall": true
+  },
+  "claims": [
+    {
+      "text": "Legal is the blocker.",
+      "target": "(c) MSA and (d) approval thread",
+      "status": "Contradicted at Intake"
+    },
+    {
+      "text": "VP Sales approved the current quote.",
+      "target": "(d) approval log and (b) v7 spreadsheet",
+      "status": "Contradicted at Intake"
+    },
+    {
+      "text": "The discount is below the CFO threshold.",
+      "target": "(b) pricing sheet, (e) discount rules",
+      "status": "Contradicted at Intake"
+    }
+  ],
+  "gateNotes": "TRAINING ONLY: six evidence categories supplied. For this worked GREEN intake example, assume both sample playbooks were obtained directly from their authorized owners and all four intake checks were performed. This is a simulated sign-off, not evidence of real access authorization or approval of the deal. Uncheck the firewall to demonstrate RED. The underlying deal remains frozen; intake completeness is not deal approval. Canonical opportunity 0068c00000xR9pLQAS, v7 $783,900."
 };
 
 let secondsLeft = 600;
