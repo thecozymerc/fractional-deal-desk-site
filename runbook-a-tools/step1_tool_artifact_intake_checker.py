@@ -190,7 +190,7 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
                 "native_check": "PROPRIETARY-HELD",
                 "audit_note": (
                     f"Named gap logged: client withheld {spec['name']} as proprietary. "
-                    ("Pricing-book firewall must be resolved before proceeding. " if code == "f" else "Proceed under YELLOW path if other 5 items are verified. ")
+                    + ("Pricing-book firewall must be resolved before proceeding. " if code == "f" else "Proceed under YELLOW path if other 5 items are verified. ")
                     + "Any rule shown on screen or read aloud stays quarantined until a document backs it."
                     + loc_note
                 ),
