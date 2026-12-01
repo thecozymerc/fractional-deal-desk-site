@@ -100,5 +100,5 @@ Save pulled artifacts in one read-only folder using these exact prefixes so auto
 - `<deal>_d_approval_thread.<md|pdf|txt>`
 - `<deal>_e_price_book_policy.<md|pdf|docx|html>`
 - `<deal>_f_pricing_playbook.<pdf|docx|xlsx|md|html>` — one file per playbook when the company holds several: `<deal>_f_pricing_playbook_sales.<...>`, `<deal>_f_pricing_playbook_pricing_team.<...>`, `<deal>_f_pricing_playbook_<product>.<...>`
-- If no separate pricing book exists, save the Pricing Lead's written confirmation as `<deal>_f_pricing_playbook_CONFIRMED_NONE.txt` (nonempty text); retain the source message.
+- If no separate pricing book exists, save the Pricing Lead's written confirmation as `<deal>_f_pricing_playbook_CONFIRMED_NONE.<ext>` (nonempty email, PDF, screenshot or other supported document); retain the source message. The checker counts the filed evidence; the human reviewer verifies substance, sender, authority and authenticity.
 - *(Proprietary marker file option if `(f)` is withheld)* `<deal>_f_pricing_playbook_PROPRIETARY_HELD.txt` *(or pass `--f-proprietary` to the Artifact Intake Checker; same option via `--e-proprietary` if separate `(e)` policies are withheld)*
