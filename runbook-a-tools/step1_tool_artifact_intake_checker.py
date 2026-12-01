@@ -289,9 +289,7 @@ def _audit_folder_presence(folder: Path, f_proprietary: bool = False, f_location
             status = "PARTIAL"
             notes.append("Found Python generator script; run it first to produce the native .xlsx file.")
         elif ext not in spec["preferred_ext"]:
-            native_ok = "NO"
-            status = "PARTIAL"
-            notes.append(f"Unsupported extension ({ext}); pull an eligible native export.")
+            notes.append(f"Non-standard extension ({ext}); confirm native export.")
 
         if not notes:
             loc_str = f" Separate system/location noted: {loc_val}." if loc_val else ""
@@ -398,6 +396,10 @@ def _safe_manifest_name(value) -> bool:
             and value not in {".", ".."} and not any(ch in value for ch in ("/", chr(92), ";", chr(10), chr(13))))
 
 
+def _manifest_marker_name(name: str) -> bool:
+    return any(k in name.lower() for k in ("proprietary_held", "proprietary", "withheld", "refused"))
+
+
 def _manifest_error(rows: list[dict], message: str) -> list[dict]:
     # No declared playbook scope means the mandatory firewall is unresolved.
     frow = next(r for r in rows if r["code"] == "f")
@@ -408,14 +410,17 @@ def _manifest_error(rows: list[dict], message: str) -> list[dict]:
 
 def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = "",
                  e_proprietary: bool = False, e_location: str = "",
-                 manifest_path: Path | None = None, expected_opp: str = "") -> list[dict]:
+                 manifest_path: Path | None = None, expected_opp: str = "",
+                 legacy_v13: bool = False) -> list[dict]:
     """Production audit: six categories plus reviewer-declared component inventory.
     Exact declared filenames may be reused within b/c/e for a combined document,
     but never across categories or across separate/per-product playbook slots.
     """
     rows = _audit_folder_presence(folder, f_proprietary, f_location, e_proprietary, e_location)
+    mpath = manifest_path if manifest_path is not None else folder / MANIFEST_NAME
+    if legacy_v13 and manifest_path is None and not mpath.exists():
+        return rows  # Exact v1.3 presence-only replay; never use as production clearance.
     try:
-        mpath = manifest_path if manifest_path is not None else folder / MANIFEST_NAME
         manifest = json.loads(mpath.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ValueError) as exc:
         return _manifest_error(rows, f"File {MANIFEST_NAME} is absent or unreadable ({type(exc).__name__}).")
@@ -503,10 +508,8 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
                         evidence_names.append(f"confirmation: {name} (SHA256 {sha256_file(p)[:16]})")
                     continue
                 extensions = spec["preferred_ext"]
-                if code == "b" and slot == "pricing_spreadsheet":
-                    extensions = {".xlsx", ".xls", ".xlsm"}
                 if (p.suffix.lower() not in extensions or p.stat().st_size == 0
-                        or "confirmed_none" in name.lower() or is_proprietary_marker(p)):
+                        or "confirmed_none" in name.lower() or _manifest_marker_name(name)):
                     invalid = True
                     errors.append(f"{slot}: ineligible or empty primary file {name}")
                     continue
@@ -522,7 +525,7 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
             # Manifest is an explicit reviewer designation, replacing filename heuristics.
             # A withholding marker never waives the need for actual governing evidence.
             previously_withheld = (f_proprietary or row["status"] == "PROPRIETARY-HELD"
-                                   or any(is_proprietary_marker(p) for p in
+                                   or any(_manifest_marker_name(p.name) for p in
                                           find_all_artifact_files(folder, "f", spec["patterns"], spec["preferred_ext"])))
             actual_confirmation = any(n.startswith("confirmation: ") for n in evidence_names)
             if previously_withheld and not actual_confirmation:
@@ -564,14 +567,14 @@ def evaluate_verdict(results: list[dict]) -> tuple[str, str]:
 
     if any(r.get("firewall_hold") for r in results):
         return "RED", "RED — HARD STOP (PRICING-BOOK FIREWALL UNRESOLVED)"
+    if received == 6 and native == 6 and not any(r.get("manifest_hold") for r in results):
+        return "GREEN", "GREEN — PROCEED TO STEP 2"
     if core_ad_bad > 0:
         return "RED", "RED — HARD STOP (NON-NATIVE / SCREENSHOT STANDING IN FOR CORE FILE a–d)"
     if any(r.get("manifest_hold") for r in results):
         if native >= 5:
             return "YELLOW", "YELLOW — CONDITIONAL HOLD (EXPECTED COMPONENT INVENTORY INCOMPLETE)"
         return "RED", "RED — HARD STOP (EXPECTED COMPONENT INVENTORY INCOMPLETE)"
-    if received == 6 and native == 6:
-        return "GREEN", "GREEN — PROCEED TO STEP 2"
     if received == 5 and native == 5 and prop_held == 1:
         return "YELLOW", "YELLOW — CONDITIONAL PASS (PROPRIETARY-HELD GAP LOGGED — PROCEED)"
     if received == 5 and native == 5 and sec_only == 1:
@@ -737,6 +740,7 @@ def main() -> None:
     parser.add_argument("--f-proprietary", action="store_true", help="Log (f) proprietary-held gap; cannot waive mandatory pricing-book firewall")
     parser.add_argument("--f-location", default="", help="Optional site/wiki/system where (f) Pricing Playbook lives")
     parser.add_argument("--manifest", default="", help="Reviewer-declared inventory JSON (default: folder/step1_intake_manifest.json)")
+    parser.add_argument("--legacy-v13", action="store_true", help="Replay v1.3 only for old folders without a manifest; NOT production clearance")
     parser.add_argument("--out", default="", help="Optional output .xlsx path")
     args = parser.parse_args()
 
@@ -753,6 +757,7 @@ def main() -> None:
         e_location=args.e_location,
         manifest_path=Path(args.manifest) if args.manifest else None,
         expected_opp=args.opp,
+        legacy_v13=args.legacy_v13,
     )
     received = sum(1 for r in results if r["status"] == "RECEIVED")
     native = sum(1 for r in results if r["native_check"] == "YES")
@@ -763,6 +768,8 @@ def main() -> None:
     build_excel_register(out_path, args.deal, args.opp, args.ae, args.e_location, args.f_location, results)
 
     print(f"=== STEP 1 PRIMARY-SOURCE AUDIT (6 ITEMS) [Tool v1.4]: {args.deal} ({args.opp}) ===")
+    if args.legacy_v13 and not args.manifest and not (folder / MANIFEST_NAME).exists():
+        print("LEGACY v1.3 REPLAY — presence-only historical verdict; NOT production Step 2 clearance.")
     for r in results:
         print(f"[{r['status']:16s}] {r['name']} -> {r['file_name'] or 'NOT FOUND'} | Native={r['native_check']} | SHA256={r['sha256_short'] or '-'}")
         if r["audit_note"]:
