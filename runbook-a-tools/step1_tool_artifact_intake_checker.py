@@ -369,8 +369,13 @@ def classify_playbook_folder(folder: Path, natives: list[Path]) -> tuple[bool, s
     def is_sales(n: str) -> bool:
         return "sales" in n
     def is_pricing(n: str) -> bool:
-        return ("pricing_team" in n or "pricing-team" in n or "restricted" in n
-                or "deal_desk" in n or "deal-desk" in n)
+        # Explicit combined-book naming is a reviewer designation, not a content claim.
+        # Do not match generic "pricing": a sales_pricing_rules-only file is not
+        # necessarily a restricted/combined governing playbook.
+        combined = re.search(r"(?:^|[_ -])(?:combined|unified)(?:[_ -]|$)", n)
+        sales_pricing_book = re.search(r"(?:^|[_ -])sales[_ -](?:and[_ -])?pricing[_ -]playbook(?:[_. -]|$)", n)
+        return bool(combined or sales_pricing_book or "pricing_team" in n or "pricing-team" in n or "restricted" in n
+                    or "deal_desk" in n or "deal-desk" in n)
     sales_only = (all(is_sales(x.name.lower()) for x in natives)
                   and not any(is_pricing(x.name.lower()) for x in natives)
                   and not confirmed)
