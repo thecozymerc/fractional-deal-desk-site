@@ -2,7 +2,7 @@
 """
 Runbook A — Step 1 Primary-Source Artifact Intake Verifier & Excel Register Builder (6-Item Pull).
 
-Tool version 1.3 — Dec 1, 2026: document presence, not authenticity. The pricing-book firewall is enforced for every item (f) status: proprietary withholding cannot waive it — it clears only with the pricing book or a filed CONFIRMED_NONE.
+Tool version 1.4 (proposed) — reviewer-declared component inventory; document presence, not authenticity. The pricing-book firewall is enforced for every item (f) status: proprietary withholding cannot waive it — it clears only with the pricing book or a filed CONFIRMED_NONE.
 A nonempty designated CONFIRMED_NONE email, document or screenshot counts as filed evidence.
 The reviewer verifies its source and substance; the firewall still holds RED if evidence is missing.
 
@@ -17,7 +17,7 @@ Checks all 6 standalone required artifacts:
       because both govern concessions (what can be given away and who can approve it).
       Companies hold them as one combined document, as separate documents, or as several
       per-product playbooks/runbooks — item (f) pulls all of them, in whatever shape
-      they exist, and passes when at least one native playbook file is verified.
+      they exist. Every reviewer-declared component must be present; one native file alone is not sufficient.
 
 Proprietary opt-out & screenshot handling:
   - Pass --f-proprietary (or drop *_f_*proprietary*.* marker file) to log (f) Pricing Playbook
@@ -35,6 +35,7 @@ Usage:
 
 import argparse
 import hashlib
+import json
 import re
 import sys
 from datetime import datetime, timezone
@@ -166,7 +167,7 @@ def is_proprietary_marker(path: Path) -> bool:
     return False
 
 
-def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = "",
+def _audit_folder_presence(folder: Path, f_proprietary: bool = False, f_location: str = "",
                  e_proprietary: bool = False, e_location: str = "") -> list[dict]:
     results = []
     for spec in ARTIFACT_SPECS:
@@ -288,7 +289,9 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
             status = "PARTIAL"
             notes.append("Found Python generator script; run it first to produce the native .xlsx file.")
         elif ext not in spec["preferred_ext"]:
-            notes.append(f"Non-standard extension ({ext}); confirm native export.")
+            native_ok = "NO"
+            status = "PARTIAL"
+            notes.append(f"Unsupported extension ({ext}); pull an eligible native export.")
 
         if not notes:
             loc_str = f" Separate system/location noted: {loc_val}." if loc_val else ""
@@ -382,6 +385,174 @@ def classify_playbook_folder(folder: Path, natives: list[Path]) -> tuple[bool, s
     return sales_only, confirmed
 
 
+# A declaration describes the expected inventory; the tool checks file presence,
+# not whether the reviewer correctly interpreted a document's contents.
+MANIFEST_NAME = "step1_intake_manifest.json"
+REQUIRED_COMPONENTS = {"b": {"quote", "pricing_spreadsheet"},
+                       "c": {"contract", "order_form"},
+                       "e": {"price_book", "discount_rules"}}
+
+
+def _safe_manifest_name(value) -> bool:
+    return (isinstance(value, str) and bool(value.strip()) and value == value.strip()
+            and value not in {".", ".."} and not any(ch in value for ch in ("/", chr(92), ";", chr(10), chr(13))))
+
+
+def _manifest_error(rows: list[dict], message: str) -> list[dict]:
+    # No declared playbook scope means the mandatory firewall is unresolved.
+    frow = next(r for r in rows if r["code"] == "f")
+    frow["firewall_hold"] = True
+    frow["audit_note"] += " FIREWALL HOLD: MANIFEST HOLD: " + message
+    return rows
+
+
+def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = "",
+                 e_proprietary: bool = False, e_location: str = "",
+                 manifest_path: Path | None = None, expected_opp: str = "") -> list[dict]:
+    """Production audit: six categories plus reviewer-declared component inventory.
+    Exact declared filenames may be reused within b/c/e for a combined document,
+    but never across categories or across separate/per-product playbook slots.
+    """
+    rows = _audit_folder_presence(folder, f_proprietary, f_location, e_proprietary, e_location)
+    try:
+        mpath = manifest_path if manifest_path is not None else folder / MANIFEST_NAME
+        manifest = json.loads(mpath.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        return _manifest_error(rows, f"File {MANIFEST_NAME} is absent or unreadable ({type(exc).__name__}).")
+    if not isinstance(manifest, dict):
+        return _manifest_error(rows, "Manifest must be an object.")
+    reviewer = manifest.get("reviewer")
+    opp = manifest.get("opportunity_id")
+    shape = manifest.get("playbook_shape")
+    components = manifest.get("components")
+    if (not isinstance(reviewer, str) or not reviewer.strip()
+            or not isinstance(opp, str) or not opp.strip()
+            or (expected_opp and expected_opp != "TBD" and opp != expected_opp)
+            or manifest.get("scope_confirmed") is not True
+            or shape not in ("combined", "separate", "per_product")
+            or not isinstance(components, dict)
+            or set(components) != {"b", "c", "e", "f"}):
+        return _manifest_error(rows, "Reviewer, matching opportunity, confirmed scope, playbook shape, and b/c/e/f component maps are mandatory.")
+
+    fmap = components["f"]
+    if not isinstance(fmap, dict):
+        return _manifest_error(rows, "Playbook component map is invalid.")
+    if shape == "combined":
+        required_f = {"combined"}
+    elif shape == "separate":
+        required_f = {"sales", "pricing"} if "pricing" in fmap else {"sales", "confirmation"}
+    else:
+        products = manifest.get("products")
+        if (not isinstance(products, list) or not products
+                or any(not isinstance(p, str) or not p.strip() or p != p.strip() for p in products)
+                or len(set(products)) != len(products)):
+            return _manifest_error(rows, "Per-product scope requires a nonempty unique list of applicable product identifiers.")
+        required_f = {"product:" + p for p in products}
+    if not required_f.issubset(fmap):
+        return _manifest_error(rows, "Playbook map omits required slots: " + ", ".join(sorted(required_f - set(fmap))))
+
+    owners = {}
+    for code in ("b", "c", "e", "f"):
+        mapping = components[code]
+        if not isinstance(mapping, dict):
+            return _manifest_error(rows, f"Component map ({code}) must be an object.")
+        for slot, name in mapping.items():
+            if not isinstance(slot, str) or not slot.strip():
+                return _manifest_error(rows, f"Empty component slot in ({code}).")
+            if code == "e" and slot == "discount_rules" and name is None:
+                continue
+            if not _safe_manifest_name(name):
+                return _manifest_error(rows, f"Invalid exact filename for ({code}) {slot}.")
+            key = name.casefold()
+            if key in owners and owners[key] != code:
+                return _manifest_error(rows, f"One file cannot satisfy different artifact categories: {name}.")
+            owners[key] = code
+    native_fnames = [name.casefold() for slot, name in fmap.items() if slot != "confirmation"]
+    if shape in ("separate", "per_product") and len(native_fnames) != len(set(native_fnames)):
+        return _manifest_error(rows, "Separate/per-product governing playbook slots must refer to distinct files.")
+
+    for code in ("b", "c", "e", "f"):
+        row = next(r for r in rows if r["code"] == code)
+        mapping = components[code]
+        spec = next(s for s in ARTIFACT_SPECS if s["code"] == code)
+        required = required_f if code == "f" else REQUIRED_COMPONENTS[code]
+        errors = []
+        invalid = False
+        withheld_e = False
+        valid_files = {}
+        evidence_names = []
+        if not required.issubset(mapping):
+            errors.append("Missing declared slots: " + ", ".join(sorted(required - set(mapping))))
+        for slot, name in mapping.items():
+            if code == "e" and slot == "discount_rules" and name is None:
+                if e_proprietary and e_location.strip():
+                    withheld_e = True
+                    evidence_names.append("discount_rules: PROPRIETARY-HELD at " + e_location)
+                else:
+                    errors.append("discount_rules: withheld only with --e-proprietary and a named --e-location")
+                continue
+            p = folder / name
+            try:
+                if not p.is_file() or p.is_symlink():
+                    errors.append(f"{slot}: missing file {name}")
+                    continue
+                if code == "f" and slot == "confirmation":
+                    if "confirmed_none" not in name.lower() or not _confirmed_none_has_content(p):
+                        errors.append(f"{slot}: missing/invalid designated CONFIRMED_NONE {name}")
+                    else:
+                        evidence_names.append(f"confirmation: {name} (SHA256 {sha256_file(p)[:16]})")
+                    continue
+                extensions = spec["preferred_ext"]
+                if code == "b" and slot == "pricing_spreadsheet":
+                    extensions = {".xlsx", ".xls", ".xlsm"}
+                if (p.suffix.lower() not in extensions or p.stat().st_size == 0
+                        or "confirmed_none" in name.lower() or is_proprietary_marker(p)):
+                    invalid = True
+                    errors.append(f"{slot}: ineligible or empty primary file {name}")
+                    continue
+                digest = sha256_file(p)[:16]
+                valid_files[name] = (p, digest)
+                evidence_names.append(f"{slot}: {name} (SHA256 {digest})")
+            except OSError:
+                invalid = True
+                errors.append(f"{slot}: unreadable file {name}")
+        if code == "e" and e_proprietary and not withheld_e:
+            errors.append("Proprietary policy flag requires a declared withheld discount_rules slot and named location.")
+        if code == "f":
+            # Manifest is an explicit reviewer designation, replacing filename heuristics.
+            # A withholding marker never waives the need for actual governing evidence.
+            previously_withheld = f_proprietary or row["status"] == "PROPRIETARY-HELD"
+            actual_confirmation = any(n.startswith("confirmation: ") for n in evidence_names)
+            if previously_withheld and not actual_confirmation:
+                errors.append("Proprietary withholding cannot waive firewall; applicable CONFIRMED_NONE required.")
+            if not valid_files:
+                errors.append("No actual governing playbook filed.")
+            row.pop("firewall_hold", None)
+            if errors:
+                row["firewall_hold"] = True
+        else:
+            previously_withheld = False
+
+        items = list(valid_files.values())
+        row.update({
+            "status": ("PARTIAL" if invalid else "MISSING") if errors else
+                      ("PROPRIETARY-HELD" if withheld_e or previously_withheld else "RECEIVED"),
+            "file_name": "; ".join(valid_files),
+            "ext": "; ".join(sorted({p.suffix.lower() for p, _ in items})),
+            "size_bytes": sum(p.stat().st_size for p, _ in items),
+            "modified_utc": datetime.fromtimestamp(max(p.stat().st_mtime for p, _ in items), tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if items else "",
+            "sha256_short": "; ".join(digest for _, digest in items),
+            "native_check": "NO" if errors else ("PROPRIETARY-HELD" if withheld_e or previously_withheld else "YES"),
+            "audit_note": f"Reviewer-declared inventory ({reviewer}, {opp}); " + "; ".join(evidence_names),
+        })
+        if errors:
+            row["manifest_hold"] = True
+            row["audit_note"] += " MANIFEST HOLD: " + "; ".join(errors)
+            if code == "f":
+                row["audit_note"] += " FIREWALL HOLD: governing playbook inventory unresolved."
+    return rows
+
+
 def evaluate_verdict(results: list[dict]) -> tuple[str, str]:
     received = sum(1 for r in results if r["status"] == "RECEIVED")
     native = sum(1 for r in results if r["native_check"] == "YES")
@@ -391,10 +562,14 @@ def evaluate_verdict(results: list[dict]) -> tuple[str, str]:
 
     if any(r.get("firewall_hold") for r in results):
         return "RED", "RED — HARD STOP (PRICING-BOOK FIREWALL UNRESOLVED)"
-    if received == 6 and native == 6:
-        return "GREEN", "GREEN — PROCEED TO STEP 2"
     if core_ad_bad > 0:
         return "RED", "RED — HARD STOP (NON-NATIVE / SCREENSHOT STANDING IN FOR CORE FILE a–d)"
+    if any(r.get("manifest_hold") for r in results):
+        if native >= 5:
+            return "YELLOW", "YELLOW — CONDITIONAL HOLD (EXPECTED COMPONENT INVENTORY INCOMPLETE)"
+        return "RED", "RED — HARD STOP (EXPECTED COMPONENT INVENTORY INCOMPLETE)"
+    if received == 6 and native == 6:
+        return "GREEN", "GREEN — PROCEED TO STEP 2"
     if received == 5 and native == 5 and prop_held == 1:
         return "YELLOW", "YELLOW — CONDITIONAL PASS (PROPRIETARY-HELD GAP LOGGED — PROCEED)"
     if received == 5 and native == 5 and sec_only == 1:
@@ -490,12 +665,13 @@ def build_excel_register(output_path: Path, deal_name: str, opp_id: str, ae_name
         (
             "Step 1 Gate Verdict",
             '=IF(D22>0,"RED — HARD STOP (PRICING-BOOK FIREWALL UNRESOLVED)",'
-            'IF(AND(D16=6,D17=6),"GREEN — PROCEED TO STEP 2",'
             'IF(D20>0,"RED — HARD STOP (NON-NATIVE / SCREENSHOT STANDING IN FOR CORE FILE a–d)",'
+            'IF(COUNTIF(J8:J13,"*MANIFEST HOLD*")>0,IF(D17>=5,"YELLOW — CONDITIONAL HOLD (EXPECTED COMPONENT INVENTORY INCOMPLETE)","RED — HARD STOP (EXPECTED COMPONENT INVENTORY INCOMPLETE)"),'
+            'IF(AND(D16=6,D17=6),"GREEN — PROCEED TO STEP 2",'
             'IF(AND(D16=5,D17=5,D18=1),"YELLOW — CONDITIONAL PASS (PROPRIETARY-HELD GAP LOGGED — PROCEED)",'
             'IF(AND(D16=5,D17=5,D19=1),"YELLOW — CONDITIONAL HOLD (SECONDARY-ONLY SCREENSHOT — PULL PRINTOUT OR LOG GAP)",'
             'IF(AND(D16=5,D17=5),"YELLOW — CONDITIONAL HOLD (1 ITEM MISSING — NAMED GAP LOGGED)",'
-            '"RED — HARD STOP (DO NOT DIAGNOSE ON HEARSAY)"))))))'
+            '"RED — HARD STOP (DO NOT DIAGNOSE ON HEARSAY)")))))))'
         ),
     ]
     for offset, (label, formula) in enumerate(summary_rows):
@@ -558,6 +734,7 @@ def main() -> None:
     parser.add_argument("--e-location", default="", help="Optional site/wiki/system where separate (e) discount policies live")
     parser.add_argument("--f-proprietary", action="store_true", help="Log (f) proprietary-held gap; cannot waive mandatory pricing-book firewall")
     parser.add_argument("--f-location", default="", help="Optional site/wiki/system where (f) Pricing Playbook lives")
+    parser.add_argument("--manifest", default="", help="Reviewer-declared inventory JSON (default: folder/step1_intake_manifest.json)")
     parser.add_argument("--out", default="", help="Optional output .xlsx path")
     args = parser.parse_args()
 
@@ -572,6 +749,8 @@ def main() -> None:
         f_location=args.f_location,
         e_proprietary=args.e_proprietary,
         e_location=args.e_location,
+        manifest_path=Path(args.manifest) if args.manifest else None,
+        expected_opp=args.opp,
     )
     received = sum(1 for r in results if r["status"] == "RECEIVED")
     native = sum(1 for r in results if r["native_check"] == "YES")
@@ -581,7 +760,7 @@ def main() -> None:
     out_path = Path(args.out) if args.out else folder / f"{slug}_step1_intake_register.xlsx"
     build_excel_register(out_path, args.deal, args.opp, args.ae, args.e_location, args.f_location, results)
 
-    print(f"=== STEP 1 PRIMARY-SOURCE AUDIT (6 ITEMS) [Tool v1.3]: {args.deal} ({args.opp}) ===")
+    print(f"=== STEP 1 PRIMARY-SOURCE AUDIT (6 ITEMS) [Tool v1.4]: {args.deal} ({args.opp}) ===")
     for r in results:
         print(f"[{r['status']:16s}] {r['name']} -> {r['file_name'] or 'NOT FOUND'} | Native={r['native_check']} | SHA256={r['sha256_short'] or '-'}")
         if r["audit_note"]:
