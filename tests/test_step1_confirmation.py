@@ -53,9 +53,11 @@ class ConfirmationTests(unittest.TestCase):
         self.assertFalse(checker._confirmed_none_has_content(self.write("confirmed_none.eml", msg.as_bytes())))
 
     def test_bad_email_wrong_subject_matter(self):
-        p = self.write("confirmed_none.eml", good_email().replace(
-            b"no separate pricing playbook exists", b"our pricing playbook requires review"))
-        self.assertFalse(checker._confirmed_none_has_content(p))
+        msg = EmailMessage()
+        msg["From"] = "Morgan Vale <morgan.vale@example.com>"
+        msg["Date"] = "Mon, 30 Nov 2026 14:00:00 -0800"
+        msg.set_content("I am the Pricing Lead. The pricing process is under review; no statement of absence has been made.")
+        self.assertFalse(checker._confirmed_none_has_content(self.write("confirmed_none.eml", msg.as_bytes())))
 
     def test_arbitrary_binary_and_pdf_rejected(self):
         self.assertFalse(checker._confirmed_none_has_content(self.write("confirmed_none.pdf", b"%PDF-1.4 dummy")))
