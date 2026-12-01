@@ -783,11 +783,29 @@ function exportJSON() {
   downloadFile(`${slug}_step1_primary_source_gate.json`, JSON.stringify(st, null, 2), "application/json");
 }
 
+function snapshotForReview(raw) {
+  const state = JSON.parse(raw);
+  if (!state || typeof state !== "object" || Array.isArray(state)) {
+    throw new Error("Expected a saved session object.");
+  }
+  // Preserve receipt history, but never treat a saved attestation as a new review.
+  return {...state, qManifestReceipt:false,
+    quarantine:{...(state.quarantine || {}), qFirewall:false}};
+}
+
 function loadJSON(evt) {
   const file = evt.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = e => { applyState(JSON.parse(e.target.result)); };
+  const failed = () => {
+    invalidateManifestReceipt();
+    alert("Could not load the saved session. Recheck evidence and sign off again.");
+  };
+  reader.onload = e => {
+    try { applyState(snapshotForReview(e.target.result)); }
+    catch (_) { failed(); }
+  };
+  reader.onerror = failed;
   reader.readAsText(file);
 }
 
