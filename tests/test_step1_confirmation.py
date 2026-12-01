@@ -1,5 +1,6 @@
 """Regression checks for Runbook A Step 1 confirmation and intake firewall."""
 import importlib.util
+import json
 import tempfile
 import unittest
 from email.message import EmailMessage
@@ -43,7 +44,7 @@ class ConfirmationTests(unittest.TestCase):
         self.assertTrue(checker._confirmed_none_has_content(fixture))
         self.sample_folder()
         (self.path / "sample_CONFIRMED_NONE_ExampleCo_Pricing_Lead.eml").write_bytes(fixture.read_bytes())
-        rows = checker.audit_folder(self.path)
+        rows = self.legacy_audit(self.path)
         verdict, _ = checker.evaluate_verdict(rows)
         self.assertEqual(verdict, "GREEN")
         self.assertEqual(len(rows), 6)
@@ -87,8 +88,151 @@ class ConfirmationTests(unittest.TestCase):
         self.write("sample_f_sales_playbook.md", "Sales deal playbook")
         return self.path
 
+    def legacy_audit(self, folder, **kwargs):
+        return checker.audit_folder(folder, legacy_v13=True, **kwargs)
+
+    def manifest_fixture(self, shape="combined"):
+        self.sample_folder()
+        (self.path / "sample_f_sales_playbook.md").unlink()
+        manifest = {
+            "reviewer": "Fictional Reviewer", "opportunity_id": "OPP-1",
+            "scope_confirmed": True, "playbook_shape": shape,
+            "components": {
+                "b": {"quote": "sample_b_pricing_spreadsheet.xlsx", "pricing_spreadsheet": "sample_b_pricing_spreadsheet.xlsx"},
+                "c": {"contract": "sample_c_redlined_contract.md", "order_form": "sample_c_redlined_contract.md"},
+                "e": {"price_book": "sample_e_price_book.md", "discount_rules": "sample_e_price_book.md"},
+                "f": {"combined": "sample_f_combined_playbook.md"},
+            },
+        }
+        if shape == "combined":
+            self.write("sample_f_combined_playbook.md", "Fictional combined governing book")
+        elif shape == "separate":
+            manifest["components"]["f"] = {"sales": "sample_f_sales_playbook.md", "pricing": "sample_f_restricted_pricing_playbook.md"}
+            self.write("sample_f_sales_playbook.md", "Sales governing book")
+            self.write("sample_f_restricted_pricing_playbook.md", "Restricted governing book")
+        else:
+            manifest["products"] = ["A", "B", "C", "D"]
+            manifest["components"]["f"] = {f"product:{p}": f"sample_f_{p}_playbook.md" for p in manifest["products"]}
+        self.save_manifest(manifest)
+        return manifest
+
+    def save_manifest(self, manifest):
+        self.write(checker.MANIFEST_NAME, json.dumps(manifest))
+
+    def production(self, **kwargs):
+        return checker.audit_folder(self.path, expected_opp="OPP-1", **kwargs)
+
+    def verdict(self, **kwargs):
+        return checker.evaluate_verdict(self.production(**kwargs))[0]
+
+    def test_manifest_required_for_production_legacy_replay_unchanged(self):
+        self.manifest_fixture()
+        (self.path / checker.MANIFEST_NAME).unlink()
+        self.assertEqual(self.verdict(), "RED")
+        replay = self.legacy_audit(self.path)
+        self.assertEqual(checker.evaluate_verdict(replay)[0], "GREEN")
+        self.assertTrue(all(r["legacy_replay"] for r in replay))
+
+    def test_manifest_four_books_one_present_red_all_present_green(self):
+        m = self.manifest_fixture("per_product")
+        names = list(m["components"]["f"].values())
+        self.write(names[0], "First product book")
+        self.assertEqual(self.verdict(), "RED")
+        for name in names[1:]:
+            self.write(name, "Governing book")
+        rows = self.production()
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "GREEN")
+        self.assertTrue(all(name in rows[-1]["file_name"] for name in names))
+
+    def test_manifest_missing_discount_rules_or_price_book_holds(self):
+        m = self.manifest_fixture()
+        e = m["components"]["e"]
+        e["discount_rules"] = "sample_e_discount_rules.md"
+        self.save_manifest(m)
+        self.assertEqual(self.verdict(), "YELLOW")
+        self.assertIn("sample_e_discount_rules.md", self.production()[4]["audit_note"])
+        self.write(e["discount_rules"], "Separate discount rules")
+        self.assertEqual(self.verdict(), "GREEN")
+        (self.path / e["price_book"]).unlink()
+        self.assertEqual(self.verdict(), "YELLOW")
+
+    def test_manifest_separate_core_files_are_all_listed(self):
+        m = self.manifest_fixture()
+        m["components"]["b"]["quote"] = "sample_b_live_quote.pdf"
+        m["components"]["c"]["order_form"] = "sample_c_order_form.md"
+        self.save_manifest(m)
+        self.assertEqual(self.verdict(), "RED")
+        self.write("sample_b_live_quote.pdf", "Quote export")
+        self.assertEqual(self.verdict(), "YELLOW")
+        self.write("sample_c_order_form.md", "Separate order form")
+        rows = self.production()
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "GREEN")
+        self.assertIn("sample_b_live_quote.pdf", rows[1]["file_name"])
+        self.assertIn("sample_c_order_form.md", rows[2]["file_name"])
+
+    def test_manifest_stale_withholding_flag_real_book_wins(self):
+        self.manifest_fixture("separate")
+        self.assertEqual(self.verdict(f_proprietary=True), "GREEN")
+
+    def test_manifest_confirmation_overrides_marker_not_missing_book(self):
+        m = self.manifest_fixture("separate")
+        (self.path / m["components"]["f"].pop("pricing")).unlink()
+        m["components"]["f"]["confirmation"] = "confirmed_none_approval.eml"
+        self.save_manifest(m)
+        self.write("sample_f_pricing_playbook_PROPRIETARY_HELD.txt", "Withheld")
+        self.assertEqual(self.verdict(), "RED")
+        self.write("confirmed_none_approval.eml", good_email())
+        self.assertEqual(self.verdict(), "GREEN")
+        (self.path / m["components"]["f"]["sales"]).unlink()
+        self.assertEqual(self.verdict(), "RED")
+
+    def test_manifest_double_count_across_categories_is_red(self):
+        m = self.manifest_fixture()
+        m["components"]["f"]["combined"] = m["components"]["e"]["price_book"]
+        self.save_manifest(m)
+        self.assertEqual(self.verdict(), "RED")
+
+    def test_manifest_named_withheld_discount_policy_yellow_only(self):
+        m = self.manifest_fixture()
+        m["components"]["e"]["discount_rules"] = None
+        self.save_manifest(m)
+        self.assertEqual(self.verdict(e_proprietary=True, e_location="Policy wiki"), "YELLOW")
+        self.assertEqual(self.verdict(e_proprietary=True), "YELLOW")
+        self.assertIn("MANIFEST HOLD", self.production(e_proprietary=True)[4]["audit_note"])
+        (self.path / m["components"]["e"]["price_book"]).unlink()
+        self.assertNotIn("CONDITIONAL PASS", checker.evaluate_verdict(self.production(e_proprietary=True,e_location="Policy wiki"))[1])
+
+    def test_manifest_no_scope_or_wrong_opportunity_red(self):
+        m = self.manifest_fixture()
+        m["scope_confirmed"] = False
+        self.save_manifest(m)
+        self.assertEqual(self.verdict(), "RED")
+        m["scope_confirmed"] = True
+        m["opportunity_id"] = "OTHER"
+        self.save_manifest(m)
+        self.assertEqual(self.verdict(), "RED")
+
+    def test_manifest_empty_or_screenshot_governing_evidence_red(self):
+        m = self.manifest_fixture()
+        self.write(m["components"]["f"]["combined"], b"")
+        self.assertEqual(self.verdict(), "RED")
+        m["components"]["f"]["combined"] = "screen.png"
+        self.write("screen.png", b"not native")
+        self.save_manifest(m)
+        self.assertEqual(self.verdict(), "RED")
+
+    def test_manifest_register_preserves_multiple_files_and_hold_formula(self):
+        m = self.manifest_fixture()
+        m["components"]["e"]["discount_rules"] = "sample_e_discount_rules.md"
+        self.save_manifest(m)
+        path = self.path / "register.xlsx"
+        checker.build_excel_register(path,"Fictional","OPP-1","AE","","",self.production())
+        ws = load_workbook(path)["Primary_Source_Gate"]
+        self.assertIn("MANIFEST HOLD", ws["J12"].value)
+        self.assertIn("MANIFEST HOLD", ws["D23"].value)
+
     def test_sales_only_is_red_without_confirmation(self):
-        rows = checker.audit_folder(self.sample_folder())
+        rows = self.legacy_audit(self.sample_folder())
         verdict, _ = checker.evaluate_verdict(rows)
         self.assertEqual(verdict, "RED")
         self.assertTrue(any(r.get("firewall_hold") for r in rows))
@@ -101,7 +245,7 @@ class ConfirmationTests(unittest.TestCase):
                      "deal_f_combined_sales_playbook.md"):
             with self.subTest(name=name):
                 p = self.write(name, "Combined sales and restricted pricing rules")
-                rows = checker.audit_folder(self.path)
+                rows = self.legacy_audit(self.path)
                 self.assertEqual(checker.evaluate_verdict(rows)[0], "GREEN")
                 self.assertFalse(rows[-1].get("firewall_hold"))
                 p.unlink()
@@ -110,14 +254,14 @@ class ConfirmationTests(unittest.TestCase):
         self.sample_folder()
         (self.path / "sample_f_sales_playbook.md").unlink()
         self.write("deal_f_sales_pricing_rules_playbook.md", "Sales-only rules")
-        rows = checker.audit_folder(self.path)
+        rows = self.legacy_audit(self.path)
         self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
         self.assertTrue(rows[-1].get("firewall_hold"))
 
     def test_sales_only_accepts_valid_confirmation(self):
         self.sample_folder()
         self.write("confirmed_none_approval.eml", good_email())
-        rows = checker.audit_folder(self.path)
+        rows = self.legacy_audit(self.path)
         verdict, _ = checker.evaluate_verdict(rows)
         self.assertEqual(verdict, "GREEN")
         self.assertEqual(len(rows), 6)
@@ -133,7 +277,7 @@ class ConfirmationTests(unittest.TestCase):
         ):
             with self.subTest(name=name):
                 p = self.write(name, payload)
-                rows = checker.audit_folder(self.path)
+                rows = self.legacy_audit(self.path)
                 self.assertEqual(checker.evaluate_verdict(rows)[0], "GREEN")
                 self.assertIn("sample_f_sales_playbook.md", rows[-1]["file_name"])
                 p.unlink()
@@ -142,7 +286,7 @@ class ConfirmationTests(unittest.TestCase):
         self.sample_folder()
         (self.path / "sample_f_sales_playbook.md").unlink()
         self.write("deal_f_pricing_playbook_CONFIRMED_NONE.pdf", b"%PDF-1.4 sample")
-        rows = checker.audit_folder(self.path)
+        rows = self.legacy_audit(self.path)
         self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
         self.assertTrue(rows[-1].get("firewall_hold"))
 
@@ -150,11 +294,11 @@ class ConfirmationTests(unittest.TestCase):
         self.sample_folder()
         (self.path / "sample_a_crm_opportunity.csv").unlink()
         self.write("confirmed_none_approval.eml", good_email())
-        verdict, _ = checker.evaluate_verdict(checker.audit_folder(self.path))
+        verdict, _ = checker.evaluate_verdict(self.legacy_audit(self.path))
         self.assertNotEqual(verdict, "GREEN")
 
     def test_sales_only_with_proprietary_flag_is_red(self):
-        rows = checker.audit_folder(self.sample_folder(), f_proprietary=True)
+        rows = self.legacy_audit(self.sample_folder(), f_proprietary=True)
         self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
         self.assertTrue(rows[-1].get("firewall_hold"))
         self.assertIn("FIREWALL HOLD", rows[-1]["audit_note"])
@@ -162,32 +306,32 @@ class ConfirmationTests(unittest.TestCase):
     def test_sales_only_with_proprietary_marker_is_red(self):
         self.sample_folder()
         self.write("sample_f_pricing_playbook_PROPRIETARY_HELD.txt", "Withheld")
-        rows = checker.audit_folder(self.path)
+        rows = self.legacy_audit(self.path)
         self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
         self.assertTrue(rows[-1].get("firewall_hold"))
 
     def test_proprietary_flag_and_blank_confirmation_is_red(self):
         self.sample_folder()
         self.write("confirmed_none.txt", "  ")
-        rows = checker.audit_folder(self.path, f_proprietary=True)
+        rows = self.legacy_audit(self.path, f_proprietary=True)
         self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
 
     def test_confirmation_and_native_book_with_proprietary_flag_is_yellow(self):
         self.sample_folder()
         self.write("confirmed_none_approval.eml", good_email())
-        rows = checker.audit_folder(self.path, f_proprietary=True)
+        rows = self.legacy_audit(self.path, f_proprietary=True)
         self.assertEqual(checker.evaluate_verdict(rows)[0], "YELLOW")
         self.assertFalse(rows[-1].get("firewall_hold"))
 
     def test_policy_only_proprietary_gap_can_be_yellow(self):
         self.sample_folder()
         self.write("sample_f_restricted_pricing_playbook.md", "Restricted book")
-        rows = checker.audit_folder(self.path, e_proprietary=True)
+        rows = self.legacy_audit(self.path, e_proprietary=True)
         self.assertEqual(checker.evaluate_verdict(rows)[0], "YELLOW")
         self.assertFalse(rows[-1].get("firewall_hold"))
 
     def test_excel_proprietary_firewall_is_recorded(self):
-        rows = checker.audit_folder(self.sample_folder(), f_proprietary=True)
+        rows = self.legacy_audit(self.sample_folder(), f_proprietary=True)
         path = self.path / "register.xlsx"
         checker.build_excel_register(path, "Test Deal", "OPP-1", "Test AE", "", "", rows)
         wb = load_workbook(path)
@@ -196,7 +340,7 @@ class ConfirmationTests(unittest.TestCase):
         self.assertIn("D22>0", ws["D23"].value)
 
     def test_excel_register_has_live_firewall_branch(self):
-        rows = checker.audit_folder(self.sample_folder())
+        rows = self.legacy_audit(self.sample_folder())
         path = self.path / "register.xlsx"
         checker.build_excel_register(path, "Test Deal", "OPP-1", "Test AE", "", "", rows)
         wb = load_workbook(path)
