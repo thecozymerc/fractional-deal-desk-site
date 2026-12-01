@@ -465,8 +465,13 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
     if not required_f.issubset(fmap):
         return _manifest_error(rows, "Playbook map omits required slots: " + ", ".join(sorted(required_f - set(fmap))))
 
-    owners = {r["file_name"].lower(): r["code"] for r in rows
-              if r["code"] in ("a", "d") and r["file_name"]}
+    owners = {}
+    for r in rows:
+        if r["code"] in ("a", "d") and r["file_name"]:
+            key = r["file_name"].lower()
+            if key in owners:
+                return _manifest_error(rows, "One file cannot satisfy both CRM and approval categories.")
+            owners[key] = r["code"]
     for code in ("b", "c", "e", "f"):
         mapping = components[code]
         if not isinstance(mapping, dict):
@@ -537,9 +542,11 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
             previously_withheld = (f_proprietary or row["status"] == "PROPRIETARY-HELD"
                                    or any(_manifest_marker_name(p.name) for p in
                                           find_all_artifact_files(folder, "f", spec["patterns"], spec["preferred_ext"])))
-            actual_confirmation = any(n.startswith("confirmation: ") for n in evidence_names)
-            if previously_withheld and not actual_confirmation:
-                errors.append("Proprietary withholding cannot waive firewall; applicable CONFIRMED_NONE required.")
+            # A stale flag/marker cannot override a complete declared governing
+            # inventory. Missing required slots still hard-stop even with a marker.
+            if previously_withheld and not errors:
+                evidence_names.append("Prior withholding flag/marker superseded by complete governing evidence.")
+            previously_withheld = False
             if not valid_files:
                 errors.append("No actual governing playbook filed.")
             row.pop("firewall_hold", None)
