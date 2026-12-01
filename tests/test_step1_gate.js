@@ -30,6 +30,7 @@ function run(options = {}) {
     state.artifacts[5].native = false;
     state.playbookProvenance.evidenceType = "secondary_phone";
   }
+  if (options.oneMissing) {state.artifacts[3].status = "Missing";state.artifacts[3].native = false;state.artifacts[3].file = "";}
   if (options.missing) for (let i = 1; i < 6; i++) {state.artifacts[i].status = "Missing";state.artifacts[i].native = false;}
   const elements = new Map();
   const ctx = {collectState:() => state, document:{getElementById(id) {
@@ -48,6 +49,7 @@ const tests = [
   [{proprietary:true}, /^YELLOW — PROCEED/],
   [{proprietary:true,firewall:false}, /^RED/],
   [{secondary:true}, /^YELLOW — CONDITIONAL HOLD/],
+  [{oneMissing:true}, /^YELLOW — CONDITIONAL HOLD/],
   [{missing:true}, /^RED/],
 ];
 tests.forEach(([state,expected],i) => {
