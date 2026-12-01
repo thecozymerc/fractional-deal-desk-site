@@ -1,0 +1,29 @@
+{
+  "reviewer": "REPLACE WITH REVIEWER NAME",
+  "opportunity_id": "REPLACE WITH ACTUAL OPPORTUNITY ID",
+  "scope_confirmed": false,
+  "playbook_shape": "separate",
+  "components": {
+    "b": {
+      "quote": "example_b_live_quote.pdf",
+      "pricing_spreadsheet": "example_b_pricing_spreadsheet.xlsx"
+    },
+    "c": {
+      "contract": "example_c_redlined_contract.docx",
+      "order_form": "example_c_redlined_order_form.docx"
+    },
+    "e": {
+      "price_book": "example_e_price_book.pdf",
+      "discount_rules": "example_e_discount_rules.pdf"
+    },
+    "f": {
+      "sales": "example_f_sales_playbook.pdf",
+      "pricing": "example_f_pricing_team_playbook.pdf"
+    }
+  },
+  "pull_log": {
+    "received": [],
+    "missing_or_withheld": [],
+    "notes": "Fictional template only; record receipt and missing filenames as you pull. Do not mark scope_confirmed until expected components are confirmed."
+  }
+}
