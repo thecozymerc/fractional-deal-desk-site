@@ -305,10 +305,9 @@
       <select id="extFilter" class="select-input" onchange="applyFilters()" aria-label="Filter by file format">
         <option value="ALL">All File Formats (41)</option>
         <option value="html">.html — Interactive Browser Apps (12)</option>
-        <option value="py">.py — Python / Excel Builders (12)</option>
+        <option value="py">.py — Python / Excel Builders (13)</option>
         <option value="md">.md — Playbooks, Docs &amp; Artifacts (15)</option>
         <option value="csv">.csv — Raw CRM Export (1)</option>
-        <option value="xlsx">.xlsx — Excel Quote (1)</option>
       </select>
       <button type="button" class="f-btn" id="viewToggle" onclick="toggleView()">Switch to Row View</button>
       <button type="button" class="f-btn" onclick="resetFilters()">Reset Filters</button>
@@ -344,7 +343,7 @@
     <div class="step-head">
       <div>
         <h2>Step 1 — Pull Raw Artifacts: Primary-Source Check (10 Min)</h2>
-        <div class="step-sub">Pull all 6 evidence categories BEFORE accepting the AE's story: (a) CRM, (b) quote spreadsheet, (c) redlined contract, (d) approval thread, (e) price book &amp; policy, (f) pricing playbooks. Confirm playbook shape and restricted-book firewall before Step 2.</div>
+        <div class="step-sub">Pull all 5 raw artifacts BEFORE accepting the AE's story: (a) CRM, (b) quote spreadsheet, (c) redlined contract, (d) approval thread, (e) price book &amp; policy.</div>
       </div>
       <span class="step-count" data-step-badge="1">9 Files (3 Tools, 6 Samples)</span>
     </div>
@@ -378,7 +377,7 @@
         </div>
         <div class="item-body">
           <div class="fname">step1_tool_artifact_intake_checker.py</div>
-          <div class="purpose">Reusable Python verifier that audits any deal folder for all 6 evidence categories, computes SHA-256 hashes, flags screenshots/empty files, and builds a formula-driven Excel intake register.</div>
+          <div class="purpose">Reusable Python verifier that audits any deal folder for all 5 raw artifacts, computes SHA-256 hashes, flags screenshots/empty files, and builds a formula-driven Excel intake register.</div>
         </div>
         <div class="open-cue"><span>Open reusable tool</span><span>&rarr;</span></div>
       </a>
@@ -390,7 +389,7 @@
         </div>
         <div class="item-body">
           <div class="fname">step1_sample_kestrel_primary_source_gate.html</div>
-          <div class="purpose">Completed interactive Step 1 Primary-Source Intake Gate filled in for Kestrel Industrial Holdings with five supplied evidence categories, the missing pricing playbook (f), quarantined AE claims, and the mandatory firewall hold.</div>
+          <div class="purpose">Completed interactive Step 1 Primary-Source Intake Gate filled in for Kestrel Industrial Holdings with all 5 verified raw artifacts, quarantined AE claims, and initial red flags.</div>
         </div>
         <div class="open-cue"><span>Open Kestrel sample</span><span>&rarr;</span></div>
       </a>
@@ -406,13 +405,13 @@
         <div class="open-cue"><span>Open Kestrel sample</span><span>&rarr;</span></div>
       </a>
 
-      <a class="item-card is-sample" href="step1_sample_kestrel_b_pricing_spreadsheet.xlsx" target="_blank" rel="noopener" data-step="1" data-type="sample" data-ext="xlsx">
+      <a class="item-card is-sample" href="step1_sample_kestrel_b_pricing_spreadsheet.py" target="_blank" rel="noopener" data-step="1" data-type="sample" data-ext="py">
         <div class="item-meta">
-          <div class="badges"><span class="badge b-step">Step 1</span><span class="badge b-sample">SAMPLE</span><span class="badge b-ext">.xlsx</span></div>
+          <div class="badges"><span class="badge b-step">Step 1</span><span class="badge b-sample">SAMPLE</span><span class="badge b-ext">.py</span></div>
         </div>
         <div class="item-body">
-          <div class="fname">step1_sample_kestrel_b_pricing_spreadsheet.xlsx</div>
-          <div class="purpose">Kestrel Raw Artifact (b): live formula Quote &amp; Margin Sheet ($240K ramp, 28% disc, E13 override, 70.8% GM, Month-12 opt-out).</div>
+          <div class="fname">step1_sample_kestrel_b_pricing_spreadsheet.py</div>
+          <div class="purpose">Kestrel Raw Artifact (b) builder producing step1_sample_kestrel_b_pricing_spreadsheet.xlsx: live formula Quote &amp; Margin Sheet ($240K ramp, 28% disc, E13 override, 70.8% GM, Month-12 opt-out).</div>
         </div>
         <div class="open-cue"><span>Open Kestrel sample</span><span>&rarr;</span></div>
       </a>
