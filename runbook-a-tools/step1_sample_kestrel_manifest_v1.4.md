@@ -47,6 +47,10 @@ The two playbook filenames are proposed export aliases, not existing Drive title
 
 Use isolated copies for negative tests. The manifest does not resolve Kestrel's pricing or contract inconsistencies. The underlying deal remains frozen pending its separate diagnosis and approvals.
 
+## Source-function regression evidence (Dec 1, 2026)
+
+Executed the actual `checkManifest()` and `recalc()` functions fetched from PR #18 head `e0125ff26b574dd20b9736782cb657d1345d8dee` with the saved sample inventory, simulated receipt lists and a mocked DOM. Six of six expected color verdicts matched: complete GREEN; discount missing YELLOW HOLD; MSA missing YELLOW HOLD; restricted missing RED; restricted missing plus unrelated confirmation RED; no manifest RED. This was not a real browser session or a local-byte Python / Google Sheets acceptance run. Snapshot-import coverage is from PR #18 CI, not this sample-specific run. All ten linked Drive sources were readable; no restricted book content was copied into this PR.
+
 ## Release checklist
 
 After owner merge of PR #18, independently verify this fixture with actual source downloads and fresh native Sheets/browser runs. Update the existing worked page, both hubs, Drive index, native guides and standalone mirrors under explicitly claimed scopes only after release. Refilm both instructional videos against the approved version. Keep this migration draft and its source references distinct from the live v1.3 example until then.
