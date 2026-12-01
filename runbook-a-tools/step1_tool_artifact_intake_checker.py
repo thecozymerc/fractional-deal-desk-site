@@ -521,7 +521,9 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
         if code == "f":
             # Manifest is an explicit reviewer designation, replacing filename heuristics.
             # A withholding marker never waives the need for actual governing evidence.
-            previously_withheld = f_proprietary or row["status"] == "PROPRIETARY-HELD"
+            previously_withheld = (f_proprietary or row["status"] == "PROPRIETARY-HELD"
+                                   or any(is_proprietary_marker(p) for p in
+                                          find_all_artifact_files(folder, "f", spec["patterns"], spec["preferred_ext"])))
             actual_confirmation = any(n.startswith("confirmation: ") for n in evidence_names)
             if previously_withheld and not actual_confirmation:
                 errors.append("Proprietary withholding cannot waive firewall; applicable CONFIRMED_NONE required.")
