@@ -147,6 +147,7 @@
   <div class="topbar">
     <div>
       <h1>Runbook A — Step 1: Primary-Source Check &amp; Artifact Intake Gate (10 Min — 6 Items)</h1>
+      <p class="small">Tool version 1.1 — Nov 30, 2026 (supersedes v1.0): the Pricing Book Firewall check is now a hard stop — RED when incomplete — matching the intake checker and the Excel register.</p>
       <p>Rule: Pull all 6 raw artifacts — (a)–(e) plus (f) Pricing Playbooks — BEFORE accepting the AE's story. Item (f) pulls EVERY pricing playbook the company has, in whatever shape it exists: one combined document, the sales playbook and the pricing-team playbook as separate documents, or several per product — both count, because both govern concessions. One proprietary refusal logs a YELLOW gap, not a hard stop.</p>
     </div>
     <div class="timer-box">
@@ -591,6 +592,9 @@ function recalc() {
   } else if (coreADBad > 0) {
     banner.className = "gate-banner gate-red";
     text.textContent = "RED — HARD STOP: Non-native or partial core artifact in (a)–(d). Pull native files before diagnosing.";
+  } else if (!st.quarantine.qFirewall) {
+    banner.className = "gate-banner gate-red";
+    text.textContent = "RED — HARD STOP: Pricing Book Firewall check incomplete — the playbook shape & restricted-book firewall validation is mandatory. Confirm the playbook shape, log BOTH the Sales Playbook and the restricted Pricing / Deal Desk Playbook (or file a written CONFIRMED_NONE), before Step 2.";
   } else if (received === 5 && verified === 5 && propItems.length === 1 && qDone) {
     const named = propItems[0].label;
     banner.className = "gate-banner gate-amber";
