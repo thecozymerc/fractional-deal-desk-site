@@ -122,7 +122,8 @@ class ConfirmationTests(unittest.TestCase):
         (self.path / "sample_f_sales_playbook.md").unlink()
         self.write("deal_f_pricing_playbook_CONFIRMED_NONE.pdf", b"%PDF-1.4 sample")
         rows = checker.audit_folder(self.path)
-        self.assertNotEqual(checker.evaluate_verdict(rows)[0], "GREEN")
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
+        self.assertTrue(rows[-1].get("firewall_hold"))
 
     def test_missing_core_cannot_pass_even_with_email(self):
         self.sample_folder()
@@ -130,6 +131,48 @@ class ConfirmationTests(unittest.TestCase):
         self.write("confirmed_none_approval.eml", good_email())
         verdict, _ = checker.evaluate_verdict(checker.audit_folder(self.path))
         self.assertNotEqual(verdict, "GREEN")
+
+    def test_sales_only_with_proprietary_flag_is_red(self):
+        rows = checker.audit_folder(self.sample_folder(), f_proprietary=True)
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
+        self.assertTrue(rows[-1].get("firewall_hold"))
+        self.assertIn("FIREWALL HOLD", rows[-1]["audit_note"])
+
+    def test_sales_only_with_proprietary_marker_is_red(self):
+        self.sample_folder()
+        self.write("sample_f_pricing_playbook_PROPRIETARY_HELD.txt", "Withheld")
+        rows = checker.audit_folder(self.path)
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
+        self.assertTrue(rows[-1].get("firewall_hold"))
+
+    def test_proprietary_flag_and_blank_confirmation_is_red(self):
+        self.sample_folder()
+        self.write("confirmed_none.txt", "  ")
+        rows = checker.audit_folder(self.path, f_proprietary=True)
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
+
+    def test_confirmation_and_native_book_with_proprietary_flag_is_yellow(self):
+        self.sample_folder()
+        self.write("confirmed_none_approval.eml", good_email())
+        rows = checker.audit_folder(self.path, f_proprietary=True)
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "YELLOW")
+        self.assertFalse(rows[-1].get("firewall_hold"))
+
+    def test_policy_only_proprietary_gap_can_be_yellow(self):
+        self.sample_folder()
+        self.write("sample_f_restricted_pricing_playbook.md", "Restricted book")
+        rows = checker.audit_folder(self.path, e_proprietary=True)
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "YELLOW")
+        self.assertFalse(rows[-1].get("firewall_hold"))
+
+    def test_excel_proprietary_firewall_is_recorded(self):
+        rows = checker.audit_folder(self.sample_folder(), f_proprietary=True)
+        path = self.path / "register.xlsx"
+        checker.build_excel_register(path, "Test Deal", "OPP-1", "Test AE", "", "", rows)
+        wb = load_workbook(path)
+        ws = wb["Primary_Source_Gate"]
+        self.assertIn("FIREWALL HOLD", ws["J13"].value)
+        self.assertIn("D22>0", ws["D23"].value)
 
     def test_excel_register_has_live_firewall_branch(self):
         rows = checker.audit_folder(self.sample_folder())
