@@ -14,7 +14,7 @@ spec.loader.exec_module(checker)
 
 def good_email():
     msg = EmailMessage()
-    msg["From"] = "Morgan Vale, Pricing Lead <morgan.vale@example.com>"
+    msg["From"] = "Morgan Vale <morgan.vale@example.com>"
     msg["To"] = "Intake <intake@example.com>"
     msg["Date"] = "Mon, 30 Nov 2026 14:00:00 -0800"
     msg["Subject"] = "No separate pricing playbook"
