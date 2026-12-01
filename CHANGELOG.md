@@ -1,3 +1,9 @@
+## 2026-12-01 — Runbook A Step 1 Python tool hyperlink repair (Issue #7)
+
+- Repaired the **only confirmed broken public tool link** found in the Step 1 audit: GitHub Pages served 404 for `runbook-a-tools/step1_tool_artifact_intake_checker.py`. Both Runbook Tools Hub HTML entry points now link to the verified, public **GitHub source viewer** on `main` (which provides the Raw/download control).
+- The original Simple Checklist and Tools & Samples Index were backed up, then their single relevant link targets were corrected in Google Workspace without changing any text or existing playbook links.
+- Recorded the 33 hyperlink runs / 27 distinct URLs audit in `audits/step1-hyperlink-audit-2026-12-01.md`. No four-deck/manuscript variants were altered; signed-in Runbook bookmark scrolling remains unverified.
+
 ## 2026-11-30 — S6-P07 Viewer Added: Slide Through Every Deck On the Page
 
 Lucky's order (Nov 30, 2026, ~9:58 AM PT): the playbooks should be demonstrated as sample playbooks — people see them and slide through them on the page, not just follow links out.
