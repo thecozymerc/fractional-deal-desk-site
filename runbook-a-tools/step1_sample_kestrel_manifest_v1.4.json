@@ -1,0 +1,29 @@
+{
+  "reviewer": "SIMULATED Kestrel training reviewer — not a real attestation",
+  "opportunity_id": "0068c00000xR9pLQAS",
+  "scope_confirmed": true,
+  "playbook_shape": "separate",
+  "components": {
+    "b": {
+      "quote": "step1_02a_kestrel_live_quote.pdf",
+      "pricing_spreadsheet": "step1_02b_kestrel_pricing_sheet.xlsx"
+    },
+    "c": {
+      "contract": "step1_03b_kestrel_edited_contract.docx",
+      "order_form": "step1_03_kestrel_edited_order_form.docx"
+    },
+    "e": {
+      "price_book": "step1_05a_meridian_price_book.pdf",
+      "discount_rules": "step1_05b_meridian_discount_rules.pdf"
+    },
+    "f": {
+      "sales": "step1_06a_meridian_sales_playbook_v2.0.docx",
+      "pricing": "step1_06b_meridian_pricing_deal_desk_playbook_v2.0.docx"
+    }
+  },
+  "pull_log": {
+    "received": [],
+    "missing_or_withheld": [],
+    "notes": "SIMULATED TRAINING EXPECTATION ONLY. Source references inspected; local receipt and authorization not established. Download eight existing files and export two playbooks under the declared aliases, then populate receipt/missing log. Scope_confirmed true applies only to the fictional two-book training scenario. Do not use as real client attestation or clearance."
+  }
+}
