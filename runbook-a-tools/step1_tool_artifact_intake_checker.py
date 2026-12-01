@@ -569,7 +569,7 @@ def main() -> None:
     out_path = Path(args.out) if args.out else folder / f"{slug}_step1_intake_register.xlsx"
     build_excel_register(out_path, args.deal, args.opp, args.ae, args.e_location, args.f_location, results)
 
-    print(f"=== STEP 1 PRIMARY-SOURCE AUDIT (6 ITEMS) [Tool v1.1]: {args.deal} ({args.opp}) ===")
+    print(f"=== STEP 1 PRIMARY-SOURCE AUDIT (6 ITEMS) [Tool v1.2]: {args.deal} ({args.opp}) ===")
     for r in results:
         print(f"[{r['status']:16s}] {r['name']} -> {r['file_name'] or 'NOT FOUND'} | Native={r['native_check']} | SHA256={r['sha256_short'] or '-'}")
         if r["audit_note"]:
