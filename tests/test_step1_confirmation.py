@@ -93,6 +93,27 @@ class ConfirmationTests(unittest.TestCase):
         self.assertEqual(verdict, "RED")
         self.assertTrue(any(r.get("firewall_hold") for r in rows))
 
+    def test_explicit_combined_sales_pricing_names_are_green(self):
+        self.sample_folder()
+        (self.path / "sample_f_sales_playbook.md").unlink()
+        for name in ("deal_f_sales_pricing_playbook.md",
+                     "deal_f_sales_and_pricing_playbook.md",
+                     "deal_f_combined_sales_playbook.md"):
+            with self.subTest(name=name):
+                p = self.write(name, "Combined sales and restricted pricing rules")
+                rows = checker.audit_folder(self.path)
+                self.assertEqual(checker.evaluate_verdict(rows)[0], "GREEN")
+                self.assertFalse(rows[-1].get("firewall_hold"))
+                p.unlink()
+
+    def test_sales_pricing_rules_only_is_not_combined(self):
+        self.sample_folder()
+        (self.path / "sample_f_sales_playbook.md").unlink()
+        self.write("deal_f_sales_pricing_rules.md", "Sales-only rules")
+        rows = checker.audit_folder(self.path)
+        self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
+        self.assertTrue(rows[-1].get("firewall_hold"))
+
     def test_sales_only_accepts_valid_confirmation(self):
         self.sample_folder()
         self.write("confirmed_none_approval.eml", good_email())
