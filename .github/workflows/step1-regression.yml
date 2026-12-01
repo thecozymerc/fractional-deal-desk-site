@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'runbook-a-tools/step1_tool_artifact_intake_checker.py'
+      - 'runbook-a-tools/step1_tool_artifact_pull_script.md'
+      - 'runbook-a-tools/index.html'
+      - 'runbook-a-tools/runbook_a_tools_and_samples_hub.html'
+      - 'runbook-a-tools/step1_sample_kestrel_primary_source_gate.html'
       - 'runbook-a-tools/step1_tool_primary_source_gate.html'
       - 'tests/test_step1_confirmation.py'
       - 'tests/test_step1_gate.js'
@@ -13,6 +17,11 @@ on:
       - main
     paths:
       - 'runbook-a-tools/step1_tool_artifact_intake_checker.py'
+      - 'runbook-a-tools/step1_tool_primary_source_gate.html'
+      - 'runbook-a-tools/step1_tool_artifact_pull_script.md'
+      - 'runbook-a-tools/index.html'
+      - 'runbook-a-tools/runbook_a_tools_and_samples_hub.html'
+      - 'runbook-a-tools/step1_sample_kestrel_primary_source_gate.html'
       - 'tests/test_step1_confirmation.py'
       - 'tests/test_step1_gate.js'
       - 'tests/fixtures/**'
@@ -35,3 +44,37 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_step1_confirmation.py' -v
       - name: Execute real browser gate verdict function
         run: node tests/test_step1_gate.js
+      - name: Verify hub mirrors and card inventory
+        run: |
+          python - <<'PY'
+          from collections import Counter
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Hub(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.cards = []
+                  self.options = set()
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'a' and 'item-card' in a.get('class', '').split():
+                      self.cards.append(a)
+                  if tag == 'option':
+                      self.options.add(a.get('value'))
+          p = Path('runbook-a-tools')
+          a = (p / 'index.html').read_text(encoding='utf-8')
+          b = (p / 'runbook_a_tools_and_samples_hub.html').read_text(encoding='utf-8')
+          assert a == b, 'Hub mirrors differ'
+          h = Hub()
+          h.feed(a)
+          counts = Counter(c['data-type'] for c in h.cards)
+          total = len(h.cards)
+          assert f'All File Formats ({total})' in a
+          assert f'All Steps ({total})' in a
+          assert f'All Types ({total})' in a
+          assert f'Tools Only ({counts["tool"]})' in a
+          assert f'Samples Only ({counts["sample"]})' in a
+          assert set(c['data-ext'] for c in h.cards) <= h.options
+          assert f'Showing {total} of {total} clickable files ({counts["tool"]} tools, {counts["sample"]} samples)' in a
+          print(f'Hub mirrors match: {total} cards; {dict(counts)}; every card format filter exists.')
+          PY
