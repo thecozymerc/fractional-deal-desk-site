@@ -21,8 +21,8 @@ Checks all 6 standalone required artifacts:
 
 Proprietary opt-out & screenshot handling:
   - Pass --f-proprietary (or drop *_f_*proprietary*.* marker file) to log (f) Pricing Playbook
-    as PROPRIETARY-HELD (YELLOW conditional pass when 5/6 verified — never silently passed,
-    never treated like a fake file).
+    as PROPRIETARY-HELD. A named gap cannot waive the pricing-book firewall;
+    RED unless a governing native playbook and applicable confirmation are filed.
   - Pass --e-proprietary / --e-location if separate discount rules/policies under (e) live on
     another system or are withheld as proprietary.
   - Screenshot extensions (.png/.jpg/etc.) on (f) (or (e) policy pages) are classified
@@ -190,7 +190,8 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
                 "native_check": "PROPRIETARY-HELD",
                 "audit_note": (
                     f"Named gap logged: client withheld {spec['name']} as proprietary. "
-                    "Proceed under YELLOW path if other 5 items are verified; any rule shown on screen or read aloud stays quarantined until a document backs it."
+                    ("Pricing-book firewall must be resolved before proceeding. " if code == "f" else "Proceed under YELLOW path if other 5 items are verified. ")
+                    + "Any rule shown on screen or read aloud stays quarantined until a document backs it."
                     + loc_note
                 ),
             })
@@ -234,7 +235,7 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
                     "Required (f) Pricing Playbooks not found — item (f) pulls every pricing playbook the company has "
                     "(sales playbook and pricing-team playbook; one combined document, separate documents, or per-product playbooks). "
                     "Drop the native playbook file(s), wiki export, or site printout — "
-                    "or pass --f-proprietary (or drop *_f_pricing_playbook_PROPRIETARY_HELD.txt) to log the named gap and proceed."
+                    "or pass --f-proprietary (or drop *_f_pricing_playbook_PROPRIETARY_HELD.txt) to log the named gap; this does not waive the firewall."
                 )
             elif code == "e":
                 miss_note = (
@@ -311,23 +312,29 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
             "audit_note": " ".join(notes),
         })
 
-    # (f) FIREWALL (stage 3, Neon design): a sales book alone does not complete (f)
-    # when a separate pricing book may exist. CONFIRMED_NONE completes it in writing.
+    # Apply the firewall to every (f) status, including proprietary-held.
+    # CONFIRMED_NONE is evidence about absence of a separate book, never the
+    # governing playbook itself. Presence checks are not authenticity checks.
     for r in results:
-        if r["code"] == "f" and r["status"] == "RECEIVED":
-            spec_f = next(s for s in ARTIFACT_SPECS if s["code"] == "f")
-            all_f = find_all_artifact_files(folder, "f", spec_f["patterns"], spec_f["preferred_ext"])
-            natives_f = [x for x in all_f if not is_proprietary_marker(x)
-                         and x.suffix.lower() in spec_f["preferred_ext"] and x.stat().st_size > 0]
-            sales_only, confirmed = classify_playbook_folder(folder, natives_f)
-            if confirmed:
-                r["audit_note"] += (f" CONFIRMED_NONE on file ({confirmed}) — the Pricing Lead's written "
-                                    "confirmation is filed as evidence for the pricing-book slot. Presence only; reviewer verifies substance and authenticity.")
-            elif sales_only:
-                r["firewall_hold"] = True
-                r["audit_note"] += (" FIREWALL HOLD: only the Sales Playbook was pulled. If a separate Pricing / Deal Desk "
-                                    "Playbook exists, item (f) is NOT complete — the Primary Source Gate holds RED until that "
-                                    "book is logged or a CONFIRMED_NONE confirmation is filed. Do not proceed blind to confidential floors.")
+        if r["code"] != "f":
+            continue
+        spec_f = next(s for s in ARTIFACT_SPECS if s["code"] == "f")
+        all_f = find_all_artifact_files(folder, "f", spec_f["patterns"], spec_f["preferred_ext"])
+        natives_f = [x for x in all_f if not is_proprietary_marker(x)
+                     and x.suffix.lower() in spec_f["preferred_ext"] and x.stat().st_size > 0]
+        sales_only, confirmed = classify_playbook_folder(folder, natives_f)
+        withheld = f_proprietary or any(is_proprietary_marker(x) for x in all_f)
+        if not natives_f and (confirmed or withheld):
+            r["firewall_hold"] = True
+            r["audit_note"] += (" FIREWALL HOLD: no native governing playbook is filed. "
+                                "A confirmation or proprietary marker cannot substitute for the governing document.")
+        elif (withheld or sales_only) and not confirmed:
+            r["firewall_hold"] = True
+            r["audit_note"] += (" FIREWALL HOLD: required pricing-book evidence is unresolved. "
+                                "Obtain the book or applicable written CONFIRMED_NONE; proprietary withholding cannot waive this gate.")
+        elif confirmed:
+            r["audit_note"] += (f" CONFIRMED_NONE on file ({confirmed}) — presence only; "
+                                "reviewer verifies source, authority, applicability and authenticity.")
     return results
 
 
@@ -378,7 +385,7 @@ def evaluate_verdict(results: list[dict]) -> tuple[str, str]:
     core_ad_bad = sum(1 for r in results if r["code"] in ("a", "b", "c", "d") and r["status"] == "PARTIAL")
 
     if any(r.get("firewall_hold") for r in results):
-        return "RED", "RED — HARD STOP (SALES PLAYBOOK ONLY — PRICING BOOK NOT PULLED, CONFIRMED_NONE NOT FILED)"
+        return "RED", "RED — HARD STOP (PRICING-BOOK FIREWALL UNRESOLVED)"
     if received == 6 and native == 6:
         return "GREEN", "GREEN — PROCEED TO STEP 2"
     if core_ad_bad > 0:
@@ -477,7 +484,7 @@ def build_excel_register(output_path: Path, deal_name: str, opp_id: str, ae_name
         ("Pricing Book Firewall Holds (f)", '=COUNTIF(J8:J13,"*FIREWALL HOLD*")'),
         (
             "Step 1 Gate Verdict",
-            '=IF(D22>0,"RED — HARD STOP (SALES PLAYBOOK ONLY — PRICING BOOK NOT PULLED, CONFIRMED_NONE NOT FILED)",'
+            '=IF(D22>0,"RED — HARD STOP (PRICING-BOOK FIREWALL UNRESOLVED)",'
             'IF(AND(D16=6,D17=6),"GREEN — PROCEED TO STEP 2",'
             'IF(D20>0,"RED — HARD STOP (NON-NATIVE / SCREENSHOT STANDING IN FOR CORE FILE a–d)",'
             'IF(AND(D16=5,D17=5,D18=1),"YELLOW — CONDITIONAL PASS (PROPRIETARY-HELD GAP LOGGED — PROCEED)",'
@@ -512,7 +519,7 @@ def build_excel_register(output_path: Path, deal_name: str, opp_id: str, ae_name
         ("3", "Confirmed (c) latest redlined contract/order form includes tracked changes and comments", "NO", ""),
         ("4", "Exported (d) raw approval/Slack/email thread with intact timestamps", "NO", ""),
         ("5", "Loaded (e) Standard Price Book & Discount Rules (wherever separate policies live) — or logged PROPRIETARY-HELD", "NO", ""),
-        ("6", "Loaded (f) standalone Pricing Playbook (file, wiki export, or site printout) — or logged PROPRIETARY-HELD", "NO", ""),
+        ("6", "Loaded (f) governing playbook(s) and resolved pricing-book firewall; logged any proprietary gap without waiving firewall", "NO", ""),
         ("7", "Classified any phone screenshot of a playbook/policy page as SECONDARY-ONLY (never silently passed)", "NO", ""),
         ("8", "Logged all verbal AE claims AND any screen-shown/read-aloud proprietary rules into Quarantine Log", "NO", ""),
     ]
@@ -544,7 +551,7 @@ def main() -> None:
     parser.add_argument("--ae", default="TBD", help="Account Executive name")
     parser.add_argument("--e-proprietary", action="store_true", help="Flag (e) separate discount rules/policies as PROPRIETARY-HELD")
     parser.add_argument("--e-location", default="", help="Optional site/wiki/system where separate (e) discount policies live")
-    parser.add_argument("--f-proprietary", action="store_true", help="Flag (f) Pricing Playbook as PROPRIETARY-HELD (YELLOW logged gap)")
+    parser.add_argument("--f-proprietary", action="store_true", help="Log (f) proprietary-held gap; cannot waive mandatory pricing-book firewall")
     parser.add_argument("--f-location", default="", help="Optional site/wiki/system where (f) Pricing Playbook lives")
     parser.add_argument("--out", default="", help="Optional output .xlsx path")
     args = parser.parse_args()
