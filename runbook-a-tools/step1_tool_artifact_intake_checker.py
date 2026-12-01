@@ -333,40 +333,63 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
 
 
 def _confirmed_none_has_content(path: Path) -> bool:
-    """Validate a Pricing Lead's no-separate-playbook statement; fail closed.
+    """Check the content of a Pricing Lead confirmation, NOT email authenticity.
 
-    A screenshot/PDF cannot be reliably authenticated or text-extracted here.
-    Such evidence needs a separately documented human review, not a filename pass.
+    Only .eml or structured, reviewer-signed text evidence is eligible.
+    PDF/screenshots require separate human review and do not clear this checker.
+    A fictional sample is never real approval evidence.
     """
-    import email
     from email import policy
+    from email.parser import BytesParser
+    from email.utils import parseaddr, parsedate_to_datetime
 
-    if path.stat().st_size == 0:
-        return False
-    suffix = path.suffix.lower()
-    if suffix not in {".txt", ".md", ".eml"}:
-        return False
     try:
-        raw = path.read_text(encoding="utf-8", errors="replace")
-        if suffix == ".eml":
-            msg = email.message_from_string(raw, policy=policy.default)
-            sender = str(msg.get("From", "")).strip()
+        if path.stat().st_size == 0:
+            return False
+        if path.suffix.lower() not in {".txt", ".md", ".eml"}:
+            return False
+        raw = path.read_bytes()
+        text = raw.decode("utf-8", errors="replace")
+        if "FICTIONAL" in text.upper() or "TEST FIXTURE" in text.upper():
+            return False
+
+        if path.suffix.lower() == ".eml":
+            msg = BytesParser(policy=policy.default).parsebytes(raw)
+            _, address = parseaddr(str(msg.get("From", "")))
             date = str(msg.get("Date", "")).strip()
-            if not sender or not date or "@" not in sender:
+            if "@" not in address or not date:
                 return False
+            parsedate_to_datetime(date)
             body = msg.get_body(preferencelist=("plain",))
             content = body.get_content() if body else ""
+            if not content:
+                return False
         else:
-            fields = dict(re.findall(r"(?im)^\\s*(From|Date|Pricing Lead|Statement|Verified By|Verification Date)\\s*:\\s*(.+)$", raw))
-            if not fields.get("Pricing Lead") or not fields.get("Date"):
+            fields = {
+                key.lower(): value.strip()
+                for key, value in re.findall(
+                    r"(?im)^\s*(From|Date|Pricing Lead|Statement|Verified By|Verification Date)\s*:\s*(.+)$",
+                    text,
+                )
+            }
+            required = ("from", "date", "pricing lead", "statement",
+                        "verified by", "verification date")
+            if not all(fields.get(key) for key in required):
                 return False
-            if not fields.get("Verified By") or not fields.get("Verification Date"):
+            if "@" not in fields["from"]:
                 return False
-            content = raw
-        normalized = re.sub(r"\\s+", " ", content.lower())
-        no_separate = bool(re.search(r"\\bno separate (?:pricing|deal desk) playbook (?:exists|is maintained|is in use)\\b", normalized))
-        return no_separate and bool(re.search(r"\\bpricing lead\\b", normalized))
-    except (OSError, ValueError, UnicodeError):
+            content = fields["statement"] + " Pricing Lead: " + fields["pricing lead"]
+
+        normalized = re.sub(r"\s+", " ", content.lower()).strip()
+        if re.search(r"\b(?:cannot|can't|do not|not able to) confirm\b", normalized):
+            return False
+        no_separate = bool(re.search(
+            r"\bno separate (?:(?:pricing|deal desk) )?playbook"
+            r"(?: or deal desk playbook)? (?:exists|is maintained|is in use)\b",
+            normalized,
+        ))
+        return no_separate and bool(re.search(r"\bpricing lead\b", normalized))
+    except (OSError, ValueError, UnicodeError, TypeError):
         return False
 
 
