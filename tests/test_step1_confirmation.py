@@ -109,7 +109,7 @@ class ConfirmationTests(unittest.TestCase):
     def test_sales_pricing_rules_only_is_not_combined(self):
         self.sample_folder()
         (self.path / "sample_f_sales_playbook.md").unlink()
-        self.write("deal_f_sales_pricing_rules.md", "Sales-only rules")
+        self.write("deal_f_sales_pricing_rules_playbook.md", "Sales-only rules")
         rows = checker.audit_folder(self.path)
         self.assertEqual(checker.evaluate_verdict(rows)[0], "RED")
         self.assertTrue(rows[-1].get("firewall_hold"))
