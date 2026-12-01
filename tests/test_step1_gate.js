@@ -64,3 +64,17 @@ const tests=[
 ];
 tests.forEach(([name,change,expected])=>assert.match(run(change),expected,name));
 console.log("PASS: "+tests.length+" actual gate-function verdict scenarios (mocked DOM)");
+const snapStart=html.indexOf("function snapshotForReview(");
+const snapEnd=html.indexOf("function loadJSON(",snapStart);
+assert.ok(snapStart>=0 && snapEnd>snapStart);
+const snapCtx={};
+vm.runInNewContext(html.slice(snapStart,snapEnd),snapCtx);
+const restored=snapCtx.snapshotForReview(JSON.stringify({manifestReceipt:"old.pdf",qManifestReceipt:true,quarantine:{qFirewall:true,qPullFirst:true}}));
+assert.equal(restored.manifestReceipt,"old.pdf");
+assert.equal(restored.qManifestReceipt,false);
+assert.equal(restored.quarantine.qFirewall,false);
+assert.equal(restored.quarantine.qPullFirst,true);
+assert.throws(()=>snapCtx.snapshotForReview("null"));
+assert.throws(()=>snapCtx.snapshotForReview("not-json"));
+console.log("PASS: snapshot import invalidates old receipt and firewall attestations; invalid input rejected");
+
