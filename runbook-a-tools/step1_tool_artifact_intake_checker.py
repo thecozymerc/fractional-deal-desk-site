@@ -2,7 +2,7 @@
 """
 Runbook A — Step 1 Primary-Source Artifact Intake Verifier & Excel Register Builder (6-Item Pull).
 
-Tool version 1.4 (proposed) — reviewer-declared component inventory; document presence, not authenticity. The pricing-book firewall is enforced for every item (f) status: proprietary withholding cannot waive it — it clears only with the pricing book or a filed CONFIRMED_NONE.
+Tool version 1.4 — reviewer-declared component inventory; document presence, not authenticity. The pricing-book firewall is enforced for every item (f) status: proprietary withholding cannot waive it — it clears only with the pricing book or a filed CONFIRMED_NONE.
 A nonempty designated CONFIRMED_NONE email, document or screenshot counts as filed evidence.
 The reviewer verifies its source and substance; the firewall still holds RED if evidence is missing.
 
@@ -25,8 +25,11 @@ Proprietary opt-out & screenshot handling:
     RED unless a governing native playbook and applicable confirmation are filed.
   - Pass --e-proprietary / --e-location if separate discount rules/policies under (e) live on
     another system or are withheld as proprietary.
-  - Screenshot extensions (.png/.jpg/etc.) on (f) (or (e) policy pages) are classified
-    SECONDARY-ONLY (YELLOW); screenshot extensions on core artifacts (a)-(d) trigger RED.
+  - Screenshots of governing files are secondary-only, not primary. A missing required
+    governing playbook holds RED; screenshots in (a)-(d) trigger RED. Confirmation
+    screenshots remain eligible as separately designated CONFIRMED_NONE evidence.
+  - Production requires step1_intake_manifest.json; use --legacy-v13 only for historical
+    folders without a manifest. Legacy verdicts are not production clearance.
 
 Usage:
     python step1_tool_artifact_intake_checker.py <folder_path> --deal "Kestrel Industrial Holdings" --opp "0068c00000xR9pLQAS"
@@ -153,11 +156,11 @@ def find_all_artifact_files(folder: Path, code: str, patterns: list[str], prefer
     return found
 
 
-def is_proprietary_marker(path: Path) -> bool:
+def is_proprietary_marker(path: Path, filename_only: bool = False) -> bool:
     low = path.name.lower()
     if any(k in low for k in ("proprietary_held", "proprietary", "withheld", "refused")):
         return True
-    if path.suffix.lower() in {".txt", ".md"} and path.stat().st_size < 2048:
+    if not filename_only and path.suffix.lower() in {".txt", ".md"} and path.stat().st_size < 2048:
         try:
             body = path.read_text(encoding="utf-8", errors="ignore").lower()
             if "proprietary" in body and any(k in body for k in ("withheld", "held back", "cannot share", "opt-out")):
@@ -168,7 +171,8 @@ def is_proprietary_marker(path: Path) -> bool:
 
 
 def _audit_folder_presence(folder: Path, f_proprietary: bool = False, f_location: str = "",
-                 e_proprietary: bool = False, e_location: str = "") -> list[dict]:
+                 e_proprietary: bool = False, e_location: str = "",
+                 filename_only: bool = False) -> list[dict]:
     results = []
     for spec in ARTIFACT_SPECS:
         code = spec["code"]
@@ -177,7 +181,7 @@ def _audit_folder_presence(folder: Path, f_proprietary: bool = False, f_location
         prop_flag = (code == "f" and f_proprietary) or (code == "e" and e_proprietary)
 
         # Standalone PROPRIETARY-HELD handling for (f) Pricing Playbook (and optional (e) separate policies)
-        if code in ("e", "f") and (prop_flag or (matched is not None and is_proprietary_marker(matched))):
+        if code in ("e", "f") and (prop_flag or (matched is not None and is_proprietary_marker(matched, filename_only))):
             loc_note = f" Policy/playbook location: {loc_val}." if loc_val else ""
             results.append({
                 "code": code,
@@ -204,7 +208,7 @@ def _audit_folder_presence(folder: Path, f_proprietary: bool = False, f_location
         # playbook file is verified; screenshots ride along as SECONDARY-ONLY.
         if code == "f":
             all_f = find_all_artifact_files(folder, code, spec["patterns"], spec["preferred_ext"])
-            real_f = [p for p in all_f if not is_proprietary_marker(p)]
+            real_f = [p for p in all_f if not is_proprietary_marker(p, filename_only)]
             natives = [p for p in real_f if p.suffix.lower() in spec["preferred_ext"] and p.stat().st_size > 0]
             shots = [p for p in real_f if p.suffix.lower() in SCREENSHOT_EXT]
             if len(all_f) > 1 and natives:
@@ -321,10 +325,10 @@ def _audit_folder_presence(folder: Path, f_proprietary: bool = False, f_location
             continue
         spec_f = next(s for s in ARTIFACT_SPECS if s["code"] == "f")
         all_f = find_all_artifact_files(folder, "f", spec_f["patterns"], spec_f["preferred_ext"])
-        natives_f = [x for x in all_f if not is_proprietary_marker(x)
+        natives_f = [x for x in all_f if not is_proprietary_marker(x, filename_only)
                      and x.suffix.lower() in spec_f["preferred_ext"] and x.stat().st_size > 0]
         sales_only, confirmed = classify_playbook_folder(folder, natives_f)
-        withheld = f_proprietary or any(is_proprietary_marker(x) for x in all_f)
+        withheld = f_proprietary or any(is_proprietary_marker(x, filename_only) for x in all_f)
         if not natives_f and (confirmed or withheld):
             r["firewall_hold"] = True
             r["audit_note"] += (" FIREWALL HOLD: no native governing playbook is filed. "
@@ -393,7 +397,8 @@ REQUIRED_COMPONENTS = {"b": {"quote", "pricing_spreadsheet"},
 
 def _safe_manifest_name(value) -> bool:
     return (isinstance(value, str) and bool(value.strip()) and value == value.strip()
-            and value not in {".", ".."} and not any(ch in value for ch in ("/", chr(92), ";", chr(10), chr(13))))
+            and value not in {".", ".."} and not any(ch in value for ch in ("/", chr(92), ";", ":"))
+            and not any(ord(ch) < 32 for ch in value))
 
 
 def _manifest_marker_name(name: str) -> bool:
@@ -416,10 +421,14 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
     Exact declared filenames may be reused within b/c/e for a combined document,
     but never across categories or across separate/per-product playbook slots.
     """
-    rows = _audit_folder_presence(folder, f_proprietary, f_location, e_proprietary, e_location)
     mpath = manifest_path if manifest_path is not None else folder / MANIFEST_NAME
-    if legacy_v13 and manifest_path is None and not mpath.exists():
-        return rows  # Exact v1.3 presence-only replay; never use as production clearance.
+    legacy_replay = legacy_v13 and manifest_path is None and not mpath.exists()
+    rows = _audit_folder_presence(folder, f_proprietary, f_location, e_proprietary, e_location,
+                                  filename_only=not legacy_replay)
+    if legacy_replay:
+        for row in rows:
+            row["legacy_replay"] = True
+        return rows  # Same v1.3 verdict, explicitly historical only.
     try:
         manifest = json.loads(mpath.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ValueError) as exc:
@@ -456,7 +465,8 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
     if not required_f.issubset(fmap):
         return _manifest_error(rows, "Playbook map omits required slots: " + ", ".join(sorted(required_f - set(fmap))))
 
-    owners = {}
+    owners = {r["file_name"].lower(): r["code"] for r in rows
+              if r["code"] in ("a", "d") and r["file_name"]}
     for code in ("b", "c", "e", "f"):
         mapping = components[code]
         if not isinstance(mapping, dict):
@@ -468,11 +478,11 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
                 continue
             if not _safe_manifest_name(name):
                 return _manifest_error(rows, f"Invalid exact filename for ({code}) {slot}.")
-            key = name.casefold()
+            key = name.lower()
             if key in owners and owners[key] != code:
                 return _manifest_error(rows, f"One file cannot satisfy different artifact categories: {name}.")
             owners[key] = code
-    native_fnames = [name.casefold() for slot, name in fmap.items() if slot != "confirmation"]
+    native_fnames = [name.lower() for slot, name in fmap.items() if slot != "confirmation"]
     if shape in ("separate", "per_product") and len(native_fnames) != len(set(native_fnames)):
         return _manifest_error(rows, "Separate/per-product governing playbook slots must refer to distinct files.")
 
@@ -599,7 +609,8 @@ def build_excel_register(output_path: Path, deal_name: str, opp_id: str, ae_name
     red_fill = PatternFill("solid", fgColor="FEE2E2")
 
     ws.merge_cells("A1:J1")
-    ws["A1"] = "RUNBOOK A — STEP 1 PRIMARY-SOURCE ARTIFACT INTAKE REGISTER (6 STANDALONE ITEMS)"
+    ws["A1"] = ("LEGACY v1.3 REPLAY — NOT PRODUCTION CLEARANCE" if any(r.get("legacy_replay") for r in results)
+                else "RUNBOOK A — STEP 1 PRIMARY-SOURCE ARTIFACT INTAKE REGISTER (6 STANDALONE ITEMS)")
     ws["A1"].font = Font(name="Calibri", size=14, bold=True, color="FFFFFF")
     ws["A1"].fill = navy_fill
     ws["A1"].alignment = Alignment(horizontal="left", vertical="center")
@@ -764,7 +775,8 @@ def main() -> None:
     verdict_code, verdict_text = evaluate_verdict(results)
 
     slug = re.sub(r"[^a-z0-9]+", "_", args.deal.lower()).strip("_") or "deal"
-    out_path = Path(args.out) if args.out else folder / f"{slug}_step1_intake_register.xlsx"
+    legacy_suffix = "_legacy_v13" if any(r.get("legacy_replay") for r in results) else ""
+    out_path = Path(args.out) if args.out else folder / f"{slug}{legacy_suffix}_step1_intake_register.xlsx"
     build_excel_register(out_path, args.deal, args.opp, args.ae, args.e_location, args.f_location, results)
 
     print(f"=== STEP 1 PRIMARY-SOURCE AUDIT (6 ITEMS) [Tool v1.4]: {args.deal} ({args.opp}) ===")
