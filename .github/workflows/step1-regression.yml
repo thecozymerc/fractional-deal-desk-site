@@ -5,6 +5,7 @@ on:
       - 'runbook-a-tools/step1_tool_artifact_intake_checker.py'
       - 'runbook-a-tools/step1_tool_primary_source_gate.html'
       - 'tests/test_step1_confirmation.py'
+      - 'tests/test_step1_gate.js'
       - '.github/workflows/step1-regression.yml'
   push:
     branches:
@@ -29,3 +30,5 @@ jobs:
         run: python -m pip install openpyxl
       - name: Test confirmation evidence and Step 1 firewall
         run: python -m unittest discover -s tests -p 'test_step1_confirmation.py' -v
+      - name: Execute real browser gate verdict function
+        run: node tests/test_step1_gate.js
