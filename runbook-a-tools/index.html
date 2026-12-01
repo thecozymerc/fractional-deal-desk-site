@@ -283,19 +283,19 @@
     <div class="hero-top">
       <div>
         <h1>Runbook A — Tools &amp; Samples Hub</h1>
-        <p>Runbook A: 19 reusable tools and 19 current-case samples for Kestrel opportunity 0068c00000xR9pLQAS ($783,900 v7). Existing Drive access controls apply. Step 2–6 reports are the original worked outputs, not a new execution under the six-category gate. Older $240K sample files are retained in repository history but are no longer the current index.</p>
+        <p>Runbook A: 19 reusable tools and 20 samples: the current Kestrel case (opportunity 0068c00000xR9pLQAS, $783,900 v7) plus the separately simulated ExampleCo confirmation email. Existing Drive access controls apply. Step 2–6 reports are the original worked outputs, not a new execution under the six-category gate. Older $240K sample files are retained in repository history but are no longer the current index.</p>
         <div class="backbone">UW FCM &rarr; Primary-Source Check &rarr; Surgical Sieve &rarr; Ely / Graber / TWED Time-Out &rarr; SNAPPS Readout</div>
       </div>
     </div>
     <div class="stats-row">
-      <div class="stat"><div class="num">38</div><div class="lbl">Total Clickable Files</div></div>
+      <div class="stat"><div class="num">39</div><div class="lbl">Total Clickable Files</div></div>
       <div class="stat"><div class="num">19</div><div class="lbl">Reusable Tools</div></div>
-      <div class="stat"><div class="num">19</div><div class="lbl">Kestrel Samples</div></div>
+      <div class="stat"><div class="num">20</div><div class="lbl">Samples (incl. ExampleCo)</div></div>
       <div class="stat"><div class="num">6</div><div class="lbl">Runbook Steps</div></div>
       <div class="stat"><div class="num">~2 Hrs</div><div class="lbl">Session Duration</div></div>
     </div>
     <div class="kestrel-strip">
-      <strong>Sample Deal Baseline (Slot #1 — Validation Mode):</strong> Kestrel Industrial Holdings, Inc. (<code>OPP-2026-4819</code>) &bull; $240,000 enterprise 3-year ramp (50/70/80 seats + $24K ERP impl) &bull; 28.0% discretionary subscription discount &bull; 70.8% GM ($10K below 75.0% floor) &bull; Month-12 custom opt-out &bull; Net-60 post-acceptance terms &bull; 19-day stall post-redline &bull; Verbal VP support only, zero Finance margin sign-off.
+      <strong>Archived example — NOT the current Kestrel case:</strong> Kestrel Industrial Holdings, Inc. (<code>OPP-2026-4819</code>) &bull; $240,000 enterprise 3-year ramp (50/70/80 seats + $24K ERP impl) &bull; 28.0% discretionary subscription discount &bull; 70.8% GM ($10K below 75.0% floor) &bull; Month-12 custom opt-out &bull; Net-60 post-acceptance terms &bull; 19-day stall post-redline &bull; Verbal VP support only, zero Finance margin sign-off.
     </div>
   </header>
 
@@ -303,7 +303,7 @@
     <div class="controls-row">
       <input type="search" id="searchBox" class="search-input" placeholder="Search by exact file name, step, tool/sample, or purpose..." oninput="applyFilters()">
       <select id="extFilter" class="select-input" onchange="applyFilters()" aria-label="Filter by file format">
-        <option value="ALL">All File Formats (38)</option>
+        <option value="ALL">All File Formats (39)</option>
 <option value="html">.html (7)</option>
 <option value="md">.md (6)</option>
 <option value="py">.py (7)</option>
@@ -311,6 +311,7 @@
 <option value="xlsx">.xlsx (1)</option>
 <option value="docx">.docx (2)</option>
 <option value="gdoc">.gdoc (2)</option>
+<option value="eml">.eml (1)</option>
 </select>
       <button type="button" class="f-btn" id="viewToggle" onclick="toggleView()">Switch to Row View</button>
       <button type="button" class="f-btn" onclick="resetFilters()">Reset Filters</button>
@@ -329,7 +330,7 @@
       <button type="button" class="f-btn" data-type-btn="sample" onclick="setType('sample')">Samples Only (20)</button>
     </div>
     <div class="status-line">
-      <span id="visibleCount">Showing 38 of 38 clickable fields (19 tools, 19 samples)</span>
+      <span id="visibleCount">Showing 39 of 39 clickable files (19 tools, 20 samples)</span>
       <span>Click any card or row to open that file directly via its relative file path.</span>
     </div>
   </section>
@@ -781,7 +782,7 @@ function applyFilters() {
   });
 
   document.getElementById("visibleCount").textContent =
-    `Showing ${totalShown} of 38 clickable fields (${toolsShown} tool${toolsShown === 1 ? "" : "s"}, ${samplesShown} sample${samplesShown === 1 ? "" : "s"})`;
+    `Showing ${totalShown} of ${document.querySelectorAll(".item-card").length} clickable files (${toolsShown} tool${toolsShown === 1 ? "" : "s"}, ${samplesShown} sample${samplesShown === 1 ? "" : "s"})`;
   document.getElementById("emptyState").style.display = totalShown === 0 ? "block" : "none";
 }
 
