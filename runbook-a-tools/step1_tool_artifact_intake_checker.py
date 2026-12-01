@@ -333,22 +333,46 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
 
 
 def _confirmed_none_has_content(path: Path) -> bool:
-    """A CONFIRMED_NONE confirmation counts only when it carries real content:
-    a 0-byte file is not a written confirmation, and for text-like files the
-    decoded content must contain non-whitespace."""
+    """Validate a Pricing Lead's no-separate-playbook statement; fail closed.
+
+    A screenshot/PDF cannot be reliably authenticated or text-extracted here.
+    Such evidence needs a separately documented human review, not a filename pass.
+    """
+    import email
+    from email import policy
+
+    if path.stat().st_size == 0:
+        return False
+    suffix = path.suffix.lower()
+    if suffix not in {".txt", ".md", ".eml"}:
+        return False
     try:
-        if path.stat().st_size == 0:
-            return False
-        if path.suffix.lower() in {".txt", ".md", ".csv", ".json"}:
-            return bool(path.read_bytes().decode("utf-8", errors="ignore").strip())
-        return True
-    except OSError:
+        raw = path.read_text(encoding="utf-8", errors="replace")
+        if suffix == ".eml":
+            msg = email.message_from_string(raw, policy=policy.default)
+            sender = str(msg.get("From", "")).strip()
+            date = str(msg.get("Date", "")).strip()
+            if not sender or not date or "@" not in sender:
+                return False
+            body = msg.get_body(preferencelist=("plain",))
+            content = body.get_content() if body else ""
+        else:
+            fields = dict(re.findall(r"(?im)^\\s*(From|Date|Pricing Lead|Statement|Verified By|Verification Date)\\s*:\\s*(.+)$", raw))
+            if not fields.get("Pricing Lead") or not fields.get("Date"):
+                return False
+            if not fields.get("Verified By") or not fields.get("Verification Date"):
+                return False
+            content = raw
+        normalized = re.sub(r"\\s+", " ", content.lower())
+        no_separate = bool(re.search(r"\\bno separate (?:pricing|deal desk) playbook (?:exists|is maintained|is in use)\\b", normalized))
+        return no_separate and bool(re.search(r"\\bpricing lead\\b", normalized))
+    except (OSError, ValueError, UnicodeError):
         return False
 
 
 def classify_playbook_folder(folder: Path, natives: list[Path]) -> tuple[bool, str]:
     """Stage-3 firewall classification for item (f). Returns (sales_only, confirmed_none_name).
-    Only a CONFIRMED_NONE file with real content (see _confirmed_none_has_content)
+    Only a CONFIRMED_NONE file with validated statement (see _confirmed_none_has_content)
     counts as the Pricing Lead's written confirmation."""
     confirmed = next((item.name.lower() for item in sorted(folder.iterdir())
                       if item.is_file() and "confirmed_none" in item.name.lower()
