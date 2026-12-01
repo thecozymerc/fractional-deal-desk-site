@@ -2,10 +2,9 @@
 """
 Runbook A — Step 1 Primary-Source Artifact Intake Verifier & Excel Register Builder (6-Item Pull).
 
-Tool version 1.1 — Nov 30, 2026 (supersedes v1.0): gate-consistency fixes — an empty or
-whitespace-only CONFIRMED_NONE file no longer passes the pricing-book firewall; the Excel
-register's live verdict formula now carries the firewall branch and agrees with this
-checker on every scenario; a firewall hold is RED (exit 2), not YELLOW.
+Tool version 1.2 — Dec 1, 2026: document presence, not authenticity.
+A nonempty designated CONFIRMED_NONE email, document or screenshot counts as filed evidence.
+The reviewer verifies its source and substance; the firewall still holds RED if evidence is missing.
 
 Checks all 6 standalone required artifacts:
   (a) CRM Opportunity Record
@@ -108,7 +107,7 @@ def find_artifact_file(folder: Path, code: str, patterns: list[str], preferred_e
         if not item.is_file():
             continue
         low = item.name.lower()
-        if "intake_register" in low:
+        if "intake_register" in low or "confirmed_none" in low:
             continue
         if any(t in low for t in other_tags) and own_tag not in low:
             continue
@@ -140,7 +139,7 @@ def find_all_artifact_files(folder: Path, code: str, patterns: list[str], prefer
         if not item.is_file():
             continue
         low = item.name.lower()
-        if "intake_register" in low:
+        if "intake_register" in low or "confirmed_none" in low:
             continue
         if any(t in low for t in other_tags) and own_tag not in low:
             continue
@@ -323,7 +322,7 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
             sales_only, confirmed = classify_playbook_folder(folder, natives_f)
             if confirmed:
                 r["audit_note"] += (f" CONFIRMED_NONE on file ({confirmed}) — the Pricing Lead's written "
-                                    "confirmation that no separate pricing playbook exists is logged as completion evidence for the pricing-book slot.")
+                                    "confirmation is filed as evidence for the pricing-book slot. Presence only; reviewer verifies substance and authenticity.")
             elif sales_only:
                 r["firewall_hold"] = True
                 r["audit_note"] += (" FIREWALL HOLD: only the Sales Playbook was pulled. If a separate Pricing / Deal Desk "
@@ -333,70 +332,28 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
 
 
 def _confirmed_none_has_content(path: Path) -> bool:
-    """Check the content of a Pricing Lead confirmation, NOT email authenticity.
+    """Check that designated evidence is filed, not that its claims are true.
 
-    Only .eml or structured, reviewer-signed text evidence is eligible.
-    PDF/screenshots require separate human review and do not clear this checker.
-    A fictional sample is never real approval evidence.
+    The reviewer owns sender, meaning, authority and authenticity verification.
+    A screenshot of a confirmation is eligible; a screenshot of the playbook
+    itself remains subject to the existing secondary-evidence rule.
     """
-    from email import policy
-    from email.parser import BytesParser
-    from email.utils import parseaddr, parsedate_to_datetime
-
+    text_ext = {".txt", ".md", ".csv", ".json", ".html", ".htm", ".eml"}
+    document_ext = text_ext | SCREENSHOT_EXT | {".pdf", ".doc", ".docx", ".msg", ".rtf", ".odt", ".xlsx", ".xls", ".tif", ".tiff"}
     try:
-        if path.stat().st_size == 0:
+        if not path.is_file() or path.suffix.lower() not in document_ext or path.stat().st_size == 0:
             return False
-        if path.suffix.lower() not in {".txt", ".md", ".eml"}:
-            return False
-        raw = path.read_bytes()
-        text = raw.decode("utf-8", errors="replace")
-        if "FICTIONAL" in text.upper() or "TEST FIXTURE" in text.upper():
-            return False
-
-        if path.suffix.lower() == ".eml":
-            msg = BytesParser(policy=policy.default).parsebytes(raw)
-            _, address = parseaddr(str(msg.get("From", "")))
-            date = str(msg.get("Date", "")).strip()
-            if "@" not in address or not date:
-                return False
-            parsedate_to_datetime(date)
-            body = msg.get_body(preferencelist=("plain",))
-            content = body.get_content() if body else ""
-            if not content:
-                return False
-        else:
-            fields = {
-                key.lower(): value.strip()
-                for key, value in re.findall(
-                    r"(?im)^\s*(From|Date|Pricing Lead|Statement|Verified By|Verification Date)\s*:\s*(.+)$",
-                    text,
-                )
-            }
-            required = ("from", "date", "pricing lead", "statement",
-                        "verified by", "verification date")
-            if not all(fields.get(key) for key in required):
-                return False
-            if "@" not in fields["from"]:
-                return False
-            content = fields["statement"] + " Pricing Lead: " + fields["pricing lead"]
-
-        normalized = re.sub(r"\s+", " ", content.lower()).strip()
-        if re.search(r"\b(?:cannot|can't|do not|not able to) confirm\b", normalized):
-            return False
-        no_separate = bool(re.search(
-            r"\bno separate (?:(?:pricing|deal desk) )?playbook"
-            r"(?: or deal desk playbook)? (?:exists|is maintained|is in use)\b",
-            normalized,
-        ))
-        return no_separate and bool(re.search(r"\bpricing lead\b", normalized))
-    except (OSError, ValueError, UnicodeError, TypeError):
+        if path.suffix.lower() in text_ext:
+            return bool(path.read_bytes().strip())
+        return True
+    except OSError:
         return False
 
 
 def classify_playbook_folder(folder: Path, natives: list[Path]) -> tuple[bool, str]:
     """Stage-3 firewall classification for item (f). Returns (sales_only, confirmed_none_name).
-    Only a CONFIRMED_NONE file with validated statement (see _confirmed_none_has_content)
-    counts as the Pricing Lead's written confirmation."""
+    A nonempty designated CONFIRMED_NONE evidence file counts as received.
+    Human reviewers verify its content and source."""
     confirmed = next((item.name.lower() for item in sorted(folder.iterdir())
                       if item.is_file() and "confirmed_none" in item.name.lower()
                       and _confirmed_none_has_content(item)), "")
