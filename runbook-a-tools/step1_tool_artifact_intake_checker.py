@@ -2,7 +2,7 @@
 """
 Runbook A — Step 1 Primary-Source Artifact Intake Verifier & Excel Register Builder (6-Item Pull).
 
-Tool version 1.2 — Dec 1, 2026: document presence, not authenticity.
+Tool version 1.3 — Dec 1, 2026: document presence, not authenticity. The pricing-book firewall is enforced for every item (f) status: proprietary withholding cannot waive it — it clears only with the pricing book or a filed CONFIRMED_NONE.
 A nonempty designated CONFIRMED_NONE email, document or screenshot counts as filed evidence.
 The reviewer verifies its source and substance; the firewall still holds RED if evidence is missing.
 
@@ -581,7 +581,7 @@ def main() -> None:
     out_path = Path(args.out) if args.out else folder / f"{slug}_step1_intake_register.xlsx"
     build_excel_register(out_path, args.deal, args.opp, args.ae, args.e_location, args.f_location, results)
 
-    print(f"=== STEP 1 PRIMARY-SOURCE AUDIT (6 ITEMS) [Tool v1.2]: {args.deal} ({args.opp}) ===")
+    print(f"=== STEP 1 PRIMARY-SOURCE AUDIT (6 ITEMS) [Tool v1.3]: {args.deal} ({args.opp}) ===")
     for r in results:
         print(f"[{r['status']:16s}] {r['name']} -> {r['file_name'] or 'NOT FOUND'} | Native={r['native_check']} | SHA256={r['sha256_short'] or '-'}")
         if r["audit_note"]:
