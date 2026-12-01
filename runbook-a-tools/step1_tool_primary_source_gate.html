@@ -150,7 +150,7 @@
   <div class="topbar">
     <div>
       <h1>Runbook A — Step 1: Primary-Source Check &amp; Artifact Intake Gate (10 Min — 6 Items)</h1>
-      <p class="small">Tool version 1.4 (proposed) — reviewer-declared component inventory; document presence only; human reviewer verifies evidence. The Pricing Book Firewall remains a RED hard stop when incomplete, and proprietary withholding cannot waive it.</p>
+      <p class="small">Tool version 1.4 — reviewer-declared component inventory; document presence only; human reviewer verifies evidence. The Pricing Book Firewall remains a RED hard stop when incomplete, and proprietary withholding cannot waive it.</p>
       <p>Rule: Pull all 6 raw artifacts — (a)–(e) plus (f) Pricing Playbooks — BEFORE accepting the AE's story. Item (f) pulls EVERY pricing playbook the company has, in whatever shape it exists: one combined document, the sales playbook and the pricing-team playbook as separate documents, or several per product — both count, because both govern concessions. A proprietary refusal is a conditional YELLOW only when all remaining required evidence and the pricing-book firewall are cleared.</p>
     </div>
     <div class="timer-box">
@@ -212,7 +212,7 @@
 
   <div class="card playbook-card">
     <h2>2b. Artifact (f) Pricing Playbooks — Provenance &amp; Proprietary Opt-Out Card</h2>
-    <p class="small" style="margin:-4px 0 10px;">Item <strong>(f) Pricing Playbooks</strong> is a standalone sixth item, and it is one-or-many: the check passes when the company's pricing playbooks are pulled in whatever shape they exist — one combined document, sales + pricing-team as separate documents, or several per-product playbooks. A playbook never covers for a missing (e) price book + discount rules. A playbook from another site comes in as that site's export or printout (primary); a phone screenshot is <strong>SECONDARY-ONLY</strong>; a proprietary refusal logs a <strong>PROPRIETARY-HELD</strong> gap; it cannot waive the pricing-book firewall. <strong>Firewall rule:</strong> first confirm the company's playbook shape (Combined / Separate / Per-Product / None). If the shape is Separate and only the Sales Playbook is in, this gate holds at <strong>RED — HOLD</strong> until the restricted Pricing / Deal Desk Playbook is logged or a written <strong>CONFIRMED_NONE</strong> from the Pricing Lead is filed — never proceed blind to confidential floors. The sub-files are tracked as register slots under this one item: combined = one file; separate = Sales slot + Pricing slot; per-product = one slot per product quoted on the deal.</p>
+    <p class="small" style="margin:-4px 0 10px;">Item <strong>(f) Pricing Playbooks</strong> is a standalone sixth item, and it is one-or-many: the check passes when the company's pricing playbooks are pulled in whatever shape they exist — one combined document, sales + pricing-team as separate documents, or several per-product playbooks. A playbook never covers for a missing (e) price book + discount rules. A playbook from another site comes in as that site's export or printout (primary); a phone screenshot is <strong>SECONDARY-ONLY</strong>; a proprietary refusal logs a <strong>PROPRIETARY-HELD</strong> gap; it cannot waive the pricing-book firewall. <strong>Firewall rule:</strong> first confirm the company's playbook shape (Combined / Separate / Per-Product). If the shape is Separate and only the Sales Playbook is in, this gate holds at <strong>RED — HOLD</strong> until the restricted Pricing / Deal Desk Playbook is logged or a written <strong>CONFIRMED_NONE</strong> from the Pricing Lead is filed — never proceed blind to confidential floors. The sub-files are tracked as register slots under this one item: combined = one file; separate = Sales slot + Pricing slot; per-product = one slot per product quoted on the deal.</p>
     <div class="grid">
       <label class="field">Where the (f) Pricing Playbooks Live (list each one)
         <select id="fLocationType" onchange="syncFCardToRow()">
@@ -254,12 +254,12 @@
 
   <div class="card">
     <h2>2c. Expected Component Inventory (Required)</h2>
-    <p class="small">Keep six artifact categories. Declare the exact components expected under (b), (c), (e), and (f); a combined document may cover multiple slots only when the reviewer explicitly designates it. Download the <a href="step1_intake_manifest.example.json" download>fictional example manifest</a>, replace the sample data, and paste the completed JSON below. Use the same manifest in the Python checker. Do not infer scope from filenames alone.</p>
+    <p class="small">For b/c/e/f the inventory and confirmed receipt list determine the gate counts; the six rows above are descriptive. Keep six artifact categories. Declare the exact components expected under (b), (c), (e), and (f); a combined document may cover multiple slots only when the reviewer explicitly designates it. Download the <a href="step1_intake_manifest.example.json" download>fictional example manifest</a>, replace the sample data, and paste the completed JSON below. Use the same manifest in the Python checker. Do not infer scope from filenames alone.</p>
     <label class="field">Expected inventory JSON
-      <textarea id="manifestJson" rows="9" placeholder="Paste completed step1_intake_manifest.json here" oninput="recalc()"></textarea>
+      <textarea id="manifestJson" rows="9" placeholder="Paste completed step1_intake_manifest.json here" oninput="invalidateManifestReceipt()"></textarea>
     </label>
     <label class="field">Actual received file names (one exact file name per line)
-      <textarea id="manifestReceipt" rows="5" placeholder="List only files actually opened and verified as eligible; include separately filed confirmation evidence if applicable" oninput="recalc()"></textarea>
+      <textarea id="manifestReceipt" rows="5" placeholder="List only files actually opened and verified as eligible; include separately filed confirmation evidence if applicable" oninput="invalidateManifestReceipt()"></textarea>
     </label>
     <label class="check-row"><input type="checkbox" id="qManifestReceipt" onchange="recalc()"> I verified the actual receipt list against the declared scope, including native/nonempty status and the applicable confirmation. The browser does not inspect file bytes or authenticate evidence.</label>
     <p class="small" id="manifestStatus" role="status"></p>
@@ -270,7 +270,7 @@
     <label class="check-row"><input type="checkbox" id="qPullFirst" onchange="recalc()"> All available raw files were opened BEFORE letting the AE narrate the deal backstory.</label>
     <label class="check-row"><input type="checkbox" id="qNoSummary" onchange="recalc()"> Screenshots, slide decks, and verbal paraphrases were rejected as primary proof (any phone photo of a playbook/policy page is marked SECONDARY-ONLY).</label>
     <label class="check-row"><input type="checkbox" id="qLoggedClaims" onchange="recalc()"> Every verbal AE claim — AND any proprietary playbook or policy rule shown on screen or read aloud — is logged below as UNVERIFIED until backed by a document.</label>
-    <label class="check-row"><input type="checkbox" id="qFirewall" onchange="recalc()"> Playbook shape &amp; restricted-book firewall check: the company's playbook shape is confirmed (Combined / Separate / Per-Product / None); if Separate, BOTH the Sales Playbook and the restricted Pricing / Deal Desk Playbook are logged (restricted file firewalled from Sales distribution), or a written CONFIRMED_NONE is on file.</label>
+    <label class="check-row"><input type="checkbox" id="qFirewall" onchange="recalc()"> Playbook shape &amp; restricted-book firewall check: the company's playbook shape is confirmed (Combined / Separate / Per-Product); if Separate, BOTH the Sales Playbook and the restricted Pricing / Deal Desk Playbook are logged (restricted file firewalled from Sales distribution), or a written CONFIRMED_NONE is on file.</label>
 
     <h3 style="font-size:14px; margin:14px 0 8px;">Quarantined Verbal &amp; Screen-Shown Claims Log</h3>
     <table>
@@ -567,8 +567,14 @@ function applyState(state) {
   recalc();
 }
 
+function invalidateManifestReceipt() {
+  document.getElementById("qManifestReceipt").checked = false;
+  document.getElementById("qFirewall").checked = false;
+  recalc();
+}
+
 function checkManifest(st) {
-  const result = {bad: new Set(), invalidCore: false, firewallHold: false, notes: []};
+  const result = {bad: new Set(), invalidCore: false, firewallHold: false, notes: [], statuses: {}, filenames: {}};
   const stop = msg => {
     result.firewallHold = true;
     result.notes.push(msg);
@@ -577,7 +583,9 @@ function checkManifest(st) {
   const obj = v => v !== null && typeof v === "object" && !Array.isArray(v);
   const nonempty = v => typeof v === "string" && v.trim() !== "";
   const safe = v => nonempty(v) && v === v.trim() && v !== "." && v !== ".." &&
-    !["/", "\\", ";", "\n", "\r"].some(ch => v.includes(ch));
+    !["/", "\\", ";", ":"].some(ch => v.includes(ch)) &&
+    !Array.from(v).some(ch=>ch.charCodeAt(0)<32) && v.toLowerCase() !== "step1_intake_manifest.json" &&
+    !v.toLowerCase().includes("intake_register");
   let m;
   try { m = JSON.parse(st.manifestJson || ""); } catch (_) { return stop("Missing or invalid inventory JSON."); }
   if (!obj(m) || !nonempty(m.reviewer) || !nonempty(m.opportunity_id) ||
@@ -601,6 +609,13 @@ function checkManifest(st) {
   }
   if (!expected.f.every(k => Object.hasOwn(maps.f,k))) return stop("Required playbook slots are absent.");
   const owners = new Map();
+  for (const idx of [0,3]) {
+    const name = st.artifacts[idx].file.trim();
+    if (!name) continue;
+    const key = name.toLowerCase();
+    if (owners.has(key)) return stop("One file cannot satisfy both CRM and approval categories.");
+    owners.set(key, "abcdef"[idx]);
+  }
   for (const code of ["b","c","e","f"]) {
     for (const [slot,name] of Object.entries(maps[code])) {
       if (!nonempty(slot)) return stop("Empty component slot.");
@@ -627,7 +642,8 @@ function checkManifest(st) {
   for (const code of ["b","c","e","f"]) {
     const row = st.artifacts["abcdef".indexOf(code)];
     const errors = [];
-    let withheldE = false, confirmation = false, governing = 0;
+    let withheldE = false, governing = 0;
+    const actual = new Set();
     expected[code].filter(k=>!Object.hasOwn(maps[code],k)).forEach(k=>errors.push("Missing declared slot " + k));
     for (const [slot,name] of Object.entries(maps[code])) {
       if (code === "e" && slot === "discount_rules" && name === null) {
@@ -639,10 +655,10 @@ function checkManifest(st) {
       const lower = name.toLowerCase();
       if (code === "f" && slot === "confirmation") {
         if (!lower.includes("confirmed_none") || !confirmationExt.includes(suffix(name))) errors.push("Invalid designated confirmation " + name);
-        else confirmation = true;
+        else actual.add(name);
         continue;
       }
-      const allowed = code === "b" && slot === "pricing_spreadsheet" ? [".xlsx",".xls",".xlsm"] : extensions[code];
+      const allowed = extensions[code];
       if (!allowed.includes(suffix(name)) || lower.includes("confirmed_none") ||
           ["proprietary_held","proprietary","withheld","refused"].some(x=>lower.includes(x))) {
         errors.push(slot + ": ineligible primary file " + name);
@@ -650,15 +666,17 @@ function checkManifest(st) {
         continue;
       }
       governing++;
+      actual.add(name);
     }
     if (code === "e" && row.status === "PROPRIETARY-HELD" && !withheldE) errors.push("Proprietary policy status requires declared withheld discount_rules.");
     if (code === "f") {
-      const ev = st.playbookProvenance.evidenceType;
-      if ((row.status === "PROPRIETARY-HELD" || ev === "proprietary_held" || ev === "screen_shown") && !confirmation) {
-        errors.push("Proprietary withholding cannot waive firewall; applicable confirmation required.");
-      }
       if (!governing) errors.push("No actual governing playbook filed.");
+      if (!errors.length && (row.status === "PROPRIETARY-HELD" || ["proprietary_held","screen_shown"].includes(st.playbookProvenance.evidenceType))) {
+        result.notes.push("(f) Prior withholding status superseded by reviewer-confirmed complete governing evidence.");
+      }
     }
+    result.statuses[code] = errors.length ? "Missing" : withheldE ? "PROPRIETARY-HELD" : "Received";
+    result.filenames[code] = Array.from(actual).join("; ");
     if (errors.length) {
       result.bad.add(code);
       result.notes.push("(" + code + ") " + errors.join("; "));
@@ -675,21 +693,27 @@ function recalc() {
   const f = st.artifacts[5];
   const ev = st.playbookProvenance.evidenceType;
   const inventory = checkManifest(st);
+  const effective = st.artifacts.map((a,idx) => {
+    const code = "abcdef"[idx];
+    if (!Object.hasOwn(inventory.statuses,code)) return a;
+    const status = inventory.statuses[code];
+    return {...a,status,native:status==="Received",file:inventory.filenames[code] || ""};
+  });
   const eligible = idx => !inventory.bad.has("abcdef"[idx]);
   document.getElementById("manifestStatus").textContent = inventory.notes.length
     ? inventory.notes.join(" | ") : "Declared components matched to reviewer-confirmed receipt list (manual evidence, not byte inspection).";
 
-  const received = st.artifacts.filter((a, idx) => eligible(idx) && a.status === "Received").length;
-  const verified = st.artifacts.filter((a, idx) => {
-    if (!eligible(idx)) return false;
-    if (idx === 5) return a.status === "Received" && a.native && ev === "primary_export" && a.file.trim() !== "";
-    return a.status === "Received" && a.native && a.file.trim() !== "";
-  }).length;
+  const received = effective.filter((a, idx) => eligible(idx) && a.status === "Received").length;
+  const coreExtensions = {0:[".csv",".json",".xlsx",".pdf"],3:[".md",".txt",".pdf",".eml",".json",".csv"]};
+  const coreInvalid = (a,idx) => coreExtensions[idx] && a.status === "Received" &&
+    (!a.native || !coreExtensions[idx].some(ext=>a.file.trim().toLowerCase().endsWith(ext)));
+  const verified = effective.filter((a, idx) => eligible(idx) && !coreInvalid(a,idx) &&
+    a.status === "Received" && a.native && a.file.trim() !== "").length;
 
-  const coreADBad = coreAD.filter(a => a.status === "Partial").length + (inventory.invalidCore ? 1 : 0);
-  const propItems = st.artifacts.filter(a => a.status === "PROPRIETARY-HELD");
-  const secItems = st.artifacts.filter(a => a.status === "SECONDARY-ONLY");
-  const fVerified = !inventory.firewallHold && eligible(5) && f.status === "Received" && f.native && ev === "primary_export" && f.file.trim() !== "";
+  const coreADBad = effective.slice(0,4).filter((a,idx) => a.status === "Partial" || coreInvalid(a,idx)).length + (inventory.invalidCore ? 1 : 0);
+  const propItems = effective.filter(a => a.status === "PROPRIETARY-HELD");
+  const secItems = effective.filter(a => a.status === "SECONDARY-ONLY");
+  const fVerified = !inventory.firewallHold && eligible(5) && effective[5].status === "Received" && effective[5].native && effective[5].file.trim() !== "";
   const fSecondary = f.status === "SECONDARY-ONLY" || ev === "secondary_phone";
   const fProprietary = f.status === "PROPRIETARY-HELD" || ev === "proprietary_held" || ev === "screen_shown";
   const qDone = st.quarantine.qPullFirst && st.quarantine.qNoSummary && st.quarantine.qLoggedClaims && st.quarantine.qFirewall && !inventory.firewallHold && inventory.bad.size === 0;
@@ -771,7 +795,11 @@ function exportCSV() {
   const st = collectState();
   const p = st.playbookProvenance;
   const rows = [["Artifact", "Status", "File_Name", "Source_System", "Last_Modified", "Native_Primary_Source", "Provenance_Note", "Initial_Red_Flag"]];
-  st.artifacts.forEach(a => {
+  const inventory = checkManifest(st);
+  st.artifacts.forEach((original,idx) => {
+    const code = "abcdef"[idx];
+    const status = inventory.statuses[code];
+    const a = status ? {...original,status,native:status==="Received",file:inventory.filenames[code] || ""} : original;
     let nativeCol = a.native ? "YES" : "NO";
     let provNote = a.native ? "NATIVE" : "UNVERIFIED";
     if (a.key === "e") {
@@ -785,7 +813,6 @@ function exportCSV() {
     }
     rows.push([a.label, a.status, a.file, a.source, a.modified, nativeCol, provNote, a.flag]);
   });
-  const inventory = checkManifest(st);
   rows.push(["Manifest reviewer-declared JSON", "", st.manifestJson]);
   rows.push(["Manifest actual receipt list", "", st.manifestReceipt]);
   rows.push(["Manifest receipt attested", st.qManifestReceipt ? "YES" : "NO"]);
