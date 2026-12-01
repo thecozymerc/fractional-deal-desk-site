@@ -6,13 +6,16 @@ on:
       - 'runbook-a-tools/step1_tool_primary_source_gate.html'
       - 'tests/test_step1_confirmation.py'
       - 'tests/test_step1_gate.js'
+      - 'tests/fixtures/**'
       - '.github/workflows/step1-regression.yml'
   push:
     branches:
-      - chatgpt/step1-email-confirmation
+      - main
     paths:
       - 'runbook-a-tools/step1_tool_artifact_intake_checker.py'
       - 'tests/test_step1_confirmation.py'
+      - 'tests/test_step1_gate.js'
+      - 'tests/fixtures/**'
       - '.github/workflows/step1-regression.yml'
 
 permissions:
