@@ -591,6 +591,9 @@ function recalc() {
   } else if (coreADBad > 0) {
     banner.className = "gate-banner gate-red";
     text.textContent = "RED — HARD STOP: Non-native or partial core artifact in (a)–(d). Pull native files before diagnosing.";
+  } else if (!st.quarantine.qFirewall) {
+    banner.className = "gate-banner gate-red";
+    text.textContent = "RED — HARD STOP: Pricing Book Firewall check incomplete — the playbook shape & restricted-book firewall validation is mandatory. Confirm the playbook shape, log BOTH the Sales Playbook and the restricted Pricing / Deal Desk Playbook (or file a written CONFIRMED_NONE), before Step 2.";
   } else if (received === 5 && verified === 5 && propItems.length === 1 && qDone) {
     const named = propItems[0].label;
     banner.className = "gate-banner gate-amber";

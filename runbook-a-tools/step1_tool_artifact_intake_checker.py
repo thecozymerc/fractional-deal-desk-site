@@ -327,10 +327,27 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
     return results
 
 
+def _confirmed_none_has_content(path: Path) -> bool:
+    """A CONFIRMED_NONE confirmation counts only when it carries real content:
+    a 0-byte file is not a written confirmation, and for text-like files the
+    decoded content must contain non-whitespace."""
+    try:
+        if path.stat().st_size == 0:
+            return False
+        if path.suffix.lower() in {".txt", ".md", ".csv", ".json"}:
+            return bool(path.read_bytes().decode("utf-8", errors="ignore").strip())
+        return True
+    except OSError:
+        return False
+
+
 def classify_playbook_folder(folder: Path, natives: list[Path]) -> tuple[bool, str]:
-    """Stage-3 firewall classification for item (f). Returns (sales_only, confirmed_none_name)."""
-    names = [f.name.lower() for f in folder.iterdir() if f.is_file()]
-    confirmed = next((n for n in names if "confirmed_none" in n), "")
+    """Stage-3 firewall classification for item (f). Returns (sales_only, confirmed_none_name).
+    Only a CONFIRMED_NONE file with real content (see _confirmed_none_has_content)
+    counts as the Pricing Lead's written confirmation."""
+    confirmed = next((item.name.lower() for item in sorted(folder.iterdir())
+                      if item.is_file() and "confirmed_none" in item.name.lower()
+                      and _confirmed_none_has_content(item)), "")
     if not natives:
         return False, confirmed
     def is_sales(n: str) -> bool:
@@ -352,7 +369,7 @@ def evaluate_verdict(results: list[dict]) -> tuple[str, str]:
     core_ad_bad = sum(1 for r in results if r["code"] in ("a", "b", "c", "d") and r["status"] == "PARTIAL")
 
     if any(r.get("firewall_hold") for r in results):
-        return "YELLOW", "YELLOW — CONDITIONAL HOLD (SALES PLAYBOOK ONLY — PRICING BOOK NOT PULLED, CONFIRMED_NONE NOT FILED; GATE HOLDS RED)"
+        return "RED", "RED — HARD STOP (SALES PLAYBOOK ONLY — PRICING BOOK NOT PULLED, CONFIRMED_NONE NOT FILED)"
     if received == 6 and native == 6:
         return "GREEN", "GREEN — PROCEED TO STEP 2"
     if core_ad_bad > 0:
@@ -437,7 +454,7 @@ def build_excel_register(output_path: Path, deal_name: str, opp_id: str, ae_name
                 cell.fill = amber_fill
                 cell.font = Font(bold=True)
 
-    # Live Excel Gate Formulas (Rows 16-22 — values accurately in Column D!)
+    # Live Excel Gate Formulas (Rows 16-23 — values accurately in Column D!)
     ws["A15"] = "AUTOMATED STEP 1 GATE SUMMARY (LIVE EXCEL FORMULAS — 6 ITEMS)"
     ws["A15"].font = Font(bold=True, size=11)
 
@@ -448,14 +465,16 @@ def build_excel_register(output_path: Path, deal_name: str, opp_id: str, ae_name
         ("Secondary-Only Policy/Playbook Screenshots", '=COUNTIF(C8:C13,"SECONDARY-ONLY")'),
         ("Core File (a–d) Non-Native / Screenshot Fails", '=COUNTIF(C8:C11,"PARTIAL")'),
         ("Missing / Secondary / Proprietary-Held Count", '=6-D16'),
+        ("Pricing Book Firewall Holds (f)", '=COUNTIF(J8:J13,"*FIREWALL HOLD*")'),
         (
             "Step 1 Gate Verdict",
-            '=IF(AND(D16=6,D17=6),"GREEN — PROCEED TO STEP 2",'
+            '=IF(D22>0,"RED — HARD STOP (SALES PLAYBOOK ONLY — PRICING BOOK NOT PULLED, CONFIRMED_NONE NOT FILED)",'
+            'IF(AND(D16=6,D17=6),"GREEN — PROCEED TO STEP 2",'
             'IF(D20>0,"RED — HARD STOP (NON-NATIVE / SCREENSHOT STANDING IN FOR CORE FILE a–d)",'
             'IF(AND(D16=5,D17=5,D18=1),"YELLOW — CONDITIONAL PASS (PROPRIETARY-HELD GAP LOGGED — PROCEED)",'
             'IF(AND(D16=5,D17=5,D19=1),"YELLOW — CONDITIONAL HOLD (SECONDARY-ONLY SCREENSHOT — PULL PRINTOUT OR LOG GAP)",'
             'IF(AND(D16=5,D17=5),"YELLOW — CONDITIONAL HOLD (1 ITEM MISSING — NAMED GAP LOGGED)",'
-            '"RED — HARD STOP (DO NOT DIAGNOSE ON HEARSAY)")))))'
+            '"RED — HARD STOP (DO NOT DIAGNOSE ON HEARSAY)"))))))'
         ),
     ]
     for offset, (label, formula) in enumerate(summary_rows):
