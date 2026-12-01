@@ -20,9 +20,9 @@ Checks all 6 standalone required artifacts:
       they exist. Every reviewer-declared component must be present; one native file alone is not sufficient.
 
 Proprietary opt-out & screenshot handling:
-  - Pass --f-proprietary (or drop *_f_*proprietary*.* marker file) to log (f) Pricing Playbook
-    as PROPRIETARY-HELD. A named gap cannot waive the pricing-book firewall;
-    RED unless a governing native playbook and applicable confirmation are filed.
+  - A withholding flag or marker records a gap; missing governing evidence stays RED.
+    Complete declared governing files (or the sales book plus applicable filed
+    CONFIRMED_NONE) supersede an old withholding marker. No waiver of the firewall.
   - Pass --e-proprietary / --e-location if separate discount rules/policies under (e) live on
     another system or are withheld as proprietary.
   - Screenshots of governing files are secondary-only, not primary. A missing required
@@ -293,6 +293,9 @@ def _audit_folder_presence(folder: Path, f_proprietary: bool = False, f_location
             status = "PARTIAL"
             notes.append("Found Python generator script; run it first to produce the native .xlsx file.")
         elif ext not in spec["preferred_ext"]:
+            if filename_only:
+                native_ok = "NO"
+                status = "PARTIAL"
             notes.append(f"Non-standard extension ({ext}); confirm native export.")
 
         if not notes:
@@ -397,6 +400,7 @@ REQUIRED_COMPONENTS = {"b": {"quote", "pricing_spreadsheet"},
 
 def _safe_manifest_name(value) -> bool:
     return (isinstance(value, str) and bool(value.strip()) and value == value.strip()
+            and value.lower() != MANIFEST_NAME and "intake_register" not in value.lower()
             and value not in {".", ".."} and not any(ch in value for ch in ("/", chr(92), ";", ":"))
             and not any(ord(ch) < 32 for ch in value))
 
