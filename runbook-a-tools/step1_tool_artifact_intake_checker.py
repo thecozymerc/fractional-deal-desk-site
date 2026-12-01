@@ -333,22 +333,69 @@ def audit_folder(folder: Path, f_proprietary: bool = False, f_location: str = ""
 
 
 def _confirmed_none_has_content(path: Path) -> bool:
-    """A CONFIRMED_NONE confirmation counts only when it carries real content:
-    a 0-byte file is not a written confirmation, and for text-like files the
-    decoded content must contain non-whitespace."""
+    """Check the content of a Pricing Lead confirmation, NOT email authenticity.
+
+    Only .eml or structured, reviewer-signed text evidence is eligible.
+    PDF/screenshots require separate human review and do not clear this checker.
+    A fictional sample is never real approval evidence.
+    """
+    from email import policy
+    from email.parser import BytesParser
+    from email.utils import parseaddr, parsedate_to_datetime
+
     try:
         if path.stat().st_size == 0:
             return False
-        if path.suffix.lower() in {".txt", ".md", ".csv", ".json"}:
-            return bool(path.read_bytes().decode("utf-8", errors="ignore").strip())
-        return True
-    except OSError:
+        if path.suffix.lower() not in {".txt", ".md", ".eml"}:
+            return False
+        raw = path.read_bytes()
+        text = raw.decode("utf-8", errors="replace")
+        if "FICTIONAL" in text.upper() or "TEST FIXTURE" in text.upper():
+            return False
+
+        if path.suffix.lower() == ".eml":
+            msg = BytesParser(policy=policy.default).parsebytes(raw)
+            _, address = parseaddr(str(msg.get("From", "")))
+            date = str(msg.get("Date", "")).strip()
+            if "@" not in address or not date:
+                return False
+            parsedate_to_datetime(date)
+            body = msg.get_body(preferencelist=("plain",))
+            content = body.get_content() if body else ""
+            if not content:
+                return False
+        else:
+            fields = {
+                key.lower(): value.strip()
+                for key, value in re.findall(
+                    r"(?im)^\s*(From|Date|Pricing Lead|Statement|Verified By|Verification Date)\s*:\s*(.+)$",
+                    text,
+                )
+            }
+            required = ("from", "date", "pricing lead", "statement",
+                        "verified by", "verification date")
+            if not all(fields.get(key) for key in required):
+                return False
+            if "@" not in fields["from"]:
+                return False
+            content = fields["statement"] + " Pricing Lead: " + fields["pricing lead"]
+
+        normalized = re.sub(r"\s+", " ", content.lower()).strip()
+        if re.search(r"\b(?:cannot|can't|do not|not able to) confirm\b", normalized):
+            return False
+        no_separate = bool(re.search(
+            r"\bno separate (?:(?:pricing|deal desk) )?playbook"
+            r"(?: or deal desk playbook)? (?:exists|is maintained|is in use)\b",
+            normalized,
+        ))
+        return no_separate and bool(re.search(r"\bpricing lead\b", normalized))
+    except (OSError, ValueError, UnicodeError, TypeError):
         return False
 
 
 def classify_playbook_folder(folder: Path, natives: list[Path]) -> tuple[bool, str]:
     """Stage-3 firewall classification for item (f). Returns (sales_only, confirmed_none_name).
-    Only a CONFIRMED_NONE file with real content (see _confirmed_none_has_content)
+    Only a CONFIRMED_NONE file with validated statement (see _confirmed_none_has_content)
     counts as the Pricing Lead's written confirmation."""
     confirmed = next((item.name.lower() for item in sorted(folder.iterdir())
                       if item.is_file() and "confirmed_none" in item.name.lower()
