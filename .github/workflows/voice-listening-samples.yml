@@ -1,0 +1,56 @@
+name: Ming vs Kokoro listening samples
+on:
+  push:
+    branches: ['chatgpt/ming-cpu-review-20261201']
+    paths: ['.github/workflows/voice-listening-samples.yml']
+permissions:
+  contents: write
+jobs:
+  samples:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate identical generic line
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          python -m pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir ming-tts-mnn==0.1.3 kokoro==0.9.4 soundfile
+          export LINE="The deal is not ready. We need to verify the approved pricing before we release the contract."
+          ming-tts "$LINE" --no-prompt -p int8 --threads 4 -o /tmp/ming.wav
+          python - <<'PY'
+          import os, numpy as np, soundfile as sf
+          from kokoro import KPipeline
+          k=KPipeline(lang_code='a',device='cpu')
+          audio=np.concatenate([a for _,_,a in k(os.environ['LINE'],voice='am_michael',speed=1.0) if a is not None])
+          sf.write('/tmp/kokoro.wav',audio,24000)
+          PY
+          mkdir -p /tmp/voice-samples
+          for engine in ming kokoro; do
+            ffmpeg -v error -i "/tmp/$engine.wav" -af 'loudnorm=I=-16:TP=-2:LRA=7' -ar 44100 -ac 1 -c:a libmp3lame -b:a 96k "/tmp/voice-samples/$engine.mp3"
+            ffmpeg -v error -xerror -i "/tmp/voice-samples/$engine.mp3" -f null -
+            test "$(stat -c%s "/tmp/voice-samples/$engine.mp3")" -lt 500000
+            ffprobe -v error -show_entries format=duration,size -of json "/tmp/voice-samples/$engine.mp3"
+          done
+      - name: Save only generic samples to isolated review branch, no Actions artifact storage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, json, base64, urllib.request, pathlib
+          for engine in ('ming','kokoro'):
+              p=pathlib.Path('/tmp/voice-samples')/(engine+'.mp3')
+              target='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/review/voice-samples/'+p.name
+              body=json.dumps({'message':'Save generic '+engine+' listening sample for owner review','content':base64.b64encode(p.read_bytes()).decode(),'branch':'chatgpt/ming-cpu-review-20261201'}).encode()
+              req=urllib.request.Request(target,data=body,method='PUT',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req) as res:
+                  result=json.load(res)
+                  print(engine, result['content']['download_url'], result['content']['size'])
+          PY
