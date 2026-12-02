@@ -1,0 +1,41 @@
+name: Ming CPU feasibility (zero-cost review)
+on:
+  push:
+    branches: ['chatgpt/ming-cpu-review-20261201']
+    paths: ['.github/workflows/ming-cpu-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned CPU runtime (no paid APIs)
+        run: |
+          python -m pip install --no-cache-dir ming-tts-mnn==0.1.3
+          ming-tts --help
+      - name: Generate English speech on CPU
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          OMP_NUM_THREADS: '4'
+        run: |
+          free -h
+          time ming-tts "The deal is not ready. We need to verify the approved pricing before we release the contract." --no-prompt -p int8 --threads 4 -o /tmp/ming-test.wav
+          python - <<'PY'
+          import wave, pathlib, hashlib, struct
+          p=pathlib.Path('/tmp/ming-test.wav')
+          with wave.open(str(p),'rb') as w:
+              sr=w.getframerate()
+              n=w.getnframes()
+              raw=w.readframes(n)
+              assert w.getsampwidth()==2 and w.getnchannels()==1
+              samples=struct.unpack('<'+'h'*(len(raw)//2),raw)
+              assert 2 < n/sr < 40 and max(map(abs,samples))>500
+              print(f'MING CPU PASS: {n/sr:.2f} s, {sr} Hz, SHA256 {hashlib.sha256(p.read_bytes()).hexdigest()}')
+          PY
+          echo "Technical feasibility only; no human audition, no artifact storage or publication."
