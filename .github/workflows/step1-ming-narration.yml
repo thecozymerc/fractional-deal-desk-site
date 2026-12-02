@@ -1,0 +1,134 @@
+name: Step 1 Ming narration build
+on:
+  push:
+    branches: ['chatgpt/step1-ming-v1-20261201']
+    paths: ['.github/workflows/step1-ming-narration.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install proven CPU Ming model
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          python -m pip install --no-cache-dir ming-tts-mnn==0.1.3 numpy
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y ffmpeg; }
+      - name: Render and validate both public Step 1 videos
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          OMP_NUM_THREADS: '4'
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, pathlib, re, subprocess, tempfile, numpy as np
+          p=pathlib.Path('runbook-a-tools')
+          stem='step1_artifact_pull_story_v14'
+          def run(*args): return subprocess.check_output(args)
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def streamhash(f): return run('ffmpeg','-v','error','-i',str(f),'-map','0:v:0','-c','copy','-f','hash','-hash','sha256','-').decode().strip()
+          def duration(f): return float(run('ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=duration','-of','default=nw=1:nk=1',str(f)))
+          def seconds(s):
+              h,m,t=s.split(':'); return 3600*int(h)+60*int(m)+float(t)
+          story=base64.b64decode(''.join((p/f'{stem}.part{i}.b64.txt').read_text().strip() for i in (1,2,3)),validate=True)
+          checker=(p/'step1_checker_public_demo_v14.mp4').read_bytes()
+          assert sha(story)=='d2cf220d214e640c03a4c633032396b539b44a41d6932765eaf8964e806c9cae'
+          assert sha(checker)=='1a26871c2fe40bb6940e52397afd1e03defedd95bd5d550e4b098bcfc660d498'
+          sr=44100
+          cues=re.findall(r'(\d\d:\d\d:\d\d\.\d+) --> (\d\d:\d\d:\d\d\.\d+)\n(SALES|DEAL DESK): ([^\n]+)',(p/f'{stem}.vtt').read_text())
+          assert len(cues)==14
+          split={9:' No. ',11:' Log the claim',14:' Now we can'}
+          dialogue=[]
+          for i,(a,b,role,words) in enumerate(cues,1):
+              lines=[(role,words)]
+              if i in split:
+                  k=words.index(split[i])+1
+                  lines=[(role,words[:k].strip()),('DEAL DESK',words[k:].strip())]
+              assert ' '.join(t for _,t in lines)==words
+              dialogue.append((seconds(a),seconds(b),lines))
+          # Separate explanatory narration based on the already published three real runs.
+          demo=[
+              (0.2,13.9,[('DEAL DESK','Here is the Kestrel artifact intake checker. In the complete case, all required evidence is received. Green means intake clearance, not deal approval.')]),
+              (15.0,28.9,[('DEAL DESK','Now the expected discount rules are missing. The price book alone is not enough. The checker returns yellow conditional hold. Do not proceed.')]),
+              (30.0,44.5,[('DEAL DESK','Finally, the required governing pricing playbook is missing. That is a red hard stop. Obtain the missing evidence before proceeding.')])]
+          reports={}
+          with tempfile.TemporaryDirectory() as td:
+              d=pathlib.Path(td)
+              # Both references are synthetic model voices, not real-person impersonations.
+              # Use the bundled model voice for deal desk, the unprompted voice for sales.
+              def speak(role,words,i,j):
+                  f=d/f'{i}-{j}.wav'
+                  cmd=['ming-tts',words,'-p','int8','--threads','4','--seed',('17' if role=='SALES' else '0'),'-o',str(f)]
+                  if role=='SALES': cmd.append('--no-prompt')
+                  subprocess.run(cmd,check=True)
+                  x=np.frombuffer(run('ffmpeg','-v','error','-i',str(f),'-af','silenceremove=start_periods=1:start_duration=0.03:start_threshold=-55dB','-f','f32le','-ar',str(sr),'-ac','1','-'),dtype=np.float32)
+                  assert len(x)>sr*.15 and np.isfinite(x).all() and np.max(np.abs(x))>.001
+                  return x
+              def build(label,source,cues):
+                  original=d/f'{label}-original.mp4';original.write_bytes(source)
+                  dur=duration(original)
+                  track=np.zeros(round(dur*sr),np.float32)
+                  timing=[]
+                  for i,(a,b,lines) in enumerate(cues,1):
+                      chunks=[]
+                      for j,(role,words) in enumerate(lines):
+                          if chunks: chunks.append(np.zeros(round(.18*sr),np.float32))
+                          chunks.append(speak(role,words,i,j))
+                      x=np.concatenate(chunks)
+                      start=round((a+.06)*sr);limit=round((min(b,dur)-.08)*sr)-start
+                      assert limit>0
+                      ratio=max(1.0,len(x)/limit)
+                      if ratio>1.30: raise RuntimeError(f'{label} cue {i} requires excessive tempo {ratio:.2f}')
+                      if ratio>1:
+                          x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-af',f'atempo={ratio*1.015:.6f}','-f','f32le','-ar',str(sr),'-ac','1','-'],input=x.tobytes(),stdout=subprocess.PIPE,check=True).stdout,dtype=np.float32)
+                      if len(x)>limit: raise RuntimeError(f'{label} cue {i} overflow')
+                      track[start:start+len(x)]=x
+                      timing.append({'cue':i,'start':a,'end':b,'audio_seconds':round(len(x)/sr,3),'tempo':round(ratio,3)})
+                      print(label,'cue',timing[-1],flush=True)
+                  audio=d/f'{label}.f32';audio.write_bytes(track.tobytes())
+                  out=d/f'{label}-ming.mp4'
+                  subprocess.run(['ffmpeg','-v','error','-i',str(original),'-f','f32le','-ar',str(sr),'-ac','1','-i',str(audio),'-map','0:v:0','-map','1:a:0','-c:v','copy','-af','loudnorm=I=-16:TP=-2:LRA=7','-c:a','aac','-b:a','128k','-ar','48000','-ac','2','-movflags','+faststart',str(out)],check=True)
+                  assert streamhash(original)==streamhash(out)
+                  assert abs(duration(original)-duration(out))<.001
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(out),'-f','null','-'],check=True)
+                  metrics=subprocess.run(['ffmpeg','-hide_banner','-i',str(out),'-af','loudnorm=I=-16:TP=-2:LRA=7:print_format=json','-f','null','-'],capture_output=True,text=True,check=True).stderr
+                  m=json.loads(metrics[metrics.rfind('{'):metrics.rfind('}')+1])
+                  assert -18<=float(m['input_i'])<=-14 and float(m['input_tp'])<=-1.0
+                  raw=out.read_bytes()
+                  reports[label]={'original_sha256':sha(source),'new_sha256':sha(raw),'video_stream_hash':streamhash(out),'duration':dur,'size':len(raw),'loudness_lufs':m['input_i'],'peak_dbtp':m['input_tp'],'timing':timing}
+                  return raw
+              # Generate both before modifying the checkout; partial failures cannot publish.
+              new_story=build('story',story,dialogue)
+              new_checker=build('checker',checker,demo)
+              enc=base64.b64encode(new_story).decode()
+              n=((len(enc)+11)//12)*4
+              assert n%4==0
+              for i in range(3): (p/f'{stem}.part{i+1}.b64.txt').write_text(enc[i*n:(i+1)*n])
+              assert base64.b64decode(''.join((p/f'{stem}.part{i}.b64.txt').read_text() for i in (1,2,3)),validate=True)==new_story
+              html=p/f'{stem}.html'
+              old=html.read_text()
+              assert old.count('1314326')==1 and old.count(sha(story))==1
+              html.write_text(old.replace('1314326',str(len(new_story))).replace(sha(story),sha(new_story)))
+              (p/'step1_checker_public_demo_v14.mp4').write_bytes(new_checker)
+              review=pathlib.Path('review');review.mkdir(exist_ok=True)
+              (review/'step1-ming-validation.json').write_text(json.dumps({'model':'Ming-3.0-tts-0.5B int8','backup':'backup/pre-ming-step1-132f7cced862','technical_checks':reports,'listening_verified':False,'scope':'two existing public Step 1 videos only'},indent=2)+'\n')
+              print(json.dumps(reports),flush=True)
+          PY
+      - name: Commit only validated review assets to isolated branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'chatgpt/step1-ming-v1-20261201'
+          git config user.name 'ConteWorks media build'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add runbook-a-tools/step1_artifact_pull_story_v14.part{1,2,3}.b64.txt runbook-a-tools/step1_artifact_pull_story_v14.html runbook-a-tools/step1_checker_public_demo_v14.mp4 review/step1-ming-validation.json
+          git diff --cached --stat
+          git commit -m 'Build validated Ming narration for two public Step 1 videos'
+          git push origin HEAD:"$GITHUB_REF_NAME"
