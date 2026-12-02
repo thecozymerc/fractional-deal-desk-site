@@ -1,0 +1,49 @@
+name: Ming expressive delivery review
+on:
+  push:
+    branches: ['chatgpt/ming-cpu-review-20261201']
+    paths: ['.github/workflows/ming-expressive-review.yml']
+permissions:
+  contents: write
+jobs:
+  samples:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate expressive pacing experiments
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --no-cache-dir ming-tts-mnn==0.1.3
+          mkdir -p /tmp/expressive
+          ming-tts "The deal is not ready! We need to verify the approved pricing... before we release the contract." --no-prompt -p int8 --threads 4 --seed 17 -o /tmp/urgent.wav
+          ming-tts "The deal is not ready." --no-prompt -p int8 --threads 4 --seed 0 -o /tmp/first.wav
+          ming-tts "We need to verify the approved pricing before we release the contract." --no-prompt -p int8 --threads 4 --seed 0 -o /tmp/second.wav
+          ffmpeg -v error -i /tmp/urgent.wav -af 'atempo=0.95,loudnorm=I=-16:TP=-2:LRA=7' -ar 44100 -ac 1 -c:a libmp3lame -b:a 96k /tmp/expressive/ming-urgent.mp3
+          ffmpeg -v error -i /tmp/first.wav -i /tmp/second.wav -f lavfi -t 0.45 -i anullsrc=r=44100:cl=mono -filter_complex '[0:a]aresample=44100,aformat=channel_layouts=mono,atempo=0.90[a];[1:a]aresample=44100,aformat=channel_layouts=mono,atempo=0.95[b];[a][2:a][b]concat=n=3:v=0:a=1,loudnorm=I=-16:TP=-2:LRA=7[out]' -map '[out]' -ar 44100 -ac 1 -c:a libmp3lame -b:a 96k /tmp/expressive/ming-deliberate.mp3
+          for file in /tmp/expressive/*.mp3; do
+            ffmpeg -v error -xerror -i "$file" -f null -
+            test "$(stat -c%s "$file")" -lt 500000
+            ffprobe -v error -show_entries format=duration,size -of json "$file"
+          done
+      - name: Save generic review clips only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json,base64,urllib.request,pathlib
+          for p in pathlib.Path('/tmp/expressive').glob('*.mp3'):
+              target='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/review/voice-samples/'+p.name
+              body=json.dumps({'message':'Save expressive pacing review sample '+p.name,'content':base64.b64encode(p.read_bytes()).decode(),'branch':'chatgpt/ming-cpu-review-20261201'}).encode()
+              req=urllib.request.Request(target,data=body,method='PUT',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req) as res:
+                  print(json.load(res)['content']['download_url'])
+          PY
