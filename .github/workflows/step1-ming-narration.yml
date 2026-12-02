@@ -9,7 +9,7 @@ jobs:
   render:
     if: ${{ github.event.repository.private == false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,8 +66,9 @@ jobs:
               # Use the bundled model voice for deal desk, the unprompted voice for sales.
               def speak(role,words,i,j):
                   f=d/f'{i}-{j}.wav'
-                  cmd=['ming-tts',words,'-p','int8','--threads','4','--seed',('17' if role=='SALES' else '0'),'-o',str(f)]
-                  if role=='SALES': cmd.append('--no-prompt')
+                  # Unprompted synthesis prevents bundled prompt bleed/repetition.
+                  # Short segments avoid a known long-utterance failure. Maintain role seeds.
+                  cmd=['ming-tts',words,'--no-prompt','-p','int8','--threads','4','--seed',('17' if role=='SALES' else '0'),'-o',str(f)]
                   subprocess.run(cmd,check=True)
                   x=np.frombuffer(run('ffmpeg','-v','error','-i',str(f),'-af','silenceremove=start_periods=1:start_duration=0.03:start_threshold=-55dB','-f','f32le','-ar',str(sr),'-ac','1','-'),dtype=np.float32)
                   assert len(x)>sr*.15 and np.isfinite(x).all() and np.max(np.abs(x))>.001
@@ -81,7 +82,13 @@ jobs:
                       chunks=[]
                       for j,(role,words) in enumerate(lines):
                           if chunks: chunks.append(np.zeros(round(.18*sr),np.float32))
-                          chunks.append(speak(role,words,i,j))
+                          phrases=re.split(r'(?<=[.!?])\s+|(?<=,)\s+(?=and |or |but )',words)
+                          pieces=[]
+                          for k,phrase in enumerate(phrases):
+                              if not phrase.strip(): continue
+                              if pieces: pieces.append(np.zeros(round(.08*sr),np.float32))
+                              pieces.append(speak(role,phrase,i,j*100+k))
+                          chunks.append(np.concatenate(pieces))
                       x=np.concatenate(chunks)
                       start=round((a+.06)*sr);limit=round((min(b,dur)-.08)*sr)-start
                       assert limit>0
