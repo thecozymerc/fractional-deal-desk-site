@@ -9,7 +9,7 @@ jobs:
   render:
     if: ${{ github.event.repository.private == false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,34 +62,62 @@ jobs:
           reports={}
           with tempfile.TemporaryDirectory() as td:
               d=pathlib.Path(td)
-              # Both references are synthetic model voices, not real-person impersonations.
-              # Use the bundled model voice for deal desk, the unprompted voice for sales.
-              def speak(role,words,i,j):
+              # Synthetic unprompted voices, differentiated by seed and light pitch processing.
+              import math
+              cache={}
+              def speak(role,words,i,j,max_seconds):
+                  key=(role,words,round(max_seconds,3))
+                  if key in cache: return cache[key]
                   f=d/f'{i}-{j}.wav'
-                  # Unprompted synthesis prevents bundled prompt bleed/repetition.
-                  # Short segments avoid a known long-utterance failure. Maintain role seeds.
-                  cmd=['ming-tts',words,'--no-prompt','-p','int8','--threads','4','--seed',('17' if role=='SALES' else '0'),'-o',str(f)]
-                  subprocess.run(cmd,check=True)
-                  x=np.frombuffer(run('ffmpeg','-v','error','-i',str(f),'-af','silenceremove=start_periods=1:start_duration=0.03:start_threshold=-55dB','-f','f32le','-ar',str(sr),'-ac','1','-'),dtype=np.float32)
-                  assert len(x)>sr*.15 and np.isfinite(x).all() and np.max(np.abs(x))>.001
-                  return x
+                  # Reject long or implausibly short speech instead of clipping it.
+                  # Alternate seeds only on failed phrases; keep a bounded attempt budget.
+                  for seed in ([17,3,42,9] if role=='SALES' else [0,5,31,12]):
+                      cmd=['ming-tts',words,'--no-prompt','-p','int8','--threads','4','--seed',str(seed),'-o',str(f)]
+                      subprocess.run(cmd,check=True,timeout=150)
+                      x=np.frombuffer(run('ffmpeg','-v','error','-i',str(f),'-af','silenceremove=start_periods=1:start_duration=0.03:start_threshold=-55dB','-f','f32le','-ar',str(sr),'-ac','1','-'),dtype=np.float32)
+                      # Trim only trailing silence, never speech.
+                      if len(x):
+                          active=np.flatnonzero(np.abs(x)>.003)
+                          if len(active): x=x[:min(len(x),active[-1]+round(.12*sr))]
+                      minimum=max(.15,len(words.split())*.09)
+                      if len(x)>=sr*minimum and len(x)<=sr*max_seconds and np.isfinite(x).all() and np.max(np.abs(x))>.001:
+                          # Light pitch separation for role clarity, without impersonating anyone.
+                          if role=='SALES':
+                              x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-af','asetrate=41500,aresample=44100,atempo=1.062651','-f','f32le','-ar',str(sr),'-ac','1','-'],input=x.tobytes(),stdout=subprocess.PIPE,check=True).stdout,dtype=np.float32)
+                          cache[key]=x
+                          print('Accepted phrase',i,j,seed,round(len(x)/sr,2),flush=True)
+                          return x
+                      print('Rejected phrase',i,j,seed,round(len(x)/sr,2),'budget',round(max_seconds,2),flush=True)
+                  raise RuntimeError(f'No suitable Ming utterance for cue {i}, fragment {j}')
+              def cue_audio(i,a,b,lines):
+                  phrases=[]
+                  for role,words in lines:
+                      # The restricted-book line is split into short syntactically complete
+                      # fragments; the original words and ordering are retained exactly.
+                      segments=re.split(r'(?<=[.!?])\s+|(?<=,)\s+(?=and |or |but )',words)
+                      for phrase in segments:
+                          if not phrase.strip(): continue
+                          if i==9 and phrase.startswith('I can forward it'):
+                              pass
+                          phrases.append((role,phrase))
+                  total=sum(len(t.split()) for _,t in phrases)
+                  available=(b-a-.14)*1.24-.08*(len(phrases)-1)
+                  chunks=[]
+                  for j,(role,phrase) in enumerate(phrases):
+                      if chunks: chunks.append(np.zeros(round(.08*sr),np.float32))
+                      budget=available*len(phrase.split())/total
+                      chunks.append(speak(role,phrase,i,j,max(.85,budget)))
+                  return np.concatenate(chunks)
+              a9,b9,l9=dialogue[8]
+              cue_audio(9,a9,b9,l9)
+              print('Problem cue 9 preflight passed',flush=True)
               def build(label,source,cues):
                   original=d/f'{label}-original.mp4';original.write_bytes(source)
                   dur=duration(original)
                   track=np.zeros(round(dur*sr),np.float32)
                   timing=[]
                   for i,(a,b,lines) in enumerate(cues,1):
-                      chunks=[]
-                      for j,(role,words) in enumerate(lines):
-                          if chunks: chunks.append(np.zeros(round(.18*sr),np.float32))
-                          phrases=re.split(r'(?<=[.!?])\s+|(?<=,)\s+(?=and |or |but )',words)
-                          pieces=[]
-                          for k,phrase in enumerate(phrases):
-                              if not phrase.strip(): continue
-                              if pieces: pieces.append(np.zeros(round(.08*sr),np.float32))
-                              pieces.append(speak(role,phrase,i,j*100+k))
-                          chunks.append(np.concatenate(pieces))
-                      x=np.concatenate(chunks)
+                      x=cue_audio(i,a,b,lines)
                       start=round((a+.06)*sr);limit=round((min(b,dur)-.08)*sr)-start
                       assert limit>0
                       ratio=max(1.0,len(x)/limit)
