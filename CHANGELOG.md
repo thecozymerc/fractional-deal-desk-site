@@ -1,3 +1,9 @@
+## 2026-12-03 — S6-P03.4 / Tool 13.2 and S6-P03.1 / Deal Check: Atlas renewal cap calculation
+
+- Contract Analyzer now recognizes an actual 0% renewal freeze without treating the last digit of 2.0%, 0.50%, or 10% as zero. Renewal explanations preserve fractional rates and report the actual rate even above the 7% baseline. A blank custom cap is no longer treated as an explicit zero.
+- Atlas (fictional) now shows $12,000 modeled renewal exposure, $61,202 total modeled exposure, and Deal Health 39/100 through both the preset and Deal Check handoff. The meter and calculation thresholds are unchanged.
+- Historical benchmark notes below describe earlier builds. Run `node --test tests/atlas-renewal.test.cjs` to verify the current behavior.
+
 ## 2026-12-01 — Runbook A Step 1 Python tool hyperlink repair (Issue #7)
 
 - Repaired the **only confirmed broken public tool link** found in the Step 1 audit: GitHub Pages served 404 for `runbook-a-tools/step1_tool_artifact_intake_checker.py`. Both Runbook Tools Hub HTML entry points now link to the verified, public **GitHub source viewer** on `main` (which provides the Raw/download control).
