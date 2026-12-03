@@ -741,7 +741,10 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
 
   <main class="container">
 
-    <!-- 1. THE ANALYZER (WORKING SURFACE FIRST) -->
+    <!-- Dec 3, 2026 Atlas renewal fix: historical benchmark comments below predate this correction.
+       Current Atlas result (preset or Deal Check handoff): a 2.0% renewal cap gives $12,000
+       modeled renewal exposure, $61,202 total modeled exposure, and Deal Health 39/100. -->
+  <!-- 1. THE ANALYZER (WORKING SURFACE FIRST) -->
     <section class="section-block" aria-labelledby="heading-analyzer">
       <div class="section-header">
         <h2 class="section-title" id="heading-analyzer">The Analyzer — Upload or Paste a Contract</h2>
@@ -2071,6 +2074,10 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
     return true;
   }
 
+  function formatUpliftPercent(rate) {
+    return (rate * 100).toFixed(6).replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, ".0") + "%";
+  }
+
   function detectContractSignalsForLedger(text, checks, flagReport, rawInputs) {
     var map = checkMap(checks);
     var flags = (flagReport && flagReport.flags) ? flagReport.flags : [];
@@ -2114,8 +2121,9 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
     }
 
     var upliftCapPct = (rawInputs && rawInputs.upliftCapPct != null && rawInputs.upliftCapPct !== "") ? Number(rawInputs.upliftCapPct) / 100 : null;
-    var hasUpliftFreezeText = /(?:no\s+price\s+increase|0%\s*uplift|price\s+freeze|locked\s+pricing|waive[sd]?\s+[^.\n]{0,25}uplift)/i.test(text);
-    var textUpliftMatch = /(?:increase|uplift|escalat\w+)[^.\n]{0,50}?(\d+(?:\.\d+)?)\s*%/i.exec(text);
+    // Match a complete zero percentage, not the suffix of 2.0%, 0.50%, or 10%.
+    var hasUpliftFreezeText = /(?:no\s+price\s+increase|(?:^|[^\w.+-])0(?:\.0+)?\s*%\s*uplift\b|price\s+freeze|locked\s+pricing|waive[sd]?\s+[^.\n]{0,25}uplift)/i.test(text);
+    var textUpliftMatch = /(?:increase|uplift|escalat\w+)[^.\n]{0,50}?(\d+(?:\.\d+)?|\.\d+)\s*%/i.exec(text);
     if (hasUpliftFreezeText) {
       upliftCapPct = 0;
     } else if (textUpliftMatch) {
@@ -2223,7 +2231,7 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
       landClauses.push("Initial term anchor: \"" + sig.map.term.excerpt + "\"");
     }
     if (!cells.L3_RenewalUplift.active) {
-      landClauses.push("Year-2 renewal uplift protected at " + (sig.upliftCapPct * 100).toFixed(1) + "% (Month-13 Clawback Probability: " + clawbackProb + "%).");
+      landClauses.push("Year-2 renewal uplift protected at " + formatUpliftPercent(sig.upliftCapPct) + " (Month-13 Clawback Probability: " + clawbackProb + "%).");
     }
     if (!landClauses.length) {
       landClauses.push("Expansion recovery multiple is " + ltvRecoveryMultiple.toFixed(2) + "x against $" + totalLeak.toLocaleString() + " Year-1 leak.");
@@ -2547,8 +2555,8 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
     var upliftShortfall = Math.max(0, 0.07 - sig.upliftCapPct);
     var l3Amount = Math.round(upliftShortfall * acv);
     var l3Source = l3Amount > 0
-      ? ("Renewal uplift capped/eroded at " + (sig.upliftCapPct * 100).toFixed(1) + "% vs. 7.0% standard price escalator." + (map.renewal && map.renewal.found ? " Clause: \"" + map.renewal.excerpt + "\"" : ""))
-      : "Standard 7.0% renewal uplift protected ($0 Year-2 uplift erosion).";
+      ? ("Renewal uplift capped/eroded at " + formatUpliftPercent(sig.upliftCapPct) + " vs. 7.0% standard price escalator." + (map.renewal && map.renewal.found ? " Clause: \"" + map.renewal.excerpt + "\"" : ""))
+      : ("Renewal uplift at " + formatUpliftPercent(sig.upliftCapPct) + " meets or exceeds the 7.0% standard ($0 Year-2 uplift erosion).");
 
     /* L4: Silent Contraction / Commit True-Down / Rollover / Setoff Exposure */
     var l4Active = (sig.trueDownFlag || sig.rolloverFlag) ? 1 : 0;
@@ -3388,7 +3396,7 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
           discountPct: inputDiscountEl ? Number(inputDiscountEl.value) : 0,
           netDays: inputNetDaysEl ? Number(inputNetDaysEl.value) : 30,
           billingFreq: inputBillingEl ? inputBillingEl.value : "annual",
-          upliftCapPct: inputUpliftEl ? Number(inputUpliftEl.value) : 7,
+          upliftCapPct: inputUpliftEl && inputUpliftEl.value !== "" ? Number(inputUpliftEl.value) : null,
           termYears: inputTermEl ? Number(inputTermEl.value) : 1
         };
       }
@@ -4718,14 +4726,14 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
           atlasLed.baselineAcv === 240000 &&
           atlasLed.cells.L1_UnitDiscount.amount === 16800 &&
           atlasLed.cells.L2_FloatDrag.amount === 5762 &&
-          atlasLed.cells.L3_RenewalUplift.amount === 16800 &&
+          atlasLed.cells.L3_RenewalUplift.amount === 12000 &&
           atlasLed.cells.L4_CommitTrueDown.amount === 10800 &&
           atlasLed.cells.L5_RevRecHoldback.amount === 8640 &&
           atlasLed.cells.L6_LiabilityReserve.amount === 7200 &&
-          atlasLed.totalLeak === 66002 &&
-          atlasLed.truePocketRev === 173998 &&
-          atlasLed.dealHealthScore === 38,
-          "Project Atlas native ledger / Deal Health 38 mismatch: leak=" + atlasLed.totalLeak + " health=" + atlasLed.dealHealthScore
+          atlasLed.totalLeak === 61202 &&
+          atlasLed.truePocketRev === 178798 &&
+          atlasLed.dealHealthScore === 39,
+          "Project Atlas native ledger / Deal Health 39 mismatch: leak=" + atlasLed.totalLeak + " health=" + atlasLed.dealHealthScore
         );
 
         /* Fix 1 Probe: Every raised flag and found check on Project Atlas locates its exact character span in atlas.text; absence checks return null */
@@ -4746,7 +4754,7 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
         /* Fix 2 Probe: Before-Fix-2 Default Inputs vs. After-Fix-2 Full Bridged Deal Inputs */
         var unbridgedDefaults = { acv: 100000, discountPct: 0, netDays: 30, billingFreq: "annual", upliftCapPct: 7, termYears: 1 };
         var beforeFix2Led = A.computeLedgerAndIndicators(atlas.text, atlasCh, atlasFl, unbridgedDefaults);
-        console.assert(beforeFix2Led.totalLeak === 18100 && beforeFix2Led.dealHealthScore === 50, "Pre-Fix-2 baseline sanity check mismatch");
+        console.assert(beforeFix2Led.totalLeak === 16100 && beforeFix2Led.dealHealthScore === 50, "Pre-Fix-2 baseline sanity check mismatch");
 
         var bridgedPayload = {
           text: atlas.text,
@@ -4756,9 +4764,9 @@ STAGE 3 DECLARATIONS (NOV 19, 2026 — BUILD SPEC SECTION 8 STAGE 3 FINAL ON STA
         var extractedBridgeInputs = extractInboundBridgeInputs(bridgedPayload);
         var afterFix2Led = A.computeLedgerAndIndicators(bridgedPayload.text, atlasCh, atlasFl, extractedBridgeInputs);
         console.assert(
-          afterFix2Led.totalLeak === 66002 &&
-          afterFix2Led.truePocketRev === 173998 &&
-          afterFix2Led.dealHealthScore === 38,
+          afterFix2Led.totalLeak === 61202 &&
+          afterFix2Led.truePocketRev === 178798 &&
+          afterFix2Led.dealHealthScore === 39,
           "Fix 2 Bridge Project Atlas parity fail: leak=" + afterFix2Led.totalLeak + " health=" + afterFix2Led.dealHealthScore
         );
 
