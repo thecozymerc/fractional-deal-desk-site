@@ -1,4 +1,4 @@
-## 2026-12-03 — Atlas renewal cap calculation
+## 2026-12-03 — S6-P03.4 / Tool 13.2 and S6-P03.1 / Deal Check: Atlas renewal cap calculation
 
 - Contract Analyzer now recognizes an actual 0% renewal freeze without treating the last digit of 2.0%, 0.50%, or 10% as zero. Renewal explanations preserve fractional rates and report the actual rate even above the 7% baseline. A blank custom cap is no longer treated as an explicit zero.
 - Atlas (fictional) now shows $12,000 modeled renewal exposure, $61,202 total modeled exposure, and Deal Health 39/100 through both the preset and Deal Check handoff. The meter and calculation thresholds are unchanged.
