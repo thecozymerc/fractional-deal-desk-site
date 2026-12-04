@@ -1,3 +1,10 @@
+## 2026-12-03 — Whole-site audit fixes: proof links, honest copy (same branch, awaiting owner merge)
+
+- Proof strip (homepage, services, about + index copies): moved inside main; its 12 links are now relative and resolve under both the root domain and the GitHub project prefix (link assertion 24/24 across both bases). Copy: 'built and tested against 50 internal acceptance checks' replaces 'certified 50/50'.
+- Homepage solver card: the 'actual workbook / yellow cells' claim is gone; copy now describes the solver's presets and inputs, which the solver page actually offers.
+- Booking-only marketing replaced with the working proof next step (the Step 1 pull story) on: homepage hero note, Start Here block, final CTA, Deal Check tool note; services How We Start Step 1 and the billing section's next step; about Next section. All booking buttons remain held; no Calendar change.
+- Verified: page/index pairs byte-identical; zero visible teardown or 50/50 copy remains on the three pages; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS. CODE-MAP v91.
+
 ## 2026-12-03 — C7 CSV follow-up (same branch, awaiting owner merge)
 
 - Legacy Kestrel CSV sample: the in-file legacy banner is removed (a real CSV parser read it as a pseudo-record). The legacy-case warning now lives in the Runbook A Tools & Samples Hub above the Step 1 samples. The CSV is pure data: header on line 1, exactly 33 CRM records, every record 7 fields. CRM-11's audit note is now quoted, so "$264,000" no longer splits its field; wording and meaning unchanged.
