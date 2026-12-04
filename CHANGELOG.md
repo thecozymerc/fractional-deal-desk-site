@@ -1,3 +1,10 @@
+## 2026-12-03 — Audit hold on booking buttons + C7 repairs (same branch, awaiting owner merge)
+
+- Booking buttons HELD on homepage, services, about, Deal Check, and Contract Analyzer (+ index copies): all 26 live anchors to the shared booking link are commented out with original markup preserved. Reason: the calendar behind the link is titled 'Live Deal Red-Flag Teardown (25 min)' and its form requires a real stalled $50k+ deal — not the offer the pages describe. Restore only when a verified Sprint booking path is named. No Calendar settings changed.
+- C7 repairs on the legacy Kestrel samples: CSV header row back on line 1 (legacy notice moved to the end of the file); pricing-spreadsheet Python sample shebang back on line 1; redlined-contract and approval-thread legacy warnings now render as visible blockquotes instead of HTML comments.
+- Two generated .pyc files restored to main's versions, removing them from this PR's diff. No pre-existing main files deleted.
+- Verified: all page/index byte copies identical; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS. CODE-MAP v89.
+
 ## 2026-12-03 — Buyer-path fixes (same branch, awaiting owner merge)
 
 - Homepage, services, and about pages: 'Step 1 — see the proof' strip added (checker demo, pull story, Primary Source Gate, Runbook A hub).

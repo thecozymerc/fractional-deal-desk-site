@@ -1,4 +1,3 @@
-# LEGACY TRAINING CASE - OPP-2026-4819 ($240,000). Step 1 v1.4 uses the $783,900 case (0068c00000xR9pLQAS); this file is the earlier case, kept for Steps 2-6 sample continuity. Do not mix the two cases in one run.
 Line_No,Field_API_Name,Field_Label,CRM_Value,Last_Modified_UTC,Modified_By,System_Audit_Note
 CRM-01,Opportunity_Id,Opportunity ID,OPP-2026-4819,2026-08-14 13:20 UTC,Jordan Reyes,Created from Inbound Enterprise Demo
 CRM-02,Account_Name,Account Name,"Kestrel Industrial Holdings, Inc.",2026-08-14 13:20 UTC,Jordan Reyes,Parent Enterprise Account (Midwest Manufacturing)
@@ -33,3 +32,4 @@ CRM-30,Buyer_Legal_Contact__c,Customer Legal Contact,Nadia Benali — General Co
 CRM-31,Last_Customer_Email__c,Last Verified Customer Contact,2026-11-16 16:30 UTC,2026-11-16 16:30 UTC,Email Sync,Derek Halvorsen chasing status before Dec 2 CFO budget committee
 CRM-32,NextStep,AE Next Step,"Waiting on Kestrel legal to finish minor redlines; VP Marcus verbally green-lit $240K, targeting signature Friday",2026-11-20 17:45 UTC,Jordan Reyes,Contradicts Nov 6 GC email and Nov 9 Deal Desk HARD HOLD
 CRM-33,AE_Forecast_Notes__c,AE Forecast Call Commentary,"Buyer loves product and $240K 3-year ramp is locked. Kestrel legal is just slow in November. Marcus already gave verbal OK.",2026-11-20 17:45 UTC,Jordan Reyes,Primary source of AE narrative quarantined in Step 1
+# LEGACY TRAINING CASE - OPP-2026-4819 ($240,000). Step 1 v1.4 uses the $783,900 case (0068c00000xR9pLQAS); this file is the earlier case, kept for Steps 2-6 sample continuity. Do not mix the two cases in one run.
