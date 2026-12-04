@@ -1,5 +1,5 @@
 # User Guide — Primary Source Gate
-**Tool version 1.4 — proposed release; supersedes v1.3 only after owner merge.**
+**Tool version 1.4 — released. Merged Dec 1, 2026 (PRs #18/#19); Step 1 certified 50/50.**
 
 ## USE CASE
 Run this at the start of the Step 1 diagnostic. Work from actual native files, not the AE's story. Six categories remain: CRM, quote/pricing spreadsheet, contract/order form, approval thread, price book/discount rules, and every applicable governing pricing playbook.

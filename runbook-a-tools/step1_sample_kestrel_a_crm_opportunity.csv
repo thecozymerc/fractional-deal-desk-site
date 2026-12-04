@@ -1,3 +1,4 @@
+# LEGACY TRAINING CASE - OPP-2026-4819 ($240,000). Step 1 v1.4 uses the $783,900 case (0068c00000xR9pLQAS); this file is the earlier case, kept for Steps 2-6 sample continuity. Do not mix the two cases in one run.
 Line_No,Field_API_Name,Field_Label,CRM_Value,Last_Modified_UTC,Modified_By,System_Audit_Note
 CRM-01,Opportunity_Id,Opportunity ID,OPP-2026-4819,2026-08-14 13:20 UTC,Jordan Reyes,Created from Inbound Enterprise Demo
 CRM-02,Account_Name,Account Name,"Kestrel Industrial Holdings, Inc.",2026-08-14 13:20 UTC,Jordan Reyes,Parent Enterprise Account (Midwest Manufacturing)

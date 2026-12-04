@@ -1,3 +1,11 @@
+## 2026-12-03 — Solidity fixes (branch claude/solidity-fixes-2026-12-03, awaiting owner merge)
+
+- CODE-MAP v87: Nov 19 Atlas figures in the Deal Check / Contract Analyzer entries marked SUPERSEDED with the current $61,202 / Deal Health 39 (PR #24); the historical record itself is unchanged.
+- Runbook A v1.4 user guides (Intake Checker, Primary Source Gate): stale 'proposed release' headers replaced with the Dec 1, 2026 release + 50/50 certification statement.
+- Step 1 video players (checker demo, pull story): retired ConteWorks masthead replaced with 'Fractional Deal Desk & Contract Management'.
+- Legacy Step 1 Kestrel samples (OPP-2026-4819, $240,000): LEGACY TRAINING CASE headers added, separating them from the v1.4 $783,900 case.
+- Verified: atlas-renewal tests 12/12, Python suite 31 OK, gate scenarios 22 PASS. No routes, tools, or math changed.
+
 ## 2026-12-03 — S6-P03.4 / Tool 13.2 and S6-P03.1 / Deal Check: Atlas renewal cap calculation
 
 - Contract Analyzer now recognizes an actual 0% renewal freeze without treating the last digit of 2.0%, 0.50%, or 10% as zero. Renewal explanations preserve fractional rates and report the actual rate even above the 7% baseline. A blank custom cap is no longer treated as an explicit zero.
