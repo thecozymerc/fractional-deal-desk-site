@@ -1,1 +1,73 @@
-{"noindex_files":["runbook-a-tools/step2_sample_kestrel_uw_fcm_problem_representation.html","runbook-a-tools/step3_sample_kestrel_surgical_sieve_differential.html","runbook-a-tools/step4_sample_kestrel_3window_deal_engine.html","runbook-a-tools/step5_sample_kestrel_twed_ely_graber_timeout.html","runbook-a-tools/step6_sample_kestrel_snapps_readout.html"],"notes":"Curated search catalog for scripts/build_site_index.py. Keywords below were verified present in each page's own content or inline script data on Dec 4, 2026 (Muse grep pass at 257f98d) — they exist so terms that live only inside a tool's JavaScript (check lists, flag tables) are findable without hidden HTML text.","page_keywords":{"runbook-a-tools/step1_tool_primary_source_gate.html":["intake checker","intake gate","primary source","manifest","six items","go no-go"],"runbook-a-tools/step3_tool_surgical_sieve_differential.html":["ASC 606","surgical sieve","prioritized differential"],"runbook-a-tools/step4_tool_3window_deal_engine.html":["Net-60","MFN","most favored","liability","indemnification","SLA","termination for convenience","contract flags","leak waterfall","behavioral verdict"],"runbook-a-tools/step6_tool_snapps_readout_builder.html":["SNAPPS","executive readout","commercial bridge"],"tools/contract-analyzer/index.html":["auto-renewal","force majeure","governing law","IP ownership","confidentiality","service level","DPA","data processing","contract checks","clause review"],"tools/deal-pricing-solver/index.html":["PUPM","per user per month","deal pricing","price solver"],"tools/sample-playbooks/index.html":["pricing playbook","discount rules","approval matrix","unified playbook","sample playbooks"]},"site_origin":"https://fractional-deal-desk-site.pages.dev","utility_files":["404.html","googlee4cbe1f47fe09ef6.html"]}
+{
+  "noindex_files": [
+    "runbook-a-tools/step2_sample_kestrel_uw_fcm_problem_representation.html",
+    "runbook-a-tools/step3_sample_kestrel_surgical_sieve_differential.html",
+    "runbook-a-tools/step4_sample_kestrel_3window_deal_engine.html",
+    "runbook-a-tools/step5_sample_kestrel_twed_ely_graber_timeout.html",
+    "runbook-a-tools/step6_sample_kestrel_snapps_readout.html"
+  ],
+  "notes": "Curated search catalog for scripts/build_site_index.py. Keywords below were verified present in each page's own content or inline script data on Dec 4, 2026 (Muse grep pass at 257f98d) — they exist so terms that live only inside a tool's JavaScript (check lists, flag tables) are findable without hidden HTML text.",
+  "page_keywords": {
+    "runbook-a-tools/step1_tool_primary_source_gate.html": [
+      "intake checker",
+      "intake gate",
+      "primary source",
+      "manifest",
+      "six items",
+      "go no-go"
+    ],
+    "runbook-a-tools/step3_tool_surgical_sieve_differential.html": [
+      "ASC 606",
+      "surgical sieve",
+      "prioritized differential"
+    ],
+    "runbook-a-tools/step4_tool_3window_deal_engine.html": [
+      "Net-60",
+      "MFN",
+      "most favored",
+      "liability",
+      "indemnification",
+      "SLA",
+      "termination for convenience",
+      "contract flags",
+      "leak waterfall",
+      "behavioral verdict"
+    ],
+    "runbook-a-tools/step6_tool_snapps_readout_builder.html": [
+      "SNAPPS",
+      "executive readout",
+      "commercial bridge"
+    ],
+    "tools/contract-analyzer/index.html": [
+      "auto-renewal",
+      "force majeure",
+      "governing law",
+      "IP ownership",
+      "confidentiality",
+      "service level",
+      "DPA",
+      "data processing",
+      "contract checks",
+      "clause review"
+    ],
+    "tools/deal-pricing-solver/index.html": [
+      "PUPM",
+      "per user per month",
+      "deal pricing",
+      "price solver"
+    ],
+    "tools/sample-playbooks/index.html": [
+      "pricing playbook",
+      "discount rules",
+      "approval matrix",
+      "unified playbook",
+      "sample playbooks"
+    ]
+  },
+  "site_origin": "https://fractional-deal-desk-site.pages.dev",
+  "utility_files": [
+    "404.html",
+    "googlee4cbe1f47fe09ef6.html",
+    "search/index.html"
+  ]
+}

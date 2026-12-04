@@ -138,7 +138,10 @@ def category(rel):
     if rel.startswith("tools/sample-playbooks"):
         return "Playbook"
     if rel.startswith("tools/"):
-        if rel == "tools/index.html" or rel.count("/") == 2:
+        partitions = ("tools/pricing-engines/", "tools/contract-operations/",
+                      "tools/executive-intelligence/",
+                      "tools/stories-and-sandboxes/")
+        if rel == "tools/index.html" or rel.startswith(partitions):
             return "Tool Hub"
         return "Tool"
     return "Core Page"
@@ -183,6 +186,43 @@ def build(catalog):
     return records, mirrors, skipped_noindex
 
 
+def render_directory(records):
+    """Static categorized directory injected into search/index.html so the
+    full page list is usable with JavaScript off or the index fetch failed.
+    Links are relative to /search/ (one level below the site root)."""
+    order = ["Core Page", "Tool Hub", "Tool", "Contracts Library",
+             "Playbook", "Runbook A", "Runbook A Tool", "Runbook A Demo",
+             "Runbook A Sample"]
+    groups = {}
+    for r in records:
+        groups.setdefault(r["category"], []).append(r)
+    out = []
+    for cat in order:
+        if cat not in groups:
+            continue
+        out.append('    <section class="dir-group">')
+        out.append("      <h2>%s</h2>" % cat)
+        out.append("      <ul>")
+        for r in sorted(groups[cat], key=lambda x: x["title"]):
+            desc = (" — " + r["description"]) if r["description"] else ""
+            out.append('        <li><a href="..%s">%s</a>%s</li>'
+                       % (r["url"], r["title"], desc))
+        out.append("      </ul>")
+        out.append("    </section>")
+    return "\n".join(out)
+
+
+def inject_directory(page_html, records):
+    start = "<!-- SITE-DIRECTORY:START -->"
+    end = "<!-- SITE-DIRECTORY:END -->"
+    if start not in page_html or end not in page_html:
+        return None
+    rendered = render_directory(records)
+    return re.sub(re.escape(start) + r".*?" + re.escape(end),
+                  start + "\n" + rendered + "\n    " + end,
+                  page_html, flags=re.S)
+
+
 def render_index(records):
     slim = [{k: v for k, v in r.items() if k != "file"} for r in records]
     return json.dumps({"pages": slim}, indent=1, ensure_ascii=False) + "\n"
@@ -219,12 +259,21 @@ def main():
     index_out = render_index(records)
     sitemap_out = render_sitemap(records, catalog["site_origin"])
     print("search-index.json bytes: %d" % len(index_out.encode("utf-8")))
+    search_page_path = os.path.join(ROOT, "search", "index.html")
+    search_out = None
+    if os.path.exists(search_page_path):
+        with open(search_page_path, encoding="utf-8") as f:
+            search_out = inject_directory(f.read(), records)
+        if search_out is None:
+            print("WARNING: search/index.html has no directory markers")
     if "--dry-run" in sys.argv:
         return 0
     if "--check" in sys.argv:
         bad = 0
-        for path, want in ((INDEX_PATH, index_out),
-                           (SITEMAP_PATH, sitemap_out)):
+        pairs = [(INDEX_PATH, index_out), (SITEMAP_PATH, sitemap_out)]
+        if search_out is not None:
+            pairs.append((search_page_path, search_out))
+        for path, want in pairs:
             try:
                 with open(path, encoding="utf-8") as f:
                     have = f.read()
@@ -241,7 +290,13 @@ def main():
         f.write(index_out)
     with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
         f.write(sitemap_out)
-    print("wrote assets/search-index.json and sitemap.xml")
+    if search_out is not None:
+        with open(search_page_path, "w", encoding="utf-8") as f:
+            f.write(search_out)
+        print("wrote assets/search-index.json, sitemap.xml, "
+              "and the search/index.html directory")
+    else:
+        print("wrote assets/search-index.json and sitemap.xml")
     return 0
 
 

@@ -1,0 +1,677 @@
+{
+ "pages": [
+  {
+   "url": "/about/",
+   "title": "About · Fractional Deal Desk & Contract Management",
+   "category": "Core Page",
+   "description": "If your deals are getting stuck, I find out why, fix the process, and build the guardrails that keep the next deal from getting stuck the same way.",
+   "headings": [
+    "Complex enterprise deals, done right the first time.",
+    "The Mess — The deal is not stuck for the reason people say it is.",
+    "How the mess gets made",
+    "How I Work — The big work is reading the process.",
+    "The Work Behind It — Learned by doing it.",
+    "Google"
+   ],
+   "keywords": [],
+   "text": "favicon links: Added and . 2. Lead photo block (C6): Changed the lead .id-block img src from \"../assets/business-photo.jpg\" to \"../assets/about-photo.jpg\" (retaining alt=\"Joseph Conte\" width=\"240\" height=\"240\") so the casual, smiling photo leads the About page. 3. Secondary contextual photo block (C6): Placed the formal suit portrait (../assets/business-photo.jpg, width=\"180\" height=\"180\", smaller than the 240x240 lead, with distinguishing alt=\"Joseph Conte in formal business attire\") in a secondary .id-block frame in the lower \"The Work Behind It\" section. Every other byte of copy, headings, and links is 100% byte-identical to the supplied file. Self-Check Results: - Casual, smiling photo (",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/",
+   "title": "Fractional Deal Desk & Contract Management",
+   "category": "Core Page",
+   "description": "Fractional deal desk and contract management for founders and revenue leaders at B2B software companies. Complex enterprise deals, done right the first time.",
+   "headings": [
+    "Complex enterprise deals, done right the first time.",
+    "Deal Pricing Solver — Sample",
+    "The deal is not stuck for the reason people say it is.",
+    "The big work is reading the process.",
+    "Why Me Instead of a Big Firm?",
+    "These rules are stated up front so the wrong clients can screen themselves out before we ever get on a call."
+   ],
+   "keywords": [],
+   "text": "favicon links: Added and . 2. Operator photo block (C6): Changed the Operator lead image src from \"assets/business-photo.jpg\" to \"assets/about-photo.jpg\" (retaining alt=\"Joseph Conte\" width=\"320\" height=\"320\"). The suit photo is removed from the Homepage entirely. Every other byte of copy, markup, links, and structure is 100% byte-identical to the supplied file. Self-Check Results: - Casual, smiling photo (assets/about-photo.jpg) leads the Operator section at 320x320 with alt=\"Joseph Conte\". - Suit photo does not appear on the Homepage. - All copy, proof-strip anchors, and tool links are byte-identical to the supplied file. Responsive-Mode Statement: - Both designed responsive modes (desktop",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/",
+   "title": "Runbook A — Tools & Samples Hub",
+   "category": "Runbook A",
+   "description": "Runbook A hub: the six-step deal diagnostic workflow — 20 reusable browser tools and fictional Kestrel training samples in one searchable index.",
+   "headings": [
+    "Runbook A — Tools &amp; Samples Hub",
+    "Step 1 — Pull Raw Artifacts: Primary-Source Check (10 Min)",
+    "Step 2 — Focused History &amp; Problem Representation (30 Min)",
+    "Step 3 — Surgical Sieve: Prioritized Differential (30 Min)",
+    "Step 4 — Forensic Verification (30 Min)",
+    "Step 5 — Mandatory Diagnostic Time-Out (10 Min)"
+   ],
+   "keywords": [],
+   "text": "Runbook A — Tools & Samples Hub &larr; Home Proof of Work Search Runbook A — Tools & Samples Hub Runbook A: 20 reusable tools and 21 samples: the current Kestrel case (opportunity 0068c00000xR9pLQAS, $783,900 v7) plus the separately simulated ExampleCo confirmation email. Existing Drive access controls apply. Step 2–6 reports are the original worked outputs, not a new execution under the six-category gate. Older $240K sample files are retained in repository history but are no longer the current index. UW FCM &rarr; Primary-Source Check &rarr; Surgical Sieve &rarr; Ely / Graber / TWED Time-Out &rarr; SNAPPS Readout 42 Total Clickable Files 20 Reusable Tools 22 Samples (incl. ExampleCo) 6 Runb",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step1_artifact_pull_story_v14.html",
+   "title": "Fractional Deal Desk & Contract Management | The $783,900 Deal That Isn't Ready",
+   "category": "Runbook A Demo",
+   "description": "A fictional Kestrel training scenario showing how to request, inventory and verify primary-source deal evidence.",
+   "headings": [
+    "The $783,900 deal that isn't ready"
+   ],
+   "keywords": [],
+   "text": "Fractional Deal Desk & Contract Management | The $783,900 Deal That Isn't Ready CONTEWORKS ← Back to Runbook A tools and samples RUNBOOK A / STEP 1 / FICTIONAL TRAINING DRAMATIZATION The $783,900 deal that isn't ready A sales rep wants approval today. A deal desk reviewer wants the evidence. Follow the Artifact Pull Script v1.4 through the six categories, expected-document manifest, restricted-book firewall and intake handoff. 2 min 10 sec · Fictional Kestrel scenario · Synthetic character voices · No actual client, approval or tool result is depicted. Loading the training video… Retry video Read the actual Artifact Pull Script v1.4 Open the example manifest Save the video Illustrative train",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step1_checker_video_v14.html",
+   "title": "Fractional Deal Desk & Contract Management | Artifact Intake Checker v1.4 demonstration",
+   "category": "Runbook A Demo",
+   "description": "Watch the Artifact Intake Checker v1.4 run three fictional Kestrel training cases in 45 seconds: GREEN to proceed, YELLOW HOLD, RED hard stop.",
+   "headings": [
+    "Artifact Intake Checker v1.4",
+    "What the three runs show"
+   ],
+   "keywords": [],
+   "text": "Fractional Deal Desk & Contract Management | Artifact Intake Checker v1.4 demonstration ← Runbook A Tools & Samples Fractional Deal Desk & Contract Management · Step 1 · Tool demonstration Artifact Intake Checker v1.4 Three actual runs of the shipped Python checker against fictional Kestrel training evidence. The 45-second demonstration shows how the expected-document inventory changes the verdict. Your browser does not support embedded video. Open the MP4 . Open or download the video What the three runs show Complete evidence — GREEN: all six categories and expected components received. Missing discount rules — YELLOW CONDITIONAL HOLD: the price book alone does not establish completeness. M",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step1_sample_kestrel_primary_source_gate.html",
+   "title": "Runbook A — Step 1 Kestrel Sample v1.4 (6 Items)",
+   "category": "Runbook A Sample",
+   "description": "Worked fictional Kestrel v1.4 sample ($783,900) for the Step 1 intake gate. Intake clearance shows readiness only; it is not a deal approval.",
+   "headings": [
+    "SIMULATED TRAINING ONLY — Kestrel v1.4",
+    "Runbook A — Step 1: Kestrel Worked Example (v1.4 — 6 Categories)",
+    "Current sample source files",
+    "1. Deal Intake Header",
+    "2. Mandatory 6-Artifact Primary-Source Check",
+    "2b. Artifact (f) Pricing Playbooks — Provenance &amp; Proprietary Opt-Out Card"
+   ],
+   "keywords": [],
+   "text": "Runbook A — Step 1 Kestrel Sample v1.4 (6 Items) SIMULATED TRAINING ONLY — Kestrel v1.4 Current $783,900 v7 fictional worked case. The ten-file receipt list and sign-offs are prefilled only to demonstrate a complete intake; no actual file receipt, client authorization or deal approval is certified by this page. Keep the ExampleCo confirmation separate. Edit the receipt list to test missing expected components, then re-attest receipt and the firewall. Download sample inventory · Staging and test instructions · Open blank production gate . Pricing Lead email confirmation: File the Pricing Lead confirmation as a nonempty CONFIRMED_NONE email, PDF, screenshot or other supported document. The int",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step1_tool_primary_source_gate.html",
+   "title": "Runbook A — Step 1 Primary-Source Intake Gate (6 Items)",
+   "category": "Runbook A Tool",
+   "description": "Run the Step 1 primary-source intake gate in your browser: check six deal artifacts against their sources and get a go or no-go verdict.",
+   "headings": [
+    "Runbook A — Step 1: Primary-Source Check &amp; Artifact Intake Gate (10 Min — 6 Items)",
+    "1. Deal Intake Header",
+    "2. Mandatory 6-Artifact Primary-Source Check",
+    "2b. Artifact (f) Pricing Playbooks — Provenance &amp; Proprietary Opt-Out Card",
+    "2c. Expected Component Inventory (Required)",
+    "3. AE-Story &amp; Screen-Shown Rule Quarantine Compliance"
+   ],
+   "keywords": [
+    "intake checker",
+    "intake gate",
+    "primary source",
+    "manifest",
+    "six items",
+    "go no-go"
+   ],
+   "text": "Runbook A — Step 1 Primary-Source Intake Gate (6 Items) Pricing Lead email confirmation: File the Pricing Lead confirmation as a nonempty CONFIRMED_NONE email, PDF, screenshot or other supported document. The intake checker counts document presence only; the human reviewer verifies sender, authority, meaning and authenticity. Check the firewall box after recording the evidence and confirming the playbook structure. A GREEN intake is not deal approval. Runbook A — Step 1: Primary-Source Check & Artifact Intake Gate (10 Min — 6 Items) Tool version 1.4 — reviewer-declared component inventory; document presence only; human reviewer verifies evidence. The Pricing Book Firewall remains a RED hard ",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step2_tool_uw_fcm_problem_representation.html",
+   "title": "Runbook A — Step 2 UW FCM Problem Representation Builder",
+   "category": "Runbook A Tool",
+   "description": "Build a Step 2 UW FCM problem representation in 60–90 seconds from verified facts only: who, what, when, where, how long, how severe, what changed.",
+   "headings": [
+    "Runbook A — Step 2: UW FCM Problem Representation Builder (60–90 Sec Target)",
+    "1. Deal Header",
+    "2. Seven UW FCM Verified-Fact Elements",
+    "3. Final 60–90 Second UW FCM Problem Representation (Read Aloud to Client)",
+    "4. Explicitly Flagged UNVERIFIED Gaps (Excluded from Confirmed Facts)"
+   ],
+   "keywords": [],
+   "text": "Runbook A — Step 2 UW FCM Problem Representation Builder Runbook A — Step 2: UW FCM Problem Representation Builder (60–90 Sec Target) Synthesize ONLY verified primary-source facts across Who, What, When, Where, How Long, How Severe, and What Changed. STEP 2 TIMER 30:00 Start Reset DRAFTING: Target 150–225 words (60–90 seconds spoken at 150 WPM) with zero hearsay words. Words: 0 Est. Read Time: 0 sec Verified Elements: 0 / 7 Hearsay Flags: 0 1. Deal Header Account Name CRM Opportunity ID Diagnostic Date Clinician / Scribe 2. Seven UW FCM Verified-Fact Elements UW FCM Element Verified Fact Statement (Primary-Source Fact Only) Step 1 Artifact Citation (File + Line/Cell) Verification Tag Auto-As",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step3_tool_surgical_sieve_differential.html",
+   "title": "Runbook A — Step 3 Surgical Sieve & Prioritized Differential",
+   "category": "Runbook A Tool",
+   "description": "Run the Step 3 surgical sieve: scan all five QTC buckets, set a leading hypothesis, ROWS threat, and two alternatives before locking a diagnosis.",
+   "headings": [
+    "Runbook A — Step 3: Surgical Sieve &amp; Prioritized Differential (30 Min)",
+    "1. Case Anchor (Tied to Step 2 Problem Representation)",
+    "2. Mandatory 5-Bucket QTC Surgical Sieve (Q1 Block B)",
+    "3. Prioritized Differential Diagnosis (Leading + ROWS + 2 Alternatives)",
+    "${esc(d.role)}"
+   ],
+   "keywords": [
+    "ASC 606",
+    "surgical sieve",
+    "prioritized differential"
+   ],
+   "text": "Runbook A — Step 3 Surgical Sieve & Prioritized Differential Runbook A — Step 3: Surgical Sieve & Prioritized Differential (30 Min) Anti-Anchoring Rule: Scan ALL 5 QTC buckets from Q1 Block B before locking your Leading Hypothesis, ROWS Threat, and 2 Alternatives. STEP 3 TIMER 30:00 Start Reset RED — ANTI-ANCHORING STOP: Scan all 5 QTC buckets and complete all 4 differential slots before Step 4. Buckets Documented: 0 / 5 Composite Risk: 0 / 125 Differential Slots: 0 / 4 1. Case Anchor (Tied to Step 2 Problem Representation) Account Name CRM Opportunity ID Diagnostic Date Clinician Step 2 Verified Problem Representation Anchor (1-2 Line Reference) 2. Mandatory 5-Bucket QTC Surgical Sieve (Q1 ",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step4_tool_3window_deal_engine.html",
+   "title": "Runbook A — Step 4: 3-Window Deal Engine (Leak Waterfall, Behavioral Verdict, 51 Contract Flags)",
+   "category": "Runbook A Tool",
+   "description": "Run the Step 4 3-window deal engine: a leak waterfall, a behavioral verdict, and a full 51-contract-flag audit in one reusable browser workbench.",
+   "headings": [
+    "Runbook A — Step 4: 3-Window Deal Engine (Reusable Forensic Workbench)",
+    "Window 1 — Commercial, Margin &amp; ASC 606 Leak Waterfall",
+    "Window 2 — Behavioral Verdict Engine (8 Primary-Source Behavioral Signals)",
+    "Window 3 — Complete 51-Contract-Flag Forensic Audit (F01–F51)"
+   ],
+   "keywords": [
+    "Net-60",
+    "MFN",
+    "most favored",
+    "liability",
+    "indemnification",
+    "SLA",
+    "termination for convenience",
+    "contract flags",
+    "leak waterfall",
+    "behavioral verdict"
+   ],
+   "text": "Runbook A — Step 4: 3-Window Deal Engine (Leak Waterfall, Behavioral Verdict, 51 Contract Flags) Runbook A — Step 4: 3-Window Deal Engine (Reusable Forensic Workbench) Window 1: Leak Waterfall | Window 2: Behavioral Verdict | Window 3: Complete 51-Contract-Flag Audit Engine Ready — Enter Deal Inputs Account Name CRM Opp ID Diagnostic Date Analyst / Clinician Window 1: Leak Waterfall Window 2: Behavioral Verdict Window 3: 51 Contract Flags View All 3 Windows Window 1 — Commercial, Margin & ASC 606 Leak Waterfall Std Subscription List ($) Std Impl List ($) Sub Discretionary Disc (%) Hidden Impl Override ($) 3-Yr Sub Direct COGS ($) Impl Direct COGS ($) Policy GM Floor (%) Y1 Enforceable Rev if",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step5_tool_twed_ely_graber_timeout.html",
+   "title": "Runbook A — Step 5 Mandatory Diagnostic Time-Out (Ely / Graber / TWED)",
+   "category": "Runbook A Tool",
+   "description": "Take the Step 5 mandatory diagnostic time-out: run the Ely time-out, Graber checklist, and TWED to catch bias and weak evidence before readout.",
+   "headings": [
+    "Runbook A — Step 5: Mandatory Diagnostic Time-Out (10 Min)",
+    "1. Time-Out Header",
+    "2. Ely Time-Out (5 Checks) &amp; Graber Cognitive / System Safety Checklist (10 Checks)",
+    "3. Mandatory 4-Letter TWED Check (Threat, What Else, Evidence, Dispositional)",
+    "4. Pre-Readout Evidence-to-Line Claim Audit (Step 6 Guardrail)"
+   ],
+   "keywords": [],
+   "text": "Runbook A — Step 5 Mandatory Diagnostic Time-Out (Ely / Graber / TWED) Runbook A — Step 5: Mandatory Diagnostic Time-Out (10 Min) STOP before building the Step 6 Readout. Run Ely Time-Out, Graber Checklist, and TWED to catch bias, weak evidence, and rescue impulses. STEP 5 TIMER 10:00 Start Reset RED — HARD STOP: Complete all 19 Ely / Graber / TWED checks and resolve any BLOCKING failures before Step 6. Evaluated: 0 / 19 Pass: 0 Caught & Remediated: 0 Blocking Fails: 0 1. Time-Out Header Account Name CRM Opp ID Diagnostic Date Clinician / Reviewer 2. Ely Time-Out (5 Checks) & Graber Cognitive / System Safety Checklist (10 Checks) Code Framework Clinical Safety Check Gate Status Finding & Req",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/runbook-a-tools/step6_tool_snapps_readout_builder.html",
+   "title": "Runbook A — Step 6 SNAPPS Executive Readout & Commercial Bridge Builder",
+   "category": "Runbook A Tool",
+   "description": "Build the Step 6 SNAPPS executive readout and commercial bridge in four crisp beats, using only facts that survived the Step 5 time-out.",
+   "headings": [
+    "Runbook A — Step 6: Structured SNAPPS Readout &amp; Commercial Bridge (30 Min)",
+    "0. Step 5 Time-Out Survival Lock &amp; Header PRE-FLIGHT",
+    "Beat 1 — Problem Representation (Align on Verified Facts) MIN 0–5",
+    "Beat 2 — Exact Stuck Point &amp; Failed Controls (Cause X vs Cause Y) MIN 5–15",
+    "Beat 3 — Clean Boundary (No Rescue): Client-Owned Structural / MESO Options MIN 15–23",
+    "Beat 4 — The Commercial Bridge (Slot #1 -> 5-Deal Forensic Diagnostic) MIN 23–30"
+   ],
+   "keywords": [
+    "SNAPPS",
+    "executive readout",
+    "commercial bridge"
+   ],
+   "text": "Runbook A — Step 6 SNAPPS Executive Readout & Commercial Bridge Builder Runbook A — Step 6: Structured SNAPPS Readout & Commercial Bridge (30 Min) Deliver in 4 crisp beats using ONLY Step 1–5 verified facts that survived the Step 5 TWED Time-Out. STEP 6 TIMER 30:00 Start Reset LOCKED — Confirm all 3 Step 5 Time-Out Survival checks below before presenting the executive readout. Checks: 0 / 3 0. Step 5 Time-Out Survival Lock & Header PRE-FLIGHT Account Name CRM Opp ID Diagnostic Date Executive Audience All claims in Beats 1–3 passed Step 5 TWED Time-Out (exact line/timestamp citations + non-additive math stripped). All unverified unknowns and missing documents (base MSA, SOW) remain explicitly",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/services/",
+   "title": "Services & Pricing · Fractional Deal Desk & Contract Management",
+   "category": "Core Page",
+   "description": "Services and published pricing: a fixed-fee diagnostic, build projects, and fractional retainers — plus the Embedded Commercial Redliner & Deal Desk offer.",
+   "headings": [
+    "What You Can Hire Me For",
+    "How We Start",
+    "Phase 2 — Build the fix",
+    "Phase 3 — Stay in the operation",
+    "The hero offer: Embedded Commercial Redliner &amp; Deal Desk",
+    "Service menu"
+   ],
+   "keywords": [],
+   "text": "Services & Pricing · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Book a 25-Min Teardown --> 05 — Services & Pricing What You Can Hire Me For I’m Joseph Conte , an independent deal desk and contract management consultant. Most companies try to fix deal friction by buying or configuring software. Software cannot fix unclear business rules, bad intake, or a process nobody owns. Before you automate the quote-to-cash process, make it worth automating. How We Start Step 1: See the Proof — the Step 1 diagnostic on a worked case (Free, self-serve) Run the Step 1 diagnostic on the worked $783,900 case: the pull sto",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/bundling-sandbox/",
+   "title": "Commercial Restructuring & Margin Bundling Sandbox — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Compare two commercial bundle options side by side against a buyer budget ceiling and an internal gross margin floor with live line-item pricing and PASS/FAIL gating.",
+   "headings": [
+    "Commercial Restructuring &amp; Margin Bundling Sandbox",
+    "Gate Status &amp; Bundle Verdicts",
+    "Option A — Raw Sales Ask",
+    "Option B — Restructured Bundle",
+    "Deal Settings",
+    "OPTION A: Raw Sales Ask (Fails Margin Gate)"
+   ],
+   "keywords": [],
+   "text": "0): \"FAIL - BELOW {floor}% MARGIN FLOOR\" * Zero revenue with floor = 0: \"FAIL - ZERO REVENUE\" - Why it serves the purpose: Lets the visitor raise/lower the floor or exceed the ceiling on either option and receive accurate, honest gate diagnostics. At the sample state (75% floor), Option A and Option B read identically to the workbook strings verbatim. 3) Dynamic Term-Aware Column & Stat Labels: - Chose dynamic term labels (\"{Term}-Yr Revenue ($)\" and \"{Term}-Yr COGS ($)\", e.g., \"3-Yr Revenue ($)\" at Term 3, \"1-Yr Revenue ($)\" at Term 1, \"5-Yr Revenue ($)\" at Term 5) paired with an explicit \"[One-time · No term multiplier]\" badge on implementation lines so visitors clearly see which lines sca",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/case-operations-capacity/",
+   "title": "Case Operations & Capacity — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Run case queues off a live 30-case register whose Backlog and SLA Dashboard recalculates counts, aging, and regional breaches alongside a 30-day capacity simulator.",
+   "headings": [
+    "Case Operations &amp; Capacity",
+    "Queue &amp; Capacity Headlines",
+    "Case Register",
+    "Backlog &amp; SLA Dashboard",
+    "Queue Totals &amp; Aging",
+    "Backlog by Region"
+   ],
+   "keywords": [],
+   "text": "(Closed - Opened) in whole UTC calendar days; ELSE -> (TODAY - Opened) in whole UTC calendar days, where TODAY is the visitor's local calendar date (preserving Excel's TODAY() behavior). If a row is marked Closed with no Closed date yet entered, it falls back to the TODAY rule rather than erroring. * SLA Flag, per case: IF Age > SLA Target -> \"BREACH\"; ELSE -> \"Within SLA\" (strictly greater; exact equality is \"Within SLA\", as in CASE-1009). * Dashboard counts: Total = visible row count; Open / In Progress / Escalated / Closed = exact Status counts; Backlog = count of rows where Status !== \"Closed\" (carries the workbook's correction matching the by-region table); SLA Breaches = count of \"BREA",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/cloud-commit-playbook/",
+   "title": "Cloud Commit & Usage Playbook — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Interactive cloud deal-desk playbook with an editable discount matrix and approval routing, a renewal TCV ratchet with counter-play pricing, and a commit-and-usage sizer showing unused commitment.",
+   "headings": [
+    "Cloud Commit &amp; Usage Playbook",
+    "Live Playbook Verdict Strip",
+    "How to run this playbook",
+    "One-tap scenario presets &amp; boundary cases",
+    "01 · Discount Matrix (Governance)",
+    "Approval Band Matrix"
+   ],
+   "keywords": [],
+   "text": "Band 3 -> \"Pricing Approval\" - Renewal Check (Current $100,000, List $140,000, Asked 25.00%): * Renewal TCV: $105,000.00 * Growth ($): +$5,000.00 * Growth (%): +5.00% * Verdict: \"CLEARS — renewal grows\" * Deepest growing discount: 28.5714% (displays 28.57%) * Asked approver: Band 3 -> \"Pricing Approval\" * Counter-play approver: Band 3 -> \"Pricing Approval\" - Commit & Usage (Usage $7,000, Commitment $6,000, Discount 25.00%, Term 12): * List value covered (Covers): $8,000.00 * Usage covered: $7,000.00 * Overage billed at full price: $0.00 * You pay per month: $6,000.00 * On-demand cost per month: $7,000.00 * Savings per month: $1,000.00 * Effective discount: 14.2857% (displays 14.29%) * Commit",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/contract-analyzer/",
+   "title": "Contract Analyzer — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Paste or upload a TXT, DOCX, or PDF contract in your browser to pull key facts with six pattern scans, run a 51-point clause coverage checklist with evidence, flag dangerous indemnity and contract shapes, and get an optional plain-English AI read.",
+   "headings": [
+    "Contract Analyzer",
+    "The Analyzer — Upload or Paste a Contract",
+    "Quick Path — 3 Numbers + 1 Clause + 3 Questions (No Full Contract Required)",
+    "Deal Economics Inputs — Window 1 Forensic Leak Baseline",
+    "Analysis Output — 3-Window Deal Engine, Flags, Scans &amp; 51-Point Coverage Check",
+    "The AI Read"
+   ],
+   "keywords": [
+    "auto-renewal",
+    "force majeure",
+    "governing law",
+    "IP ownership",
+    "confidentiality",
+    "service level",
+    "DPA",
+    "data processing",
+    "contract checks",
+    "clause review"
+   ],
+   "text": "Exact Contract Sentence Highlighter (`locateEvidenceSpan` + Synchronized Read-Only Contract Evidence Viewer `#ca-contract-viewer` + Native ` ` Selection Sync). - Fix 2 (Ships Second): 2-Way Deal Check Bridge Carries Full Deal Economics Input Set (`{ acv, discountPct, netDays, billingFreq, upliftCapPct, termYears }`) & Preserves 0-Credit Free Sample Rule Across Bridge Intake. 2. WHAT CHANGED BLOCK BY BLOCK (`analyzer-current.txt`): - Block A1 (Manifest Entry): Added this Stage 3 Corrective 3 entry documenting Fix 1 and Fix 2, block-by-block diffs, absence-flag behavior, beyond-spec improvements, full self-check anchor numbers (including bridge before/after), integrity compliance, ADD MEANS DE",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/contract-migration-triage/",
+   "title": "Contract Migration & Triage Tracker — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Run contract migrations off a single control sheet with a live Risk Flag that turns REVIEW on at-risk deals, backed by approval routing, RACI ownership, and an exception log.",
+   "headings": [
+    "Contract Migration &amp; Triage Tracker",
+    "Migration Portfolio Counts",
+    "Migration Tracker",
+    "Count by Tier &amp; Flag Summary",
+    "The Migration Brief",
+    "Inputs, logic, limits"
+   ],
+   "keywords": [],
+   "text": "\"REVIEW\"; ELSE IF Status === \"Complete\" -> \"Done\"; ELSE -> \"Monitor\". * Count by Tier: Exact match counts across all visible tracker rows for \"Tier 1 Strategic\", \"Tier 2 Standard\", and \"Tier 3 Low-Risk Archive\". A row with no Tier chosen (empty string \"\") counts in no tier. * Flags at REVIEW / Done / Monitor: Exact counts of visible rows whose computed Risk Flag equals \"REVIEW\", \"Done\", or \"Monitor\". - Default Sample State on Load (6 Contracts, 3 Exceptions — Reproduced Exactly): * MIG-001 · Sample SaaS Co A · Offline contracts · CLM Platform · Workflow Mapping · Deal Desk · 2026-11-15 · On Track -> Monitor · Delaware · 2025-01-15 · Yes · $250,000 · Tier 1 Strategic * MIG-002 · Sample SaaS C",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/contract-operations/",
+   "title": "Contract Operations · Fractional Deal Desk & Contract Management",
+   "category": "Tool Hub",
+   "description": "The operating controls behind the contracts: moving them between systems without losing track, and running the case queue they generate.",
+   "headings": [
+    "Contract Operations.",
+    "Contract Migration &amp; Triage Tracker",
+    "Case Operations &amp; Capacity",
+    "Contract Analyzer",
+    "The Deal Check"
+   ],
+   "keywords": [],
+   "text": "Contract Operations · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Proof of Work · Contract Operations Contract Operations. The operating controls behind the contracts: moving them between systems without losing track, and running the case queue they generate. Contract Migration & Triage Tracker One row per migrating contract — stage, owner, target date, a Risk Flag that reacts to status, typed metadata, and the operator's own priority tier. Open the tool → Case Operations & Capacity A 30-case register, a dashboard that recounts it live, and a capacity simulator that projects the backlog thirty days out. Op",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/contracts-library/",
+   "title": "The Adapted Tech Contracts Library · Fractional Deal Desk & Contract Management",
+   "category": "Contracts Library",
+   "description": "Working contract paper, shown the way a deal desk actually uses it: as annotated cards, each with the analyst note — what I check and redline on that kind of paper.",
+   "headings": [
+    "The Adapted Tech Contracts Library.",
+    "Tier 1 — Lead Commercial Paper",
+    "Tier 2 — Core Enterprise Paper",
+    "Tier 3 — Specialized &amp; Channel Frameworks (Back Drawer)"
+   ],
+   "keywords": [],
+   "text": "The Adapted Tech Contracts Library · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Proof of Work · Adapted Contracts Library The Adapted Tech Contracts Library. Working contract paper, shown the way a deal desk actually uses it: as annotated cards, each with the analyst note — what I check and redline on that kind of paper before it moves. Cards and previews only; the forms themselves are never offered as downloads. Adapted from Tech Contracts Academy / David Tollen, under TCA Terms of Use §C.3. Not for sale or resale, not claimed as original work, sample only, not legal advice — a sample must not be used in",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/contracts-library/tier-1/",
+   "title": "Tier 1 — Lead Commercial Paper · Fractional Deal Desk & Contract Management",
+   "category": "Contracts Library",
+   "description": "The five most central commercial forms, shown first — each with the analyst note: what I check and redline on that kind of paper before it moves.",
+   "headings": [
+    "Tier 1 — Lead Commercial Paper.",
+    "Simple SaaS Terms of Service",
+    "Customer US Data Processing Addendum (DPA)",
+    "Statement of Work (SOW) Form",
+    "Customer Data Protection Attachment",
+    "Mutual Non-Disclosure Agreement"
+   ],
+   "keywords": [],
+   "text": "Tier 1 — Lead Commercial Paper · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Proof of Work · Adapted Contracts Library Tier 1 — Lead Commercial Paper. The five most central commercial forms, shown first — each with the analyst note: what I check and redline on that kind of paper before it moves. Simple SaaS Terms of Service What I check & redline: the subscription metric definition (named users versus usage-based counting) so the bill matches the grant; renewal price-cap escalators and the notice they require; payment timing and late-fee terms; suspension-of-service triggers for non-payment; and warranty r",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/contracts-library/tier-2/",
+   "title": "Tier 2 — Core Enterprise Paper · Fractional Deal Desk & Contract Management",
+   "category": "Contracts Library",
+   "description": "The five core supporting enterprise forms — each with the analyst note: what I check and redline on that kind of paper before it moves.",
+   "headings": [
+    "Tier 2 — Core Enterprise Paper.",
+    "IT Master Services Agreement",
+    "Consulting Services Agreement",
+    "Customer IT Master Agreement (buy-side paper)",
+    "Software License, Customization &amp; Maintenance Agreement",
+    "SaaS Terms of Service with Sub-customers"
+   ],
+   "keywords": [],
+   "text": "Tier 2 — Core Enterprise Paper · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Proof of Work · Adapted Contracts Library Tier 2 — Core Enterprise Paper. The five core supporting enterprise forms — each with the analyst note: what I check and redline on that kind of paper before it moves. IT Master Services Agreement What I check & redline: order of precedence between the MSA and its SOWs, so a statement of work cannot quietly rewrite master protections; the aggregate limitation-of-liability formula measured against fees paid; termination-for-convenience exposure; and vendor background IP — the tools and fram",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/contracts-library/tier-3/",
+   "title": "Tier 3 — Specialized & Channel Frameworks (Back Drawer) · Fractional Deal Desk & Contract Management",
+   "category": "Contracts Library",
+   "description": "The five specialized and channel forms, kept one layer down for depth — each with the analyst note: what I check and redline on that kind of paper before it.",
+   "headings": [
+    "Tier 3 — Specialized &amp; Channel Frameworks (Back Drawer).",
+    "Distribution License Agreement (VAR)",
+    "Hybrid Cloud Agreement with Professional Services",
+    "End-User License Agreement (EULA) with Maintenance",
+    "Mobile App Software License &amp; SaaS Subscription",
+    "Staff Confidentiality &amp; IP Assignment Agreement"
+   ],
+   "keywords": [],
+   "text": "Tier 3 — Specialized & Channel Frameworks (Back Drawer) · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Proof of Work · Adapted Contracts Library Tier 3 — Specialized & Channel Frameworks (Back Drawer). The five specialized and channel forms, kept one layer down for depth — each with the analyst note: what I check and redline on that kind of paper before it moves. Distribution License Agreement (VAR) What I check & redline: reseller discount schedules, territory boundaries, minimum sales thresholds, warranty pass-through limits, and audit rights over partner sales reporting. Preview — sample opening. Softwar",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/deal-check/",
+   "title": "The Deal Check · Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "The first pass run on any client deal before it moves — rebuilt from my own working method, not a template library. It checks the deal’s economics and terms before anyone commits.",
+   "headings": [
+    "The Deal Check — 6-Step First-Pass Checklist.",
+    "Step 1 — The Why",
+    "Step 2 — The Client’s Status",
+    "Step 3 — The Signal",
+    "Step 4 — Did They Do Their Part",
+    "Step 5 — What Is Blocking It"
+   ],
+   "keywords": [],
+   "text": "Contract Analyzer Bridge Carries the Full Deal Economics Input Set (`{ acv, discountPct, netDays, billingFreq, upliftCapPct, termYears }`) Alongside Contract Text. 2. WHAT CHANGED BLOCK BY BLOCK (`dealcheck-current.txt`): - Block D1 (Manifest Entry): Added this Stage 3 Corrective 3 entry documenting Fix 2 on Deal Check, block-by-block changes, beyond-spec improvements, self-check results (including before/after bridge numbers), integrity compliance, ADD MEANS DELETE compliance, and responsive desktop/phone mode verification. - Block D2 (JS — `ATLAS_SAMPLE_INPUTS`, `buildInboundBridgePayload()`, `sendContractAcrossBridge()` & Self-Check Probe): * Added frozen `ATLAS_SAMPLE_INPUTS = Object.fre",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/deal-pricing-solver/",
+   "title": "Deal Pricing Solver — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Solve list price, discount, and partner margin from net PUPM, price multi-line seats and per-use or per-token usage with coupons and a usage-threshold concession, and compare Old vs New deals side by side.",
+   "headings": [
+    "Deal Pricing Solver",
+    "Live Deal Totals · New Deal",
+    "How the working calculator runs",
+    "One-tap scenario presets &amp; sample reset",
+    "1. Global contract baselines",
+    "2. Pricing variable solver — flat matrix"
+   ],
+   "keywords": [
+    "PUPM",
+    "per user per month",
+    "deal pricing",
+    "price solver"
+   ],
+   "text": "Net PUPM $13.20. - Solver identity & flat matrix: * 30 * (1 - 45%) * (1 - 20%) = $13.20 * Solve List (PM 20%, Disc 45%) => $30.00 * Solve Discount (PM 20%, List $30) => 45.00% * Solve Partner Margin (Disc 45%, List $30) => 20.00% * Smart form (solve list / disc / pm) => $30.00 / 45.00% / 20.00% - TCV form: TCV $114,048 / 4 yrs => ACV $28,512.00; 48 months; / 180 seats => ARPU $158.40; Net PUPM $13.20. - New Deal lines: * L1 Core Standard (list $23, 86 seats, disc 45%, pm 12%, 36m, coupon $1,500): PUPM $11.13 (11.132), PUPY $133.58, ACV $11,488.22, TCV $34,464.67, ACV after coupon $10,988.22, TCV after coupon $32,964.67. * L2 Biz Plus (list $22, 230 seats, disc 45%, pm 12%, 36m, coupon $0): P",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/executive-dashboard/",
+   "title": "Executive Dashboard — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Track seven live executive KPIs, a regional performance table, and an editable 36-case register with real-time SLA aging and breach flags.",
+   "headings": [
+    "Executive Dashboard",
+    "Executive Dashboard — Headline KPIs",
+    "Regional Performance (live)",
+    "Case Data — Live Case Register",
+    "The Dashboard Brief",
+    "Inputs, logic, limits"
+   ],
+   "keywords": [],
+   "text": "\"Closed\" per region (includes Escalated). * Missing / invalid input handling (per Part C input rules): - A Closed-status row with no valid Closed date (or no valid Opened date) reads Age = 0 until valid dates are entered (never NaN). - An open/in-progress/escalated row with no valid Opened date reads Age = 0 (never NaN). - A cleared or invalid SLA Target reads as 0 (never NaN). - Empty register (0 rows): Total = 0, Escalation rate = 0.0%, Avg resolution / age = 0.0, all regional counts = 0, regional Avg Days = 0.0. * Calendar-day calculation: uses exact UTC calendar-day integer math (Date.UTC(y, m - 1, d) / 86400000) from the visitor's local YYYY-MM-DD date so DST transitions never introduce",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/executive-intelligence/",
+   "title": "Executive Intelligence · Fractional Deal Desk & Contract Management",
+   "category": "Tool Hub",
+   "description": "How a decision gets scored and defended, and how operations roll up into an executive view.",
+   "headings": [
+    "Executive Intelligence.",
+    "Weighted Decision Scoring",
+    "Executive Dashboard"
+   ],
+   "keywords": [],
+   "text": "Executive Intelligence · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Proof of Work · Executive Intelligence Executive Intelligence. How a decision gets scored and defended, and how operations roll up into an executive view. Weighted Decision Scoring The documented framework: eight criteria, fixed weights summing to 100%, normalized scores, one composite and a rank per option — with a worked vendor-evaluation example. Open the tool → Executive Dashboard Seven headline KPIs and a regional rollup, calculated live from a 36-case sample register. Open the tool → Fractional Deal Desk, Contract Management & Quote",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/",
+   "title": "Proof of Work · Fractional Deal Desk & Contract Management",
+   "category": "Tool Hub",
+   "description": "Fifteen working tools, each live on its page — workbooks with inputs open and formulas hidden, every number the workbook’s own math, grouped by the work they do.",
+   "headings": [
+    "Stories &amp; Sandboxes",
+    "Deal Desk Controls",
+    "Proof of Work.",
+    "Pricing Engines",
+    "Spend Variance &amp; Renewal Tracker",
+    "Deal Desk Controls"
+   ],
+   "keywords": [],
+   "text": "Stories & Sandboxes ` with ` Deal Desk Controls `. * Replaced `Four story-and-tool pairs from the deal-desk workflow:` with `Four controls from the deal-desk workflow:` so no \"Stories\" / \"story\" partition naming remains on the hub. - Byte-for-Byte Preservation Check: * All link targets unchanged (`stories-and-sandboxes/` preserved verbatim). * Title, meta description, header, other five partition cards (`Pricing Engines`, `Spend Variance & Renewal Tracker`, `Contract Operations`, `Executive Intelligence`, `Adapted Contracts Library`), Next section, and footer left 100% identical to the supplied file. * Zero structured-data blocks existed in the supplied file and none were added. 2. IMPROVEME",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/intake-gate/",
+   "title": "Intake Gate & Submission Scorecard — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Score every sales deal submission against five baseline checks—account verified, prior contract linked, eligibility confirmed, SKU mix valid, and docs complete—and trigger an automatic discount approval audit alert before incomplete deals bypass the deal desk.",
+   "headings": [
+    "Intake Gate &amp; Submission Scorecard",
+    "1. Queue Scorecard &amp; First-Pass Yield",
+    "2. Needs a Decision (Worst First: Audit Alerts → Held Deals)",
+    "3. The Gate Log: Deal Submission Checklist &amp; Routing Table",
+    "4. Gate Report (Plain-Text Triage Roll-Up)",
+    "How the Deal Intake Gate &amp; Discount Approval Audit Works"
+   ],
+   "keywords": [],
+   "text": "Readiness: 100% | Flag: OK | Routing: FAST-TRACK (Pre-Approved) | Note: Clean submission * DEAL-102 · Sample Corp B · New Business · $85,000 · 25% · N Y Y Y N · Pending -> Readiness: 60% | Flag: OK | Routing: HOLD – RETURN TO SALES | Note: ACTION REQUIRED – Missing Baseline Items * DEAL-103 · Sample Corp C · Mid-Term Reset · $210,000 · 35% · Y N N Y N · Approved -> Readiness: 40% | Flag: AUDIT ALERT: Approved Without Baseline | Routing: STOP – REVOKE & AUDIT | Note: ACTION REQUIRED – Missing Baseline Items * DEAL-104 · Sample Corp D · Expansion · $64,000 · 10% · Y Y Y Y Y · Pre-Approved -> Readiness: 100% | Flag: OK | Routing: FAST-TRACK (Pre-Approved) | Note: Clean submission * DEAL-105 · S",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/perm-calculator/",
+   "title": "Perm Calculator — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Working deal desk perm calculator that structures perpetual license seat lines and prepaid usage-commit deals side by side and writes the approval note.",
+   "headings": [
+    "One deal, structured several ways at once.",
+    "Perpetual License &amp; Usage Commit Structurer",
+    "Deal Options: Seat Lines &amp; Usage Commitments",
+    "Approval Request Context &amp; Program Rules",
+    "Approval Request Note",
+    "${escapeHtml(opt.name)}"
+   ],
+   "keywords": [],
+   "text": "metadata (C1): Added meta description targeting the page's single search intent (\"perpetual license to SaaS conversion calculator\", \"usage commit deal calculator\", \"perm calculator deal desk\") and added self-referential canonical link (https://fractional-deal-desk-site.pages.dev/tools/perm-calculator/). 2. favicon links (C5): Added relative icon links matching the page's asset depth ( and ). 3. Contrast token fix (C4): In :root, darkened --text-light from #98A1AD to #5F6B7A and added --grey-light: #5F6B7A. 4. Add/Remove Law Compliance Fix: Removed the > 1 minimum-line block on per-line deletion (.js-delete-line now renders and functions whenever opt.lines.length > 0 so any added or remaining",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/perpetual-to-saas-conversion/",
+   "title": "Perpetual-to-SaaS Conversion Calculator — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Compare staying on a perpetual license against three seat-driven SaaS options year by year, with cumulative break-even, run-rate crossover, seats-by-year, and cost per seat at term end.",
+   "headings": [
+    "Perpetual-to-SaaS Conversion Calculator",
+    "Live Results at Term End (60 months)",
+    "How the working calculator runs",
+    "One-tap scenario presets",
+    "01 · The Inputs",
+    "Stay-Put Baseline &amp; Shared Contract Term"
+   ],
+   "keywords": [],
+   "text": "10%): * Option C seats match A/B path (183 at Year 5); Option C 60-month total becomes $165,908.00; Stay put, A, and B remain unchanged. 5. Twenty-Year Term (240 months, 0 days): * Term totals: Stay put $460,000.00 | A $1,734,660.00 | B $2,054,592.00 | C $568,100.00 2. IMPROVEMENTS MADE (3X RULE — DEEP IMPROVEMENT SET, ALL GROUNDED IN WORKBOOK MATH): 1. Unified Responsive Results Strip (Top 4-Card Band on Desktop / Fixed Bottom Bar on Phone): Single DOM #results-strip showing all four paths' term-end totals, differences vs stay-put, break-even years, crossover years, net PUPMs, and cost per seat at term end; clicking/tapping any option card focuses it so phone mode highlights the selected op",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/pricing-engines/",
+   "title": "Pricing Engines · Fractional Deal Desk & Contract Management",
+   "category": "Tool Hub",
+   "description": "Four tools for the questions pricing actually asks: what does this deal price to, what does the move to SaaS cost over the term, how many ways can the same deal be structured, and how a cloud playbook routes discounts, renewals and commits.",
+   "headings": [
+    "Pricing Engines.",
+    "Deal Pricing Calculator",
+    "Perpetual-to-SaaS Conversion Calculator",
+    "Perm Calculator",
+    "Cloud Commit &amp; Usage Playbook"
+   ],
+   "keywords": [],
+   "text": "Pricing Engines · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Proof of Work · Pricing Engines Pricing Engines. Four tools for the questions pricing actually asks: what does this deal price to, what does the move to SaaS cost over the term, how many ways can the same deal be structured before one is chosen, and how a cloud playbook routes a discount, a renewal, and a commit. Deal Pricing Calculator Price a deal line by line — products, seats, discounts, partner margin, coupons, and usage — in New Deal and Old vs New views. Open the tool → Perpetual-to-SaaS Conversion Calculator Stay put on perpetual license",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/qtc-diagnostic/",
+   "title": "QTC Diagnostic & Bottleneck Scorecard — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Score your quote-to-cash process across Intake, Pricing, Approvals, Redlining, and Billing &amp; Renewals to roll control maturity and risk weight into one QTC readiness percentage and name P1 bottlenecks to fix first.",
+   "headings": [
+    "QTC Diagnostic &amp; Bottleneck Scorecard",
+    "KPIs",
+    "Needs a Decision",
+    "The Diagnostic Scorecard",
+    "The QTC Readout",
+    "Workbook Scoring Rules"
+   ],
+   "keywords": [],
+   "text": "\"P1 - CRITICAL FIX FIRST\" 2) Maturity \"P2 - FIX NEXT\" 3) Maturity === 2 -> \"P3 - SIMPLIFY\" 4) Maturity === 3 -> \"PASS\" * Dashboard Roll-up: Earned Weighted Points = sum(Weighted Score); Max Possible Points = sum(Max Score); Overall QTC Readiness % = Math.round((Earned / Max) * 100); P1 Critical Bottlenecks = count(Flag === \"P1 - CRITICAL FIX FIRST\"). * Measured Context (cycle days, error rate): Static operational context only; never enters any formula. - Default Sample State on Load (Reproduced Exactly): * QTC-01 1. Intake (Maturity 0, Weight 3): Weighted Score = 0, Max Score = 9, Health = 0%, Flag = \"P1 - CRITICAL FIX FIRST\" * QTC-02 2. Pricing (Maturity 1, Weight 3): Weighted Score = 3, Ma",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/redlining-playbook/",
+   "title": "Redlining Playbook & Clause Fallback Matrix — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Working contract redlining playbook and clause fallback matrix governing eight commercial clauses across a four-tier fallback and risk-scoring system.",
+   "headings": [
+    "Redlining Playbook &amp; Clause Fallback Matrix",
+    "How the Playbook &amp; Scorer Work",
+    "KPIs",
+    "Needs a Decision",
+    "The Playbook Matrix",
+    "The Redline Scorer"
+   ],
+   "keywords": [],
+   "text": "0 pts | Approver: \"None (Standard)\" * Tier 1 -> 1 pt | Approver: \"Deal Desk (Fallback 1)\" * Tier 2 -> 3 pts | Approver: \"ESCALATE: Finance / Legal\" * Tier 3 -> 10 pts| Approver: \"STOP: Walk-Away Boundary\" * Overall Routing Decision by Highest Tier (max tier across CL-01..CL-08): - Max Tier 0 -> \"FAST-TRACK\" - Max Tier 1 -> \"DEAL DESK APPROVABLE\" - Max Tier 2 -> \"ESCALATION REQUIRED - Finance/Legal\" - Max Tier 3 -> \"BLOCKED - Walk-Away Redline\" - On-Load Sample State Self-Check (CL-01=1, CL-02=1, CL-03=0, CL-04=0, CL-05=1, CL-06=2, CL-07=0, CL-08=2): * Per-Clause Risk Points (in clause order CL-01 to CL-08): 1, 1, 0, 0, 1, 3, 0, 3 * Total Redline Risk Score: 9 * Highest Tier Requested: 2 * Ov",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/sample-playbooks/",
+   "title": "Sample Playbooks · Fractional Deal Desk & Contract Management",
+   "category": "Playbook",
+   "description": "One unified deal governance and pricing playbook, published in full: two written manuscripts and four slide editions — short presentation editions and long reference editions. Open access, no registration.",
+   "headings": [
+    "Deal Governance &amp; Pricing Playbooks",
+    "Two Scales, One System",
+    "Slide Editions",
+    "Edition I — Presentation Deck",
+    "Edition I — Complete Reference Deck",
+    "Edition II — Presentation Deck"
+   ],
+   "keywords": [
+    "pricing playbook",
+    "discount rules",
+    "approval matrix",
+    "unified playbook",
+    "sample playbooks"
+   ],
+   "text": "Sample Playbooks · Fractional Deal Desk & Contract Management Fractional Deal Desk & Contract Management Home Services & Pricing Proof of Work Search Proof of Work · Sample Playbooks — Version 4.2 Deal Governance & Pricing Playbooks One governance framework. Two levels of depth. Everything below is a single unified playbook — discount authority, approval escalation, and contract governance — published in full for inspection. It is presented at two scales: presentation editions built to be walked through, and reference editions built to be looked up. The complete written manuscripts sit below the decks. 1 Unified Playbook · 2 Written Manuscripts (v4.2) · 4 Slide Editions · Open Access, No Reg",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/spend-variance/",
+   "title": "Spend Variance & Renewal Tracker — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Working contract spend variance and renewal tracker comparing actual vs forecast contract spend, auditing purchase order invoices, and flagging contract renewal notice dates.",
+   "headings": [
+    "Spend Variance &amp; Renewal Tracker.",
+    "Contract Spend Variance &amp; Renewal Tracker",
+    "Needs a Decision",
+    "Contract Register",
+    "Actual vs Forecast",
+    "Invoice Audit Log"
+   ],
+   "keywords": [],
+   "text": "metadata: Added meta description targeting the single search intent (\"contract spend variance tracker\", \"contract renewal tracker\", \"actual vs forecast contract spend\") and self-referential canonical link (https://fractional-deal-desk-site.pages.dev/tools/spend-variance/). 2. favicon links: Added and . 3. Contrast application (Standing Law 8): Inspected :root custom properties for #98A1AD (0 occurrences present; the light/secondary grey token in this file is already --grey: #5F6B7A, which measures 5.10:1 on paper #F8F8F5 and passes WCAG AA). Everything outside is 100% byte-identical to the supplied file. Self-Check Anchors (verified unchanged): - Total Book Value: $4,542,500 - Notices Due in",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/stories-and-sandboxes/",
+   "title": "Deal Desk Controls — Fractional Deal Desk & Contract Management",
+   "category": "Tool Hub",
+   "description": "The deal desk control layer: four working tools covering the intake gate, redlining playbook, QTC diagnostic, and bundling sandbox.",
+   "headings": [
+    "Deal Desk Controls",
+    "Four Working Controls",
+    "Intake Gate &amp; Submission Scorecard",
+    "Redlining Playbook &amp; Clause Fallback Matrix",
+    "QTC Diagnostic &amp; Bottleneck Scorecard",
+    "Commercial Restructuring &amp; Margin Bundling Sandbox"
+   ],
+   "keywords": [],
+   "text": "../intake-gate/ - Tool 6 · Redlining Playbook & Clause Fallback Matrix -> ../redlining-playbook/ - Tool 7 · QTC Diagnostic & Bottleneck Scorecard -> ../qtc-diagnostic/ - Tool 8 · Commercial Restructuring & Margin Bundling Sandbox -> ../bundling-sandbox/ - Frame & Voice Match: * Rebuilt to match Tool 7 / Tool 8 bank frame tokens exactly: deep navy (#0F1E38), restrained brass (#B5892E / #8A661B), off-white paper (#F8F7F4), Georgia serif display headings, squared geometry, hairline rules. * Senior provenance anchors included without employer names or \"corporate since 2006\": 15+ years in commercial contracts, deal desk, and revenue operations; contracts up to $300M; 3,000+ SKUs under management.",
+   "lastmod": "2026-12-04"
+  },
+  {
+   "url": "/tools/weighted-decision-scoring/",
+   "title": "Weighted Decision Scoring — Fractional Deal Desk & Contract Management",
+   "category": "Tool",
+   "description": "Score options across eight weighted criteria on a normalized 0-to-100 scale with live composite scoring, ranking, and a linked worked vendor evaluation example.",
+   "headings": [
+    "Weighted Decision Scoring",
+    "Decision Standings &amp; Weight Integrity",
+    "Decision Scoring Tool — Main Grid",
+    "Worked Example — Vendor Evaluation (SAMPLE)",
+    "The Decision Brief",
+    "Inputs, logic, limits"
+   ],
+   "keywords": [],
+   "text": "check line = \"OK — weights add up to 100%\". * Main grid composites: Option A — SAMPLE = 75.45 · Option B — SAMPLE = 85.20 · Option C — SAMPLE = 65.45. * Main grid ranks: Option A = 2 · Option B = 1 · Option C = 3. * Main grid winner: Option B — SAMPLE, 85.20. * Example grid composites (full precision / 2-decimal display): Sample Vendor A = 82.55 (82.55) · Sample Vendor B = 79.175 (79.18) · Sample Vendor C = 77.775 (77.78). * Example grid ranks: Sample Vendor A = 1 · Sample Vendor B = 2 · Sample Vendor C = 3. * Example grid winner: Sample Vendor A, 82.55. - Five Boundary Cases + Combination Battery Verified (via console.assert battery on load): * Boundary (1) Weight-Break (Overall Satisfactio",
+   "lastmod": "2026-12-04"
+  }
+ ]
+}
