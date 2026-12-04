@@ -33,6 +33,9 @@
 <style>
   .pb-meta { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: var(--t-12); letter-spacing: .07em; text-transform: uppercase; color: var(--grey); }
   .pb-telemetry { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--s-12) 0; margin-top: var(--s-32); }
+  .pb-jumps ul { display: flex; flex-wrap: wrap; gap: var(--s-8) var(--s-16); list-style: none; margin: 0; padding: 0; }
+  .pb-jumps a { display: inline-block; padding: var(--s-4) 0; }
+  .pb-jump-target { scroll-margin-top: 9rem; }
   .pb-guide { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-32); margin-top: var(--s-24); }
   .pb-matrix-head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-32); margin-top: var(--s-48); }
   .pb-row-label { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: var(--s-8); margin-top: var(--s-48); }
@@ -53,6 +56,7 @@
   .pb-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .pb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-32); margin-top: var(--s-24); }
   @media (max-width: 720px) {
+    .pb-jump-target { scroll-margin-top: 11rem; }
     .pb-guide, .pb-matrix-head, .pb-row, .pb-cols { grid-template-columns: 1fr; }
     .pb-matrix-head { display: none; }
     .pb-ledger-row { grid-template-columns: 1fr; }
@@ -68,7 +72,6 @@
       <a href="../../">Home</a>
       <a href="../../services/">Services &amp; Pricing</a>
       <a href="../">Proof of Work</a>
-      <a href="https://calendar.app.google/a7ET9voVYP5quHdG6">Book a 25-Min Teardown</a>
     </nav>
   </div>
 </header>
@@ -83,10 +86,20 @@
         <p>Everything below is a single unified playbook — discount authority, approval escalation, and contract governance — published in full for inspection. It is presented at two scales: presentation editions built to be walked through, and reference editions built to be looked up. The complete written manuscripts sit below the decks.</p>
       </div>
       <p class="pb-meta pb-telemetry">1 Unified Playbook · 2 Written Manuscripts (v4.2) · 4 Slide Editions · Open Access, No Registration</p>
+      <nav class="pb-jumps" aria-label="On this page">
+        <ul>
+          <li><a href="#edition-guide">Choose an edition</a></li>
+          <li><a href="#slide-editions">Slide editions</a></li>
+          <li><a href="#deck-viewer">In-page deck viewer</a></li>
+          <li><a href="#written-manuscripts">Written manuscripts</a></li>
+          <li><a href="#framework-coverage">Framework coverage</a></li>
+          <li><a href="#reading-guide">Reading guide</a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 
-  <section>
+  <section class="pb-jump-target" id="edition-guide">
     <div class="wrap">
       <h2>Two Scales, One System</h2>
       <div class="pb-guide">
@@ -103,7 +116,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="pb-jump-target" id="slide-editions">
     <div class="wrap">
       <h2>Slide Editions</h2>
       <div class="pb-matrix-head">
@@ -168,7 +181,7 @@
   </section>
 
 
-  <section>
+  <section class="pb-jump-target" id="deck-viewer">
     <div class="wrap">
       <h2>Slide Through Them Here</h2>
       <div class="reading">
@@ -187,7 +200,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="pb-jump-target" id="written-manuscripts">
     <div class="wrap">
       <h2>Written Manuscripts (Version 4.2)</h2>
       <div class="reading">
@@ -220,7 +233,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="pb-jump-target" id="framework-coverage">
     <div class="wrap">
       <h2>What the Framework Covers</h2>
       <div class="reading">
@@ -236,7 +249,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="pb-jump-target" id="reading-guide">
     <div class="wrap">
       <h2>How to Read These Samples</h2>
       <div class="pb-cols">
@@ -249,8 +262,7 @@
           <p>Version 4.2 is the unified baseline. In a client engagement it is tailored to that company's products, approval limits, and systems — the structure holds; the numbers and names become theirs.</p>
         </div>
       </div>
-      <p style="margin-top: var(--s-48);"><a class="btn btn-primary" href="https://calendar.app.google/a7ET9voVYP5quHdG6">Book the 25-Min Teardown</a></p>
-      <p class="cta-note">If you are formalizing a deal desk, tightening pricing discipline, or rebuilding contract approval processes, start with one live deal.</p>
+      <p style="margin-top: var(--s-48);"><a class="btn btn-primary" href="#slide-editions">Browse the slide editions</a></p>
     </div>
   </section>
 </main>

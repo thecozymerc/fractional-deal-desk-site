@@ -1,5 +1,5 @@
 # User Guide — Artifact Intake Checker
-**Tool version 1.4 — proposed release; supersedes v1.3 only after owner merge.**
+**Tool version 1.4 — released. Merged Dec 1, 2026 (PRs #18/#19); Step 1 certified 50/50.**
 
 ## USE CASE
 Run Step 1 before the diagnostic starts. Collect the six categories in one deal folder: (a) CRM opportunity record, (b) quote and pricing spreadsheet, (c) redlined contract and order form, (d) approval/Slack/email thread, (e) price book and discount rules, and (f) all applicable governing pricing playbooks. Six categories, not necessarily six physical files. Intake clearance is not deal approval.

@@ -1,3 +1,4 @@
+> **LEGACY TRAINING CASE — OPP-2026-4819 ($240,000). Step 1 v1.4 uses the $783,900 case (0068c00000xR9pLQAS); this file is the earlier case, kept for Steps 2–6 sample continuity. Do not mix the two cases in one run.**
 # RAW ARTIFACT (c) — LATEST REDLINED CONTRACT / ORDER FORM
 
 - **Document ID:** `OF-2026-4819-v3-KESTREL-REDLINE.docx` (Extracted Line-Numbered Redline Text)

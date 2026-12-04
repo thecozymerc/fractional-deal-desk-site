@@ -1,3 +1,47 @@
+## 2026-12-03 — Correct the Deal Check and Contract Analyzer next steps
+
+- Deal Check and Contract Analyzer: replace remaining teardown promises with the existing Step 1 pull story; link the existing $6,500 Sprint to Services pricing, without booking. Tool logic, PDF, and offers unchanged.
+
+## 2026-12-03 — Deal Check pair: honest modal next step + correct download copy (same branch, awaiting owner merge)
+
+- Gated modal Door 2: '15-Min Live Autopsy Test Drive' title and its 25-minute call copy replaced with 'Watch the Step 1 Pull Story' — a neutral next step with a live link to the worked $783,900 case; no duration, no booking promise. The held booking markup stays commented in place.
+- Download section: copy now describes the What Gets Missed Checklist (44 checks, four groups) that the button actually serves. Button target and PDF unchanged (MD5 322d19ed9207ba28f572de93704b31f1); no email gate, per the standing rule.
+- Verified: pair byte-identical; diff limited to 3 copy hunks (calculator/JS untouched); new link resolves under both URL bases; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS. CODE-MAP v92.
+
+## 2026-12-03 — Whole-site audit fixes: proof links, honest copy (same branch, awaiting owner merge)
+
+- Proof strip (homepage, services, about + index copies): moved inside main; its 12 links are now relative and resolve under both the root domain and the GitHub project prefix (link assertion 24/24 across both bases). Copy: 'built and tested against 50 internal acceptance checks' replaces 'certified 50/50'.
+- Homepage solver card: the 'actual workbook / yellow cells' claim is gone; copy now describes the solver's presets and inputs, which the solver page actually offers.
+- Booking-only marketing replaced with the working proof next step (the Step 1 pull story) on: homepage hero note, Start Here block, final CTA, Deal Check tool note; services How We Start Step 1 and the billing section's next step; about Next section. All booking buttons remain held; no Calendar change.
+- Verified: page/index pairs byte-identical; zero visible teardown or 50/50 copy remains on the three pages; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS. CODE-MAP v91.
+
+## 2026-12-03 — C7 CSV follow-up (same branch, awaiting owner merge)
+
+- Legacy Kestrel CSV sample: the in-file legacy banner is removed (a real CSV parser read it as a pseudo-record). The legacy-case warning now lives in the Runbook A Tools & Samples Hub above the Step 1 samples. The CSV is pure data: header on line 1, exactly 33 CRM records, every record 7 fields. CRM-11's audit note is now quoted, so "$264,000" no longer splits its field; wording and meaning unchanged.
+- Verified: CSV parses clean (header + 33 records, all 7 fields); hub page/index byte copies identical; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS. CODE-MAP v90.
+
+## 2026-12-03 — Audit hold on booking buttons + C7 repairs (same branch, awaiting owner merge)
+
+- Booking buttons HELD on homepage, services, about, Deal Check, and Contract Analyzer (+ index copies): all 26 live anchors to the shared booking link are commented out with original markup preserved. Reason: the calendar behind the link is titled 'Live Deal Red-Flag Teardown (25 min)' and its form requires a real stalled $50k+ deal — not the offer the pages describe. Restore only when a verified Sprint booking path is named. No Calendar settings changed.
+- C7 repairs on the legacy Kestrel samples: CSV header row back on line 1 (legacy notice moved to the end of the file); pricing-spreadsheet Python sample shebang back on line 1; redlined-contract and approval-thread legacy warnings now render as visible blockquotes instead of HTML comments.
+- Two generated .pyc files restored to main's versions, removing them from this PR's diff. No pre-existing main files deleted.
+- Verified: all page/index byte copies identical; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS. CODE-MAP v89.
+
+## 2026-12-03 — Buyer-path fixes (same branch, awaiting owner merge)
+
+- Homepage, services, and about pages: 'Step 1 — see the proof' strip added (checker demo, pull story, Primary Source Gate, Runbook A hub).
+- Deal Check: free download is now the What Gets Missed Checklist PDF; the old checklist PDF file is kept in place.
+- Deal Check + Contract Analyzer modal copy: 15-minute call standardized to 25 minutes, matching the booking page.
+- CODE-MAP v88. Verified: all page/index byte copies identical; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS.
+
+## 2026-12-03 — Solidity fixes (branch claude/solidity-fixes-2026-12-03, awaiting owner merge)
+
+- CODE-MAP v87: Nov 19 Atlas figures in the Deal Check / Contract Analyzer entries marked SUPERSEDED with the current $61,202 / Deal Health 39 (PR #24); the historical record itself is unchanged.
+- Runbook A v1.4 user guides (Intake Checker, Primary Source Gate): stale 'proposed release' headers replaced with the Dec 1, 2026 release + 50/50 certification statement.
+- Step 1 video players (checker demo, pull story): retired ConteWorks masthead replaced with 'Fractional Deal Desk & Contract Management'.
+- Legacy Step 1 Kestrel samples (OPP-2026-4819, $240,000): LEGACY TRAINING CASE headers added, separating them from the v1.4 $783,900 case.
+- Verified: atlas-renewal tests 12/12, Python suite 31 OK, gate scenarios 22 PASS. No routes, tools, or math changed.
+
 ## 2026-12-03 — S6-P03.4 / Tool 13.2 and S6-P03.1 / Deal Check: Atlas renewal cap calculation
 
 - Contract Analyzer now recognizes an actual 0% renewal freeze without treating the last digit of 2.0%, 0.50%, or 10% as zero. Renewal explanations preserve fractional rates and report the actual rate even above the 7% baseline. A blank custom cap is no longer treated as an explicit zero.
@@ -882,3 +926,11 @@ Lucky's rule (Nov 7, 2026): any change on any page is recorded here — date, pa
 - **2026-11-07 (correction)** — Hero solver panel REBUILT to match the workbook. Lucky flagged that the first panel ("mini solver": list + discount + margin → net/share/retain) was nothing like the actual sheet — he was right; it was an invented shortcut. The panel is now a faithful replica of "Deal Pricing Solver — SAMPLE.xlsx," sheet 1: PUPM block (ARPU 158.4, Months 12 → $13.20), Block 1 Solve List Price (20%, $8,000 → $10,000), Block 2 Solve Discount ($10,000, $7,500 → 25.0%), Block 3 Solve Partner Margin ($10,000, 20%, $6,800 → Net $8,000, Margin 15.0%, $1,200) — the sheet's own sample values, labels, formulas, guards, how-to, and Inputs/Logic/Limits wording; yellow INPUT cells and green result cells like the sheet. `assets/mini-solver.js` replaced by `assets/homepage-solver.js`; solver styles added to `assets/styles.css`; CODE-MAP updated to v3 in this same change. Outputs verified by executing the script (node) against the sheet's expected results. The Multi-Year Deal Block stays on the full tool page, as the panel now states.
 - **2026-11-07 (later)** — P01 Homepage built (awaiting Lucky's approval): `P01-homepage.html` in the site root — Sections 1–6 from Draft 1.10 verbatim (tight homepage cut), D01 design, proof strip, 3 featured tool cards, booking route. New shared files: `assets/styles.css` (the D01 token system) and `assets/mini-solver.js` (hero mini calculator — a slice of the Deal Pricing Solver). Naming convention adopted on Lucky's instruction: page ID + descriptive sitemap title in each filename, `<title>`, and label comment. CODE-MAP updated to v2 and the root + assets LABEL.md files updated in this same change.
 - **2026-11-07** — Code home created: folder skeleton for all 25 page addresses + the /about and /services pages, a LABEL.md in every folder, CODE-MAP.md v1, and this change log. No page code yet. Teach-back gate cleared today (Lucky, in his own words: master file with everything, labels in every folder, versions of the maps, and this change log).
+
+## 2026-12-03 — S6-P07 / Sample Playbooks: proof navigation and booking hold
+
+- Removed both links to the held teardown calendar and replaced the closing booking prompt with an on-page link to the existing slide editions. Added six stable section bookmarks with an introductory navigation list. The four slide decks, two manuscripts, embedded viewer and other existing proof destinations are unchanged. Source and route-index copies remain identical. No publishing or routing changes.
+
+## 2026-12-03 — S6 / Proof of Work: route the closing CTA to playbook proof
+
+- Replaced the Tools Hub’s held calendar link and the surrounding live-teardown copy with a link to the existing Sample Playbooks slide editions. The hub’s source and index stay identical; all other links, markup and styles are unchanged. No publishing or routing changes.
