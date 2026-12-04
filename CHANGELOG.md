@@ -1,3 +1,9 @@
+## 2026-12-03 — Deal Check pair: honest modal next step + correct download copy (same branch, awaiting owner merge)
+
+- Gated modal Door 2: '15-Min Live Autopsy Test Drive' title and its 25-minute call copy replaced with 'Watch the Step 1 Pull Story' — a neutral next step with a live link to the worked $783,900 case; no duration, no booking promise. The held booking markup stays commented in place.
+- Download section: copy now describes the What Gets Missed Checklist (44 checks, four groups) that the button actually serves. Button target and PDF unchanged (MD5 322d19ed9207ba28f572de93704b31f1); no email gate, per the standing rule.
+- Verified: pair byte-identical; diff limited to 3 copy hunks (calculator/JS untouched); new link resolves under both URL bases; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS. CODE-MAP v92.
+
 ## 2026-12-03 — Whole-site audit fixes: proof links, honest copy (same branch, awaiting owner merge)
 
 - Proof strip (homepage, services, about + index copies): moved inside main; its 12 links are now relative and resolve under both the root domain and the GitHub project prefix (link assertion 24/24 across both bases). Copy: 'built and tested against 50 internal acceptance checks' replaces 'certified 50/50'.
