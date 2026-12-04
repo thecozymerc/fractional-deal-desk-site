@@ -390,7 +390,7 @@ function applyState(st) {
 function assembleStatement() {
   const st = collectState();
   const verifiedLines = st.elements
-    .filter(e => e.status === "VERIFIED" && e.fact.trim() !== "")
+    .filter(e => e.status === "VERIFIED" && e.fact.trim() !== "" && e.cite.trim() !== "")
     .map(e => e.fact.trim().replace(/\.$/, "") + ".");
   document.getElementById("prText").value = verifiedLines.join(" ");
   analyze();
@@ -466,7 +466,7 @@ function exportTXT() {
     `UW FCM PROBLEM REPRESENTATION — ${st.header.accountName} (${st.header.oppId})`,
     `Diagnostic Date: ${st.header.diagDate}`,
     "",
-    "60-90 SECOND VERIFIED STATEMENT:",
+    "PROBLEM REPRESENTATION DRAFT FOR REVIEW:",
     st.prText,
     "",
     "EXPLICITLY FLAGGED UNVERIFIED GAPS:",
