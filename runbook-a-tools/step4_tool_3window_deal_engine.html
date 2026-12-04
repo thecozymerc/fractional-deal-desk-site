@@ -138,10 +138,10 @@
     <div class="filter-bar no-print" style="margin-top:12px;">
       <select id="flagFilter" onchange="filterFlags()" style="max-width:240px;">
         <option value="ALL">Show All 51 Contract Flags</option>
-        <option value="TRIGGERED">Show Triggered Flags Only (Critical/High/Mod)</option>
-        <option value="CRITICAL">Show CRITICAL Only</option>
-        <option value="HIGH">Show HIGH Only</option>
-        <option value="UNVERIFIED">Show UNVERIFIED Only</option>
+        <option value="TRIGGERED">Show Cited Triggered Flags (Critical/High/Mod)</option>
+        <option value="CRITICAL">Show Cited CRITICAL Only</option>
+        <option value="HIGH">Show Cited HIGH Only</option>
+        <option value="UNVERIFIED">Show Documented Evidence Gaps</option>
         <option value="PENDING">Show Not Reviewed / Missing Citation</option>
       </select>
     </div>
@@ -314,10 +314,12 @@ function filterFlags() {
   const mode = document.getElementById("flagFilter").value;
   document.querySelectorAll("#w3Body tr").forEach(tr => {
     const st = document.getElementById("f_st_" + tr.dataset.idx).value;
+    const evidence = flagEvidenceState(st, document.getElementById("f_ct_" + tr.dataset.idx).value);
     let show = true;
-    if (mode === "TRIGGERED") show = ["CRITICAL", "HIGH", "MODERATE"].includes(st);
-    else if (mode === "PENDING") show = flagEvidenceState(st, document.getElementById("f_ct_" + tr.dataset.idx).value) === "PENDING";
-    else if (mode !== "ALL") show = st === mode;
+    if (mode === "TRIGGERED") show = evidence === "CITED" && ["CRITICAL", "HIGH", "MODERATE"].includes(st);
+    else if (mode === "PENDING") show = evidence === "PENDING";
+    else if (mode === "UNVERIFIED") show = evidence === "DOCUMENTED GAP";
+    else if (mode !== "ALL") show = evidence === "CITED" && st === mode;
     tr.style.display = show ? "" : "none";
   });
 }
