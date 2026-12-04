@@ -159,7 +159,7 @@
   <div id="gateBanner" class="banner st-red">
     <div id="gateMsg">RED — ANTI-ANCHORING STOP: Scan all 5 QTC buckets and complete all 4 differential slots before Step 4.</div>
     <div class="metrics">
-      <span id="mScanned">Buckets Scanned: 0 / 5</span>
+      <span id="mScanned">Buckets Documented: 0 / 5</span>
       <span id="mComposite">Composite Risk: 0 / 125</span>
       <span id="mDiff">Differential Slots: 0 / 4</span>
     </div>
@@ -368,7 +368,7 @@ function recalc() {
   let composite = 0;
   st.buckets.forEach((b, i) => {
     const score = b.scanned ? b.sev * b.evid : 0;
-    if (b.scanned && b.finding.trim() !== "") scannedCount++;
+    if (b.scanned && b.finding.trim() !== "" && b.cite.trim() !== "") scannedCount++;
     composite += score;
     const t = tierInfo(b.scanned, score);
     const pill = document.getElementById(`b_tier_${i}`);
@@ -385,7 +385,7 @@ function recalc() {
     if (d.title.trim() && d.rationale.trim() && d.step4Test.trim()) diffComplete++;
   });
 
-  document.getElementById("mScanned").textContent = `Buckets Scanned: ${scannedCount} / 5`;
+  document.getElementById("mScanned").textContent = `Buckets Documented: ${scannedCount} / 5`;
   document.getElementById("mComposite").textContent = `Composite Risk: ${composite} / 125`;
   document.getElementById("mDiff").textContent = `Differential Slots: ${diffComplete} / 4`;
 
@@ -393,13 +393,13 @@ function recalc() {
   const msg = document.getElementById("gateMsg");
   if (scannedCount === 5 && diffComplete === 4) {
     banner.className = "banner st-green";
-    msg.textContent = "GREEN — SURGICAL SIEVE COMPLETE: All 5 QTC buckets scanned and 4-slot Prioritized Differential locked. Proceed to Step 4.";
+    msg.textContent = "GREEN — SURGICAL SIEVE COMPLETE: All 5 QTC buckets have a finding and source reference; all 4 Differential slots are complete. Proceed to Step 4.";
   } else if (scannedCount === 5) {
     banner.className = "banner st-amber";
     msg.textContent = "AMBER — ALL 5 BUCKETS SCANNED: Complete all 4 Differential slots (Leading, ROWS, Alternative #1, Alternative #2).";
   } else {
     banner.className = "banner st-red";
-    msg.textContent = "RED — ANTI-ANCHORING STOP: You must scan and document ALL 5 Q1 Block B QTC buckets before finalizing hypotheses.";
+    msg.textContent = "RED — ANTI-ANCHORING STOP: Scan all 5 QTC buckets and add a finding and source reference for each. If evidence is missing, record the exact gap in the reference field.";
   }
 }
 
