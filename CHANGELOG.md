@@ -1,3 +1,7 @@
+## 2026-12-03 — Problems audit repairs
+
+- Problems audit (Dec 3 PT): hide the unpublished Executive Intelligence card; match Intake Gate’s PERM tool label to the linked page; keep the cloud committed-use source as a neutral link; avoid stale pre-rendered SLA/age values; and introduce Joseph Conte on Services. Page routes, booking, offers, pricing and tool logic unchanged.
+
 ## 2026-12-03 — Correct the Deal Check and Contract Analyzer next steps
 
 - Deal Check and Contract Analyzer: replace remaining teardown promises with the existing Step 1 pull story; link the existing $6,500 Sprint to Services pricing, without booking. Tool logic, PDF, and offers unchanged.

@@ -3,6 +3,8 @@
 This is the master file (Code Labeling System, Rule 1). One entry per file or folder: what it does, in plain words.
 If it is not on this map, it does not belong. Updated in the same change as the code — never later (Rule 3).
 Every change is also recorded in CHANGELOG.md.
+
+**2026-12-03 Problems audit:** Problems audit (Dec 3 PT): hide the unpublished Executive Intelligence card; match Intake Gate’s PERM tool label to the linked page; keep the cloud committed-use source as a neutral link; avoid stale pre-rendered SLA/age values; and introduce Joseph Conte on Services. Page routes, booking, offers, pricing and tool logic unchanged.
 **2026-12-03 v93 update (follow-up branch, awaiting owner merge):** Deal Check and Contract Analyzer: replace remaining teardown promises with the existing Step 1 pull story; link the existing $6,500 Sprint to Services pricing, without booking. Tool logic, PDF, and offers unchanged.
 
 **2026-12-03 v92 update (same branch, awaiting owner merge):** Deal Check (S6-P03.1) pair only — the gated 3-door modal's Door 2 no longer says '15-Min Live Autopsy Test Drive' with 25-minute call copy: it is now 'Watch the Step 1 Pull Story', an honest neutral next step with a live link to the worked case, no duration and no booking promise while booking stays held (the held booking markup remains commented in place). The Download section now describes the file the button actually serves — the What Gets Missed Checklist, 44 checks in four groups — instead of the old six-step Deal Check PDF; the button target and the PDF itself are unchanged (MD5 322d19ed9207ba28f572de93704b31f1), and the no-email-gate rule stands. Calculator and JS untouched (diff = 3 copy hunks). Tests: atlas-renewal 12/12, Python 31 OK, gate 22 PASS.
