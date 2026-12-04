@@ -280,3 +280,43 @@ p { margin: 0 0 var(--s-16); max-width: 65ch; }
 .bucket li:last-child { border-bottom: none; }
 .bucket a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
 .bucket .tool-note { font-size: var(--t-14); color: var(--grey); display: block; margin-top: 2px; }
+
+/* ————— Site search (/search/) ————— */
+.site-search-form { display: flex; gap: var(--s-8); margin: var(--s-24) 0 var(--s-16); max-width: 680px; }
+.site-search-form input[type="search"] {
+  flex: 1; padding: var(--s-12) var(--s-16); font-size: var(--t-16);
+  border: 1px solid var(--line); border-radius: var(--r-btn);
+  background: var(--frame-bg); color: var(--ink);
+}
+.site-search-form button, .search-pills .pill {
+  padding: var(--s-12) var(--s-16); font-size: var(--t-16); cursor: pointer;
+  border: 1px solid var(--ink); border-radius: var(--r-btn);
+  background: var(--ink); color: var(--paper);
+}
+.search-pills { display: flex; gap: var(--s-8); flex-wrap: wrap; margin-bottom: var(--s-16); }
+.search-pills .pill { background: var(--frame-bg); color: var(--ink-soft); border-color: var(--line); }
+.search-pills .pill.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.search-status { color: var(--grey); font-size: var(--t-14); min-height: 1.4em; }
+.result-card {
+  border: 1px solid var(--line); border-radius: var(--r-frame);
+  background: var(--frame-bg); padding: var(--s-16); margin-bottom: var(--s-12);
+}
+.result-card h3 { margin: var(--s-8) 0 var(--s-4); font-family: var(--font-display); }
+.result-badge {
+  display: inline-block; font-size: var(--t-12); letter-spacing: .04em;
+  text-transform: uppercase; color: var(--accent-dark);
+  border: 1px solid var(--accent); border-radius: var(--r-btn);
+  padding: 0 var(--s-8); margin-right: var(--s-8);
+}
+.result-badge.prov { color: var(--ink-soft); border-color: var(--grey-light); }
+.result-crumbs { color: var(--grey); font-size: var(--t-14); margin: 0 0 var(--s-4); }
+.result-snippet { margin: 0; color: var(--ink-soft); }
+.result-snippet mark { background: #F3E5B8; color: inherit; padding: 0 1px; }
+.result-chips { margin: var(--s-8) 0 0; }
+.result-chips .chip {
+  display: inline-block; font-size: var(--t-12); background: var(--paper-2);
+  border-radius: var(--r-btn); padding: 0 var(--s-8); margin-right: var(--s-4);
+}
+.dir-group h2 { font-family: var(--font-display); margin-top: var(--s-32); }
+.dir-group ul { margin: 0; padding-left: var(--s-24); }
+.dir-group li { margin-bottom: var(--s-4); }
