@@ -9,7 +9,7 @@ CRM-07,Days_Since_Redline__c,Days Since Customer Redline,19,2026-11-25 08:00 UTC
 CRM-08,ForecastCategoryName,Forecast Category,Commit,2026-11-18 15:10 UTC,Jordan Reyes,Held in Q4 Commit across 3 consecutive forecast calls
 CRM-09,CloseDate,Target Close Date,2026-11-30,2026-11-14 18:02 UTC,Jordan Reyes,Pushed twice (2026-10-31 -> 2026-11-15 -> 2026-11-30)
 CRM-10,Close_Date_Pushes__c,Close Date Push Count,2,2026-11-14 18:02 UTC,System Formula,Push threshold warning (>=2)
-CRM-11,Amount,Total Contract Value (TCV),240000,2026-11-04 10:15 UTC,Jordan Reyes,Manually typed; overwritten from $264,000 Quote v2
+CRM-11,Amount,Total Contract Value (TCV),240000,2026-11-04 10:15 UTC,Jordan Reyes,"Manually typed; overwritten from $264,000 Quote v2"
 CRM-12,ARR__c,Annual Recurring Revenue (ARR),80000,2026-11-04 10:15 UTC,Jordan Reyes,Manually divided $240K/3; ignores ramp ($54K Y1 sub) and impl fee
 CRM-13,Deal_Structure__c,Deal Structure,Enterprise 3-Year Ramp (50/70/80 Seats),2026-11-04 10:15 UTC,Jordan Reyes,Ramp years entered in free text only
 CRM-14,Contract_Term_Months__c,Contract Term (Months),36,2026-10-30 11:10 UTC,Jordan Reyes,Standard 36-month non-cancellable field default
@@ -32,4 +32,3 @@ CRM-30,Buyer_Legal_Contact__c,Customer Legal Contact,Nadia Benali — General Co
 CRM-31,Last_Customer_Email__c,Last Verified Customer Contact,2026-11-16 16:30 UTC,2026-11-16 16:30 UTC,Email Sync,Derek Halvorsen chasing status before Dec 2 CFO budget committee
 CRM-32,NextStep,AE Next Step,"Waiting on Kestrel legal to finish minor redlines; VP Marcus verbally green-lit $240K, targeting signature Friday",2026-11-20 17:45 UTC,Jordan Reyes,Contradicts Nov 6 GC email and Nov 9 Deal Desk HARD HOLD
 CRM-33,AE_Forecast_Notes__c,AE Forecast Call Commentary,"Buyer loves product and $240K 3-year ramp is locked. Kestrel legal is just slow in November. Marcus already gave verbal OK.",2026-11-20 17:45 UTC,Jordan Reyes,Primary source of AE narrative quarantined in Step 1
-# LEGACY TRAINING CASE - OPP-2026-4819 ($240,000). Step 1 v1.4 uses the $783,900 case (0068c00000xR9pLQAS); this file is the earlier case, kept for Steps 2-6 sample continuity. Do not mix the two cases in one run.

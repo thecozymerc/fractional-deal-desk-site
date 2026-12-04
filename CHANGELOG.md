@@ -1,3 +1,8 @@
+## 2026-12-03 — C7 CSV follow-up (same branch, awaiting owner merge)
+
+- Legacy Kestrel CSV sample: the in-file legacy banner is removed (a real CSV parser read it as a pseudo-record). The legacy-case warning now lives in the Runbook A Tools & Samples Hub above the Step 1 samples. The CSV is pure data: header on line 1, exactly 33 CRM records, every record 7 fields. CRM-11's audit note is now quoted, so "$264,000" no longer splits its field; wording and meaning unchanged.
+- Verified: CSV parses clean (header + 33 records, all 7 fields); hub page/index byte copies identical; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS. CODE-MAP v90.
+
 ## 2026-12-03 — Audit hold on booking buttons + C7 repairs (same branch, awaiting owner merge)
 
 - Booking buttons HELD on homepage, services, about, Deal Check, and Contract Analyzer (+ index copies): all 26 live anchors to the shared booking link are commented out with original markup preserved. Reason: the calendar behind the link is titled 'Live Deal Red-Flag Teardown (25 min)' and its form requires a real stalled $50k+ deal — not the offer the pages describe. Restore only when a verified Sprint booking path is named. No Calendar settings changed.
