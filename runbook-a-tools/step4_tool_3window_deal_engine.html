@@ -146,10 +146,10 @@
     <div class="filter-bar no-print" style="margin-top:12px;">
       <select id="flagFilter" onchange="filterFlags()" style="max-width:240px;">
         <option value="ALL">Show All 51 Contract Flags</option>
-        <option value="TRIGGERED">Show Triggered Flags Only (Critical/High/Mod)</option>
-        <option value="CRITICAL">Show CRITICAL Only</option>
-        <option value="HIGH">Show HIGH Only</option>
-        <option value="UNVERIFIED">Show UNVERIFIED Only</option>
+        <option value="TRIGGERED">Show Cited Triggered Flags (Critical/High/Mod)</option>
+        <option value="CRITICAL">Show Cited CRITICAL Only</option>
+        <option value="HIGH">Show Cited HIGH Only</option>
+        <option value="UNVERIFIED">Show Documented Evidence Gaps</option>
         <option value="PENDING">Show Not Reviewed / Missing Citation</option>
       </select>
     </div>
@@ -322,10 +322,12 @@ function filterFlags() {
   const mode = document.getElementById("flagFilter").value;
   document.querySelectorAll("#w3Body tr").forEach(tr => {
     const st = document.getElementById("f_st_" + tr.dataset.idx).value;
+    const evidence = flagEvidenceState(st, document.getElementById("f_ct_" + tr.dataset.idx).value);
     let show = true;
-    if (mode === "TRIGGERED") show = ["CRITICAL", "HIGH", "MODERATE"].includes(st);
-    else if (mode === "PENDING") show = flagEvidenceState(st, document.getElementById("f_ct_" + tr.dataset.idx).value) === "PENDING";
-    else if (mode !== "ALL") show = st === mode;
+    if (mode === "TRIGGERED") show = evidence === "CITED" && ["CRITICAL", "HIGH", "MODERATE"].includes(st);
+    else if (mode === "PENDING") show = evidence === "PENDING";
+    else if (mode === "UNVERIFIED") show = evidence === "DOCUMENTED GAP";
+    else if (mode !== "ALL") show = evidence === "CITED" && st === mode;
     tr.style.display = show ? "" : "none";
   });
 }
@@ -389,22 +391,25 @@ function recalcAll() {
   // Window 2
   let sellerSc = 0, buyerSc = 0, behavioralDocumented = 0;
   BEHAVIORAL_SIGNALS.forEach((s, i) => {
+    const citation = document.getElementById("b_nt_" + i).value.trim();
+    if (!citation) return;
+    behavioralDocumented++;
     const sc = Number(document.getElementById("b_sc_" + i).value);
-    if (document.getElementById("b_nt_" + i).value.trim()) behavioralDocumented++;
     if (s.side.startsWith("Seller")) sellerSc += sc;
     else buyerSc += sc;
   });
   const totBeh = sellerSc + buyerSc;
   const vBox = document.getElementById("w2Verdict");
-  if (sellerSc >= 5 && buyerSc >= 5) {
+  const behaviorComplete = behavioralDocumented === BEHAVIORAL_SIGNALS.length;
+  if (!behaviorComplete) {
+    vBox.className = "banner st-amber";
+    vBox.textContent = `BEHAVIORAL REVIEW INCOMPLETE — ${behavioralDocumented}/${BEHAVIORAL_SIGNALS.length} signals have a source reference. Cited scores only: Seller ${sellerSc}/8, Buyer ${buyerSc}/8. No final verdict.`;
+  } else if (sellerSc >= 5 && buyerSc >= 5) {
     vBox.className = "banner st-red";
-    vBox.textContent = `BEHAVIORAL VERDICT [CRITICAL — ${totBeh}/16]: DUAL FAILURE — Seller Governance Evasion (${sellerSc}/8) + Asymmetric/Unfunded Buyer Gate (${buyerSc}/8). DO NOT SIGN OR RESCUE AS WRITTEN.`;
+    vBox.textContent = `BEHAVIORAL VERDICT [CRITICAL — ${totBeh}/16]: DUAL RISK SIGNALS — Seller Governance (${sellerSc}/8) + Buyer-Side Risk (${buyerSc}/8). DO NOT SIGN OR RESCUE AS WRITTEN.`;
   } else if (totBeh >= 6) {
     vBox.className = "banner st-amber";
     vBox.textContent = `BEHAVIORAL VERDICT [HIGH RISK — ${totBeh}/16]: Seller Risk=${sellerSc}/8, Buyer Risk=${buyerSc}/8. Resolve governance and buyer authority before turning paper.`;
-  } else if (behavioralDocumented < BEHAVIORAL_SIGNALS.length) {
-    vBox.className = "banner st-amber";
-    vBox.textContent = `BEHAVIORAL REVIEW INCOMPLETE — ${behavioralDocumented}/${BEHAVIORAL_SIGNALS.length} signals have a source reference. Do not infer a clean result.`;
   } else {
     vBox.className = "banner st-green";
     vBox.textContent = `BEHAVIORAL VERDICT [CLEAN — ${totBeh}/16]: Seller Risk=${sellerSc}/8, Buyer Risk=${buyerSc}/8. Standard commercial negotiation.`;
@@ -434,7 +439,7 @@ function recalcAll() {
     <div class="kpi"><div class="k">Not Reviewed / Missing Citation</div><div class="v">${pending}</div></div>
     <div class="kpi"><div class="k">Contract Toxicity Index</div><div class="v" style="color:${toxicity>=40?'#dc2626':'#16a34a'};">${toxicity} / 100${audited < FLAGS_51.length ? " (provisional)" : ""}</div></div>
   `;
-  document.getElementById("topSummary").textContent = `GM: ${gmPct.toFixed(1)}% | Enforceable: ${usd(y1Rev)} | Behavioral: ${totBeh}/16 | Flags: ${triggered}/51 (${cCrit} CRIT)`;
+  document.getElementById("topSummary").textContent = `GM: ${gmPct.toFixed(1)}% | Enforceable: ${usd(y1Rev)} | Behavioral: ${behaviorComplete ? `${totBeh}/16` : `${behavioralDocumented}/${BEHAVIORAL_SIGNALS.length} cited (incomplete)`} | Flags: ${triggered}/51 (${cCrit} CRIT)`;
   filterFlags();
 }
 

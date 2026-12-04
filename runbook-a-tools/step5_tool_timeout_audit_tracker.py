@@ -71,7 +71,7 @@ def build_step5_template(output_path: str = "step5_tool_timeout_audit_tracker_te
     ws.row_dimensions[6].height = 26
 
     controls = [
-        ("ELY-1", "Ely Time-Out", "Reviewed all 5 raw primary-source artifacts before accepting AE framing?"),
+        ("ELY-1", "Ely Time-Out", "Before hearing the rep, did we verify all six Step 1 categories against the declared inventory?"),
         ("ELY-2", "Ely Time-Out", "Does Leading Hypothesis explain ALL verified data points cleanly?"),
         ("ELY-3", "Ely Time-Out", "Can't-Miss / ROWS worst-case post-signature threat quantified?"),
         ("ELY-4", "Ely Time-Out", "Disconfirming evidence actively hunted against both buyer and seller stories?"),
