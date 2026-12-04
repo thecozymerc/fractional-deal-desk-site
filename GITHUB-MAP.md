@@ -39,6 +39,8 @@ This repository mirrors the sitemap. **One folder per page** — a page's files 
 | `tools/executive-intelligence/` | S6-P04 | `/tools/executive-intelligence/` | Partition page — label only | Skeleton |
 | `tools/weighted-decision-scoring/` | S6-P04 (tool) | `/tools/weighted-decision-scoring/` | Label only | Skeleton |
 | `tools/executive-dashboard/` | S6-P04 (tool) | `/tools/executive-dashboard/` | Label only | Skeleton |
+| `search/` | — | `/search/` | Site search page + generated directory of all 38 indexed pages | Live |
+| `scripts/` | — | — | Index/sitemap generator (`build_site_index.py`) + curated search catalog (`search-catalog.json`) | Live |
 
 ## Making a change
 1. Find the page's folder in the table above (or in the Drive mirror).
