@@ -142,6 +142,7 @@
         <option value="CRITICAL">Show CRITICAL Only</option>
         <option value="HIGH">Show HIGH Only</option>
         <option value="UNVERIFIED">Show UNVERIFIED Only</option>
+        <option value="PENDING">Show Not Reviewed / Missing Citation</option>
       </select>
     </div>
     <table>
@@ -233,7 +234,7 @@ const FLAGS_51 = [
   ["F49","Gov/Renewal","Authorized contract signatory differs from CRM Economic Buyer"],
   ["F50","Gov/Renewal","Mandatory written Finance / Margin sign-off absent before redlining"],
   ["F51","Gov/Renewal","Three-way mismatch across CRM, Quote Sheet, and Redlined Contract"]
-].map(([id, cat, name]) => ({ id, cat, name, status: "PASS", cite: "" }));
+].map(([id, cat, name]) => ({ id, cat, name, status: "NOT_REVIEWED", cite: "" }));
 
 function esc(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -288,11 +289,12 @@ function renderW3(flags) {
       <td>${esc(f.name)}</td>
       <td>
         <select id="f_st_${i}" onchange="recalcAll()">
+          <option value="NOT_REVIEWED" ${f.status==="NOT_REVIEWED"?"selected":""}>NOT REVIEWED</option>
           <option value="PASS" ${f.status==="PASS"?"selected":""}>PASS</option>
           <option value="CRITICAL" ${f.status==="CRITICAL"?"selected":""}>FLAGGED — CRITICAL</option>
           <option value="HIGH" ${f.status==="HIGH"?"selected":""}>FLAGGED — HIGH</option>
           <option value="MODERATE" ${f.status==="MODERATE"?"selected":""}>FLAGGED — MODERATE</option>
-          <option value="UNVERIFIED" ${f.status==="UNVERIFIED"?"selected":""}>UNVERIFIED (MSA Check)</option>
+          <option value="UNVERIFIED" ${f.status==="UNVERIFIED"?"selected":""}>UNVERIFIED — evidence gap</option>
         </select>
       </td>
       <td><input type="text" id="f_ct_${i}" value="${esc(f.cite)}" placeholder="Clause line / policy ref..." oninput="recalcAll()"></td>
@@ -301,12 +303,20 @@ function renderW3(flags) {
   });
 }
 
+const AUDIT_DISPOSITIONS = new Set(["PASS", "CRITICAL", "HIGH", "MODERATE"]);
+function flagEvidenceState(status, cite) {
+  if (!String(cite || "").trim()) return "PENDING";
+  if (status === "UNVERIFIED") return "DOCUMENTED GAP";
+  return AUDIT_DISPOSITIONS.has(status) ? "CITED" : "PENDING";
+}
+
 function filterFlags() {
   const mode = document.getElementById("flagFilter").value;
   document.querySelectorAll("#w3Body tr").forEach(tr => {
     const st = document.getElementById("f_st_" + tr.dataset.idx).value;
     let show = true;
     if (mode === "TRIGGERED") show = ["CRITICAL", "HIGH", "MODERATE"].includes(st);
+    else if (mode === "PENDING") show = flagEvidenceState(st, document.getElementById("f_ct_" + tr.dataset.idx).value) === "PENDING";
     else if (mode !== "ALL") show = st === mode;
     tr.style.display = show ? "" : "none";
   });
@@ -369,9 +379,10 @@ function recalcAll() {
   }).join("");
 
   // Window 2
-  let sellerSc = 0, buyerSc = 0;
+  let sellerSc = 0, buyerSc = 0, behavioralDocumented = 0;
   BEHAVIORAL_SIGNALS.forEach((s, i) => {
     const sc = Number(document.getElementById("b_sc_" + i).value);
+    if (document.getElementById("b_nt_" + i).value.trim()) behavioralDocumented++;
     if (s.side.startsWith("Seller")) sellerSc += sc;
     else buyerSc += sc;
   });
@@ -383,30 +394,37 @@ function recalcAll() {
   } else if (totBeh >= 6) {
     vBox.className = "banner st-amber";
     vBox.textContent = `BEHAVIORAL VERDICT [HIGH RISK — ${totBeh}/16]: Seller Risk=${sellerSc}/8, Buyer Risk=${buyerSc}/8. Resolve governance and buyer authority before turning paper.`;
+  } else if (behavioralDocumented < BEHAVIORAL_SIGNALS.length) {
+    vBox.className = "banner st-amber";
+    vBox.textContent = `BEHAVIORAL REVIEW INCOMPLETE — ${behavioralDocumented}/${BEHAVIORAL_SIGNALS.length} signals have a source reference. Do not infer a clean result.`;
   } else {
     vBox.className = "banner st-green";
     vBox.textContent = `BEHAVIORAL VERDICT [CLEAN — ${totBeh}/16]: Seller Risk=${sellerSc}/8, Buyer Risk=${buyerSc}/8. Standard commercial negotiation.`;
   }
 
   // Window 3
-  let cCrit = 0, cHigh = 0, cMod = 0, cPass = 0, cUnv = 0;
+  let cCrit = 0, cHigh = 0, cMod = 0, cPass = 0, cUnv = 0, pending = 0;
   FLAGS_51.forEach((_, i) => {
     const st = document.getElementById("f_st_" + i).value;
-    if (st === "CRITICAL") cCrit++;
+    const state = flagEvidenceState(st, document.getElementById("f_ct_" + i).value);
+    if (state === "PENDING") pending++;
+    else if (state === "DOCUMENTED GAP") cUnv++;
+    else if (st === "CRITICAL") cCrit++;
     else if (st === "HIGH") cHigh++;
     else if (st === "MODERATE") cMod++;
-    else if (st === "UNVERIFIED") cUnv++;
     else cPass++;
   });
   const triggered = cCrit + cHigh + cMod;
+  const audited = triggered + cPass;
   const toxicity = Math.min(100, Math.round(((cCrit * 3 + cHigh * 2 + cMod * 1) / (51 * 3)) * 100));
   document.getElementById("w3Kpis").innerHTML = `
-    <div class="kpi"><div class="k">Flags Audited</div><div class="v">51 / 51</div></div>
-    <div class="kpi"><div class="k">Triggered Flags</div><div class="v" style="color:#dc2626;">${triggered} / 51</div></div>
+    <div class="kpi"><div class="k">Flags Audited With Evidence</div><div class="v">${audited} / ${FLAGS_51.length}</div></div>
+    <div class="kpi"><div class="k">Cited Triggered Flags</div><div class="v" style="color:#dc2626;">${triggered} / 51</div></div>
     <div class="kpi"><div class="k">CRITICAL Flags</div><div class="v" style="color:#dc2626;">${cCrit}</div></div>
     <div class="kpi"><div class="k">HIGH / MOD Flags</div><div class="v" style="color:#d97706;">${cHigh} / ${cMod}</div></div>
-    <div class="kpi"><div class="k">UNVERIFIED (Full MSA)</div><div class="v">${cUnv}</div></div>
-    <div class="kpi"><div class="k">Contract Toxicity Index</div><div class="v" style="color:${toxicity>=40?'#dc2626':'#16a34a'};">${toxicity} / 100</div></div>
+    <div class="kpi"><div class="k">Documented Evidence Gaps</div><div class="v">${cUnv}</div></div>
+    <div class="kpi"><div class="k">Not Reviewed / Missing Citation</div><div class="v">${pending}</div></div>
+    <div class="kpi"><div class="k">Contract Toxicity Index</div><div class="v" style="color:${toxicity>=40?'#dc2626':'#16a34a'};">${toxicity} / 100${audited < FLAGS_51.length ? " (provisional)" : ""}</div></div>
   `;
   document.getElementById("topSummary").textContent = `GM: ${gmPct.toFixed(1)}% | Enforceable: ${usd(y1Rev)} | Behavioral: ${totBeh}/16 | Flags: ${triggered}/51 (${cCrit} CRIT)`;
   filterFlags();
@@ -451,7 +469,14 @@ function applyState(st) {
   Object.entries(st.meta || {}).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.value = v || ""; });
   Object.entries(st.w1 || {}).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.value = v; });
   renderW2(st.w2 || BEHAVIORAL_SIGNALS);
-  renderW3(st.w3 || FLAGS_51);
+  const savedFlags = new Map((Array.isArray(st.w3) ? st.w3 : []).filter(f => f && typeof f.id === "string").map(f => [f.id, f]));
+  renderW3(FLAGS_51.map(f => {
+    const saved = savedFlags.get(f.id);
+    if (!saved) return f;
+    const cite = typeof saved.cite === "string" ? saved.cite : "";
+    const status = AUDIT_DISPOSITIONS.has(saved.status) || saved.status === "UNVERIFIED" ? saved.status : "NOT_REVIEWED";
+    return { ...f, status: status === "PASS" && !cite.trim() ? "NOT_REVIEWED" : status, cite };
+  }));
   recalcAll();
 }
 
@@ -477,8 +502,8 @@ function loadJSON(evt) {
 }
 function exportFlagsCSV() {
   const st = collectState();
-  const rows = [["Flag_ID", "Category", "Contract_Flag", "Status", "Evidence_Citation"]];
-  st.w3.forEach(f => rows.push([f.id, f.cat, f.name, f.status, f.cite]));
+  const rows = [["Flag_ID", "Category", "Contract_Flag", "Status", "Evidence_Citation", "Evidence_State"]];
+  st.w3.forEach(f => rows.push([f.id, f.cat, f.name, f.status, f.cite, flagEvidenceState(f.status, f.cite)]));
   const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
   const slug = (st.meta.dealName || "deal").toLowerCase().replace(/[^a-z0-9]+/g, "_");
   downloadFile(`${slug}_step4_51_contract_flags.csv`, csv, "text/csv");
