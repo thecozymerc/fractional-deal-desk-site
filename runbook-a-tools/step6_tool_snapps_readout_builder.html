@@ -50,14 +50,18 @@
   th, td { border: 1px solid #e5e7eb; padding: 7px; text-align: left; vertical-align: top; }
   th { background: #f9fafb; font-size: 11.5px; color: var(--muted); }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .print-hold { display: none; }
   @media print {
     body { background: #fff; }
+    body:not(.readout-cleared) .wrap { display: none !important; }
+    body:not(.readout-cleared) .print-hold { display: block; padding: 24px; }
     .toolbar, .timer-box button, .no-print { display: none !important; }
     .card { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
+<p class="print-hold">Step 6 executive readout locked. Complete and verify all three current checks before printing.</p>
 <div class="wrap">
   <div class="topbar">
     <div>
@@ -134,22 +138,22 @@
   </div>
 
   <div class="card">
-    <h2>Beat 4 — The Commercial Bridge (Slot #1 -> 5-Deal Forensic Diagnostic) <span class="beat-tag">MIN 23–30</span></h2>
+    <h2>Beat 4 — Agreed Scope &amp; Next Step <span class="beat-tag">MIN 23–30</span></h2>
     <div class="bridge-quote" id="bridgeQuote">
-      "We proved exactly why this deal broke. What neither of us knows yet is whether this is a one-off outlier or how 20-30% of your deal flow quietly leaks across handoffs. That's what the 5-deal Forensic Diagnostic proves in 5 business days — with this deal as Slot #1."
+      "Agree who owns the next decision, what evidence is still missing, and what needs approval before any commercial follow-up."
     </div>
-    <label class="field" style="margin-top:10px;">Tailored Bridge Context &amp; Next-Step Selection for Slots #2–#5
-      <textarea id="beat4Notes" placeholder="Specify which 4 additional enterprise deals (stalled, heavily discounted, or end-of-quarter Commit) should fill Slots #2–#5 over 5 business days..." oninput="recalc()"></textarea>
+    <label class="field" style="margin-top:10px;">Decision Owner &amp; Next Evidence
+      <textarea id="beat4Notes" placeholder="Record the next decision, owner, evidence needed, and due date..." oninput="recalc()"></textarea>
     </label>
     <div class="unruled-note">
-      <strong>Commercial Pricing Note (Unruled Suggestion):</strong> Neon's suggestion of a <strong>$100 validation fee credited toward the 5-deal Forensic Diagnostic</strong> is strictly <strong>unruled and optional — NOT part of the ruled price</strong>. Use only if explicitly approved for your commercial offer.
+      <strong>Working draft:</strong> Save JSON at any time. Executive exports require all three current checks, and do not approve the deal.
     </div>
     <div class="toolbar no-print">
       <button class="primary" onclick="exportJSON()">Save SNAPPS JSON</button>
       <button onclick="document.getElementById('jsonIn').click()">Load SNAPPS JSON</button>
       <input type="file" id="jsonIn" accept=".json" style="display:none" onchange="loadJSON(event)">
-      <button onclick="exportMD()">Export Markdown Executive Brief</button>
-      <button onclick="window.print()">Print / Save Executive PDF</button>
+      <button id="exportMdButton" onclick="exportMD()" disabled>Export Markdown Executive Brief</button>
+      <button id="printExecutiveButton" onclick="printExecutive()" disabled>Print / Save Executive PDF</button>
     </div>
   </div>
 </div>
@@ -235,9 +239,9 @@ function collectState() {
 
 function applyState(st) {
   Object.entries(st.meta || {}).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.value = v || ""; });
-  document.getElementById("chkStep5").checked = !!(st.locks && st.locks.chkStep5);
-  document.getElementById("chkUnv").checked = !!(st.locks && st.locks.chkUnv);
-  document.getElementById("chkNoRescue").checked = !!(st.locks && st.locks.chkNoRescue);
+  document.getElementById("chkStep5").checked = false;
+  document.getElementById("chkUnv").checked = false;
+  document.getElementById("chkNoRescue").checked = false;
   document.getElementById("beat1").value = st.beat1 || "";
   document.getElementById("beat2Leak").value = st.beat2Leak || "";
   document.getElementById("beat2Cause").value = st.beat2Cause || "";
@@ -252,6 +256,9 @@ function recalc() {
   const st = collectState();
   const c = [st.locks.chkStep5, st.locks.chkUnv, st.locks.chkNoRescue].filter(Boolean).length;
   document.getElementById("lockCount").textContent = `Checks: ${c} / 3`;
+  document.getElementById("exportMdButton").disabled = c !== 3;
+  document.getElementById("printExecutiveButton").disabled = c !== 3;
+  document.body.classList.toggle("readout-cleared", c === 3);
   const b = document.getElementById("lockBanner");
   const m = document.getElementById("lockMsg");
   if (c === 3) {
@@ -274,7 +281,8 @@ function downloadFile(name, text, mime) {
 function exportJSON() {
   const st = collectState();
   const slug = (st.meta.accountName || "deal").toLowerCase().replace(/[^a-z0-9]+/g, "_");
-  downloadFile(`${slug}_step6_snapps_readout.json`, JSON.stringify(st, null, 2), "application/json");
+  const draft = { ...st, locks: { chkStep5: false, chkUnv: false, chkNoRescue: false } };
+  downloadFile(`${slug}_step6_snapps_readout.json`, JSON.stringify(draft, null, 2), "application/json");
 }
 function loadJSON(evt) {
   const f = evt.target.files[0];
@@ -283,8 +291,15 @@ function loadJSON(evt) {
   r.onload = e => applyState(JSON.parse(e.target.result));
   r.readAsText(f);
 }
+function exportReady(locks) {
+  return locks.chkStep5 === true && locks.chkUnv === true && locks.chkNoRescue === true;
+}
+function printExecutive() {
+  if (exportReady(collectState().locks)) window.print();
+}
 function exportMD() {
   const st = collectState();
+  if (!exportReady(st.locks)) return;
   const slug = (st.meta.accountName || "deal").toLowerCase().replace(/[^a-z0-9]+/g, "_");
   const lines = [
     `# SNAPPS Executive Readout & Commercial Bridge — ${st.meta.accountName} (${st.meta.oppId})`,
@@ -304,11 +319,9 @@ function exportMD() {
     ...st.meso.map(m => `- **${m.opt}:** ${m.design} | Economics: ${m.econ} | Approvals: ${m.approvers} | Trade-off: ${m.trade}`),
     "",
     "## Beat 4 — Commercial Bridge",
-    '> "We proved exactly why this deal broke. What neither of us knows yet is whether this is a one-off outlier or how 20-30% of your deal flow quietly leaks across handoffs. That\'s what the 5-deal Forensic Diagnostic proves in 5 business days — with this deal as Slot #1."',
+    'Record the next decision, owner, and evidence needed before any commercial follow-up.',
     "",
-    st.beat4Notes,
-    "",
-    "*Note: Neon's $100 validation fee suggestion (credited toward the diagnostic) is unruled and not part of the ruled price.*"
+    st.beat4Notes
   ];
   downloadFile(`${slug}_step6_snapps_readout.md`, lines.join("\n"), "text/markdown");
 }
