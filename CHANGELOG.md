@@ -886,3 +886,7 @@ Lucky's rule (Nov 7, 2026): any change on any page is recorded here — date, pa
 ## 2026-12-03 — S6-P07 / Sample Playbooks: proof navigation and booking hold
 
 - Removed both links to the held teardown calendar and replaced the closing booking prompt with an on-page link to the existing slide editions. Added six stable section bookmarks with an introductory navigation list. The four slide decks, two manuscripts, embedded viewer and other existing proof destinations are unchanged. Source and route-index copies remain identical. No publishing or routing changes.
+
+## 2026-12-03 — S6 / Proof of Work: route the closing CTA to playbook proof
+
+- Replaced the Tools Hub’s held calendar link and the surrounding live-teardown copy with a link to the existing Sample Playbooks slide editions. The hub’s source and index stay identical; all other links, markup and styles are unchanged. No publishing or routing changes.
