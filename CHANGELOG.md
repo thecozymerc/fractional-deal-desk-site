@@ -1,3 +1,7 @@
+## 2026-12-03 — Correct the Deal Check and Contract Analyzer next steps
+
+- Deal Check and Contract Analyzer: replace remaining teardown promises with the existing Step 1 pull story; link the existing $6,500 Sprint to Services pricing, without booking. Tool logic, PDF, and offers unchanged.
+
 ## 2026-12-03 — Deal Check pair: honest modal next step + correct download copy (same branch, awaiting owner merge)
 
 - Gated modal Door 2: '15-Min Live Autopsy Test Drive' title and its 25-minute call copy replaced with 'Watch the Step 1 Pull Story' — a neutral next step with a live link to the worked $783,900 case; no duration, no booking promise. The held booking markup stays commented in place.
