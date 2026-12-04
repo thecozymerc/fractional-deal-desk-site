@@ -1,3 +1,10 @@
+## 2026-12-03 — Buyer-path fixes (same branch, awaiting owner merge)
+
+- Homepage, services, and about pages: 'Step 1 — see the proof' strip added (checker demo, pull story, Primary Source Gate, Runbook A hub).
+- Deal Check: free download is now the What Gets Missed Checklist PDF; the old checklist PDF file is kept in place.
+- Deal Check + Contract Analyzer modal copy: 15-minute call standardized to 25 minutes, matching the booking page.
+- CODE-MAP v88. Verified: all page/index byte copies identical; atlas-renewal 12/12, Python 31 OK, gate scenarios 22 PASS.
+
 ## 2026-12-03 — Solidity fixes (branch claude/solidity-fixes-2026-12-03, awaiting owner merge)
 
 - CODE-MAP v87: Nov 19 Atlas figures in the Deal Check / Contract Analyzer entries marked SUPERSEDED with the current $61,202 / Deal Health 39 (PR #24); the historical record itself is unchanged.
