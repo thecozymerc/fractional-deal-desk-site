@@ -1,0 +1,40 @@
+name: Google narration for Step 1 videos
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check originals or generate both review copies
+        type: choice
+        options: [check, render]
+        default: check
+permissions:
+  contents: read
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install media tools if needed
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Verify both original videos and narration cues
+        run: python3 scripts/google_video_voices.py --check
+      - name: Generate review copies using a Google project with billing disabled
+        if: inputs.mode == 'render'
+        env:
+          GEMINI_FREE_TIER_API_KEY: ${{ secrets.GEMINI_FREE_TIER_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_FREE_TIER_API_KEY" ]; then
+            echo 'Configure GEMINI_FREE_TIER_API_KEY from a project with billing disabled.'
+            exit 1
+          fi
+          python3 scripts/google_video_voices.py
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'render'
+        with:
+          name: step-1-google-voice-review
+          path: voice-review/
+          if-no-files-found: error
+          retention-days: 3
