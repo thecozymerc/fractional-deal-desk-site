@@ -13,3 +13,7 @@
 - Duration 2:50. Same player URL and Checker; prior video and captions remain versioned.
 - Chapter jumps fall back to the complete local browser buffer if the host does not support byte-range seeks.
 - Web MP4 SHA-256: `a3c88e2dab04b6e80d3d92c88a5fce8b6d89ed5fc4083f433fe62d7f33427bf1`.
+
+## 2026-12-09 — Public page copy and written inquiries
+- Removed the construction notice; the existing 2:50 master, caption track, chapter jumps, and separate Checker remain unchanged.
+- Homepage, Services, and About now point to the written inquiry form. The previous teardown appointment calendar is archived, not linked from the public booking path. The original configuration and source are retained in commit `aa62208e328aa6b68be9d289f168f586c5553a58`.
