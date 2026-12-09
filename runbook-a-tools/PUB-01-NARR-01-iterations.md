@@ -8,3 +8,8 @@
 - The separate Checker, old player assets, and historical copy remain intact.
 - Iteration 06 was withdrawn; the pre-07 tree is available at `8c18024740f562168b8cc5b499121b9c8448757c`.
 
+## Iteration 08, 2026-12-09
+- Public work in progress: stronger back-and-forth in the opening, synchronized native dialogue, and more of Joseph’s explanation over the evidence.
+- Duration 2:50. Same player URL and Checker; prior video and captions remain versioned.
+- Chapter jumps fall back to the complete local browser buffer if the host does not support byte-range seeks.
+- Web MP4 SHA-256: `a3c88e2dab04b6e80d3d92c88a5fce8b6d89ed5fc4083f433fe62d7f33427bf1`.
