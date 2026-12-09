@@ -1,0 +1,185 @@
+WEBVTT
+
+00:00.080 --> 00:03.688
+Claire: Kestrel’s stuck in legal. I was told the VP
+signed off on pricing.
+
+00:03.788 --> 00:09.563
+Joseph: Then let’s ask for the approval thread.
+Until we have it, log that as unverified.
+
+00:09.663 --> 00:12.313
+Claire: Got it. I’ll start with the evidence
+request.
+
+00:12.393 --> 00:22.913
+At least twenty-four hours before the diagnostic,
+you send the Pull Script v1.4 email with the
+account, your name as reviewer, and a read-only
+evidence folder.
+
+00:22.953 --> 00:24.623
+Why read-only?
+
+00:24.663 --> 00:27.893
+It keeps files from getting quietly edited later.
+
+00:27.933 --> 00:36.385
+Before anything arrives, we copy in
+step1_intake_manifest.json to list what we expect,
+so 'missing' is exact.
+
+00:36.723 --> 00:42.635
+Day of, you send a reminder asking for six
+categories of raw files only.
+
+00:42.675 --> 00:43.845
+No summary slides?
+
+00:43.885 --> 00:48.260
+We skip summary slides, and I reply that the files
+are going into the folder now.
+
+00:48.590 --> 00:52.436
+First, we open the native CRM record, not a recap.
+
+00:52.476 --> 00:56.980
+Its stage and close-date history show every push in
+the audit trail.
+
+00:57.020 --> 00:59.410
+Even if CRM is stale?
+
+00:59.450 --> 01:04.677
+We still keep it, because what CRM says today is
+the evidence, even when it's stale.
+
+01:04.977 --> 01:09.377
+Category (b) has two files that disagree, so we
+keep both.
+
+01:09.417 --> 01:17.657
+The filename says live quote, but the document says
+draft, not submitted, at $798,400.
+
+01:17.697 --> 01:19.667
+So ignore the filename?
+
+01:19.747 --> 01:21.730
+Claire: You always believe the document.
+
+01:21.960 --> 01:29.480
+Version 7 of the workbook shows $783,900, and the
+total's a live formula, not a typed number.
+
+01:29.520 --> 01:31.070
+Which one went to the buyer?
+
+01:31.110 --> 01:34.301
+We prove that from the sent record in the thread,
+where we're headed.
+
+01:34.601 --> 01:38.451
+Next, we check the latest redline returned by the
+buyer's side.
+
+01:38.491 --> 01:41.971
+Tracked changes and comments have to be visible, or
+it doesn't count.
+
+01:42.011 --> 01:43.791
+Same line for the order form?
+
+01:43.831 --> 01:46.701
+No, the order form is separate, so it gets its own
+line.
+
+01:46.741 --> 01:48.301
+Two files mean two receipts.
+
+01:48.601 --> 01:55.431
+Here's the approval thread as one unedited,
+timestamped export with approvals, holds, and buyer
+messages.
+
+01:55.471 --> 01:58.281
+And your VP claim from earlier?
+
+01:58.321 --> 02:01.371
+That sits in the unverified log, not the receipts.
+
+02:01.411 --> 02:03.051
+Once a file backs it, it moves.
+
+02:03.351 --> 02:10.511
+Next, we pull the official price book and the
+discount rules as their own file, reading the
+version and date off the documents.
+
+02:10.551 --> 02:12.731
+What if the rules live on a wiki?
+
+02:12.771 --> 02:14.411
+Can I screenshot them?
+
+02:14.451 --> 02:19.093
+A screenshot isn't a receipt, so you need a dated,
+versioned wiki export instead.
+
+02:19.373 --> 02:22.833
+Our last category is the governing pricing
+playbooks.
+
+02:22.873 --> 02:27.623
+First, we check if they're combined, separate, or
+per product.
+
+02:27.663 --> 02:28.833
+Kestrel's are separate.
+
+02:28.873 --> 02:32.613
+The sales book opened, so why is the pricing one
+locked?
+
+02:32.653 --> 02:38.163
+That's the restricted pricing book, and Sales never
+forwards it because it's not ours to send.
+
+02:38.203 --> 02:40.743
+We ask the Pricing owner directly.
+
+02:40.783 --> 02:42.363
+I'll send it directly.
+
+02:42.403 --> 02:44.823
+What if there's no separate pricing book?
+
+02:44.863 --> 02:51.260
+Then we file the Pricing Lead's written
+CONFIRMED_NONE beside the governing book, though it
+never replaces one.
+
+02:51.580 --> 02:56.813
+Claire: One file is still missing, so I’m drafting
+the follow-up now.
+
+02:57.297 --> 03:01.307
+That's where a pull ends: an inventory of exactly
+what's here.
+
+03:01.347 --> 03:04.787
+Complete or incomplete — incomplete is normal.
+
+03:04.827 --> 03:09.857
+Name the missing file, ask who holds it, and log
+who and when.
+
+03:09.897 --> 03:13.787
+When it lands, record it and check again.
+
+03:13.827 --> 03:17.837
+This inventory — still open — goes forward as it
+stands.
+
+03:17.877 --> 03:20.672
+Next video: the Artifact Intake Checker.
