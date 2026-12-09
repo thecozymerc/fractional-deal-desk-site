@@ -1,0 +1,7 @@
+# ConteWorks site iterations
+
+## 2026-12-09 — Written inquiries
+- Public path: name, work email and a brief description. Written reply first; no public phone number or self-serve appointment buttons.
+- Previous calendar (archived configuration, not a live call to action): `https://calendar.app.google/a7ET9voVYP5quHdG6`. Do not use for the Sprint; it describes a separate teardown.
+- Previous production snapshot: `aa62208e328aa6b68be9d289f168f586c5553a58`. The prior Cloudflare deployment is retained for rollback.
+- Kestrel’s existing Iteration 08 is labeled as a sample walkthrough; no media changes.
