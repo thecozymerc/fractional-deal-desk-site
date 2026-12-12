@@ -1,3 +1,7 @@
+## 2026-12-11 — Step 1 intake video and request
+
+Published Kestrel Artifact Pull iteration 09 with synchronized captions, transcript, chapter jumps and copyable request text. Updated the Step 1 hub mirrors, v1.4 request wording, search listing and sitemap. No changes to intake decisions or checker logic.
+
 ## 2026-12-04 — Site search + findability (PR #37, merged + deployed)
 
 - The site is now searchable: a /search/ page (search/index.html) with a native GET form, category pills, weighted results with snippets and capability chips, and a statically rendered directory of all 38 indexed pages that works with JavaScript off. Search nav links on all 28 core/tools pages; native search forms on /tools/ and the 404 page; a Runbook A card on /tools/.

@@ -1,5 +1,9 @@
 # ConteWorks site iterations
 
+## 2026-12-11 — Kestrel Artifact Pull
+
+Replaced the 2:50 walkthrough with the 3:26 cut. The same Step 1 link now opens the video, request email, reminder and handoff to the Intake Checker.
+
 ## 2026-12-09 — Written inquiries
 - Public path: name, work email and a brief description. Written reply first; no public phone number or self-serve appointment buttons.
 - Previous calendar (archived configuration, not a live call to action): `https://calendar.app.google/a7ET9voVYP5quHdG6`. Do not use for the Sprint; it describes a separate teardown.

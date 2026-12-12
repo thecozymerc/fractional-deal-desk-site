@@ -17,3 +17,9 @@
 ## 2026-12-09 — Public page copy and written inquiries
 - Removed the construction notice; the existing 2:50 master, caption track, chapter jumps, and separate Checker remain unchanged.
 - Homepage, Services, and About now point to the written inquiry form. The previous teardown appointment calendar is archived, not linked from the public booking path. The original configuration and source are retained in commit `aa62208e328aa6b68be9d289f168f586c5553a58`.
+
+## Iteration 09, 2026-12-11
+- The 3:26 Kestrel walkthrough follows the $14,500 gap between the draft and the sent price. It ends with the restricted Pricing book still outstanding.
+- The existing player URL now serves the new MP4, poster, 67 English captions, transcript and ten chapter links. The email and reminder match the v1.4 pull script. Iteration 08 remains available for rollback.
+- Web MP4 SHA-256 `01ff4d099a8397b391365a05105afa7e1fbe9af6d9b38ce5868d45d1c7067c85`
+- Full-quality master SHA-256 `b7406265af82c668fd06d5750c8b3cb939b62f0099737ff677991f7ab6bdda02`
