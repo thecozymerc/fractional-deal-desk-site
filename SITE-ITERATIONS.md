@@ -1,5 +1,9 @@
 # ConteWorks site iterations
 
+## 2026-12-12 — Step 1 videos
+
+The Artifact Pull player uses kestrel-artifact-pull-iter11.mp4 (3:26). Intake Checker uses kestrel-intake-checker-v14.mp4 (1:22). Both have matching English captions, chapters and transcripts.
+
 ## 2026-12-12 — Kestrel Artifact Pull 10
 
 New male voice for the questions and handoff. Web and Drive masters share the same 3:26 picture edit.

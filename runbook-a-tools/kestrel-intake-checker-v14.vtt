@@ -1,0 +1,143 @@
+WEBVTT
+
+1
+00:00:00.430 --> 00:00:02.373
+One file is still missing.
+
+2
+00:00:02.583 --> 00:00:05.180
+Nine files came in. We expected ten.
+
+3
+00:00:05.417 --> 00:00:06.522
+Is that a hard stop?
+
+4
+00:00:06.539 --> 00:00:08.138
+Depends which file is missing.
+
+5
+00:00:08.542 --> 00:00:11.094
+I run the Artifact
+Intake Checker locally
+
+6
+00:00:11.111 --> 00:00:13.343
+with the deal folder, the manifest,
+
+7
+00:00:13.360 --> 00:00:15.662
+and Kestrel’s exact opportunity ID.
+
+8
+00:00:16.000 --> 00:00:18.019
+The checker counts six categories.
+
+9
+00:00:18.036 --> 00:00:20.559
+For Kestrel, it takes
+ten files to fill them.
+
+10
+00:00:21.000 --> 00:00:23.716
+Five out of six. Red.
+Look at row thirteen.
+
+11
+00:00:24.000 --> 00:00:25.321
+We’ve got the Sales book,
+
+12
+00:00:25.338 --> 00:00:27.579
+but the restricted
+Pricing book is missing.
+
+13
+00:00:27.833 --> 00:00:30.133
+Ask Pricing, Finance, or Deal Desk
+
+14
+00:00:30.150 --> 00:00:32.975
+to send it directly.
+Keep its name on the list.
+
+15
+00:00:33.375 --> 00:00:36.055
+Let’s try the same deal with
+a different file missing.
+
+16
+00:00:36.292 --> 00:00:38.181
+In this copy, both books are here.
+
+17
+00:00:38.198 --> 00:00:41.585
+This time, it’s the separate
+discount rules that are missing.
+
+18
+00:00:41.917 --> 00:00:44.444
+Still five out of six.
+This time, yellow.
+
+19
+00:00:44.792 --> 00:00:46.784
+The price book gives us list price.
+
+20
+00:00:46.801 --> 00:00:49.143
+It doesn’t tell us who
+can approve a discount.
+
+21
+00:00:49.458 --> 00:00:52.343
+That’s a hold. In both cases,
+get the missing original,
+
+22
+00:00:52.360 --> 00:00:54.865
+log the receipt,
+and run the checker again.
+
+23
+00:00:55.292 --> 00:00:57.712
+Ten files. Six out of six. Green.
+
+24
+00:00:58.250 --> 00:01:00.735
+Did we just prove the VP
+approved the price?
+
+25
+00:01:01.292 --> 00:01:03.162
+No. We proved the files are here.
+
+26
+00:01:03.458 --> 00:01:05.008
+Open the approval thread.
+
+27
+00:01:05.025 --> 00:01:07.480
+Check who signed off,
+when, and on which version.
+
+28
+00:01:07.875 --> 00:01:10.303
+The VP override was on version three.
+
+29
+00:01:10.625 --> 00:01:12.632
+The buyer got version seven.
+
+30
+00:01:12.649 --> 00:01:16.390
+And for versions four through seven,
+the log shows zero submissions.
+
+31
+00:01:17.042 --> 00:01:19.151
+Then take the register and the originals
+
+32
+00:01:19.168 --> 00:01:20.691
+to the Primary Source Gate.

@@ -1,3 +1,7 @@
+## 2026-12-12 — Step 1 videos
+
+The Artifact Pull player uses kestrel-artifact-pull-iter11.mp4 (3:26). Intake Checker uses kestrel-intake-checker-v14.mp4 (1:22). Both have matching English captions, chapters and transcripts.
+
 ## 2026-12-12 — Kestrel voice update
 
 Iteration 10 replaces the processed male lines in Step 1. The existing watch link and intake workflow are unchanged.

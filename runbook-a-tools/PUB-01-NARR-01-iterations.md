@@ -28,3 +28,11 @@
 - Replaced Joseph's seven off-camera questions and six closing lines with a new male reading. The office dialogue, picture, timings, captions, chapters and transcript are unchanged.
 - Web MP4 SHA-256 `3f06714618ce52a699be5315a2cdd9ef812073d1916c3cc17725259a22d44b33`
 - Master MP4 SHA-256 `fd03faa6d0abfe111206de56fb13e30506cb045e9383c80e2be3b1c7cdc64131`
+
+## Iteration 11, 2026-12-12
+- Joseph has one new voice throughout the film, including the two opening shots. Replaced the Pricing owner reply and updated the captions and transcript.
+- The sent email uses job titles. The 8:47 message summarizes the actual Deal Desk and CFO conditions.
+- The linked Intake Checker runs 1:22 and uses the same narrator. Earlier video files remain available for rollback.
+- Artifact Pull web SHA-256     418fd0acefb66c954ae2e5a722b329263e8695e5ea405961e8d7a772a87e98a0
+- Artifact Pull master SHA-256  c0ce0293c6c6198e205ad1eb79a7b4361d477bf505c66cf8c8560c2c051bc85b
+- Intake Checker SHA-256        fbd2fa8753760e0412c83804c03987320e0c0900f9aaf88033019ff079f034a0
