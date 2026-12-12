@@ -23,3 +23,8 @@
 - The existing player URL now serves the new MP4, poster, 67 English captions, transcript and ten chapter links. The email and reminder match the v1.4 pull script. Iteration 08 remains available for rollback.
 - Web MP4 SHA-256 `01ff4d099a8397b391365a05105afa7e1fbe9af6d9b38ce5868d45d1c7067c85`
 - Full-quality master SHA-256 `b7406265af82c668fd06d5750c8b3cb939b62f0099737ff677991f7ab6bdda02`
+
+## Iteration 10, 2026-12-12
+- Replaced Joseph's seven off-camera questions and six closing lines with a new male reading. The office dialogue, picture, timings, captions, chapters and transcript are unchanged.
+- Web MP4 SHA-256 `3f06714618ce52a699be5315a2cdd9ef812073d1916c3cc17725259a22d44b33`
+- Master MP4 SHA-256 `fd03faa6d0abfe111206de56fb13e30506cb045e9383c80e2be3b1c7cdc64131`

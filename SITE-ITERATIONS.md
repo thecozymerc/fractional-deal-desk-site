@@ -1,5 +1,9 @@
 # ConteWorks site iterations
 
+## 2026-12-12 — Kestrel Artifact Pull 10
+
+New male voice for the questions and handoff. Web and Drive masters share the same 3:26 picture edit.
+
 ## 2026-12-11 — Kestrel Artifact Pull
 
 Replaced the 2:50 walkthrough with the 3:26 cut. The same Step 1 link now opens the video, request email, reminder and handoff to the Intake Checker.

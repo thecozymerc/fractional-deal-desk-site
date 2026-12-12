@@ -1,3 +1,7 @@
+## 2026-12-12 — Kestrel voice update
+
+Iteration 10 replaces the processed male lines in Step 1. The existing watch link and intake workflow are unchanged.
+
 ## 2026-12-11 — Step 1 intake video and request
 
 Published Kestrel Artifact Pull iteration 09 with synchronized captions, transcript, chapter jumps and copyable request text. Updated the Step 1 hub mirrors, v1.4 request wording, search listing and sitemap. No changes to intake decisions or checker logic.
