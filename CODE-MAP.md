@@ -4,7 +4,7 @@ This is the master file (Code Labeling System, Rule 1). One entry per file or fo
 If it is not on this map, it does not belong. Updated in the same change as the code — never later (Rule 3).
 Every change is also recorded in CHANGELOG.md.
 
-**2026-12-12 — Step 1 videos.** The Artifact Pull player uses kestrel-artifact-pull-iter11.mp4 (3:26). Intake Checker uses kestrel-intake-checker-v14.mp4 (1:22). Both have matching English captions, chapters and transcripts.
+**2026-12-12 — Step 1 videos.** The Artifact Pull player uses kestrel-artifact-pull-iter11.mp4 (3:26). The Intake Checker player has been restored to step1_checker_public_demo_v14.mp4 (0:45).
 
 **2026-12-12 — Kestrel audio.** The Step 1 player now serves `runbook-a-tools/kestrel-artifact-pull-iter10.mp4` with the existing iteration 09 poster and captions. The previous cut remains available.
 

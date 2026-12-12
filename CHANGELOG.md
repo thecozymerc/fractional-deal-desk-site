@@ -1,6 +1,6 @@
 ## 2026-12-12 — Step 1 videos
 
-The Artifact Pull player uses kestrel-artifact-pull-iter11.mp4 (3:26). Intake Checker uses kestrel-intake-checker-v14.mp4 (1:22). Both have matching English captions, chapters and transcripts.
+The Artifact Pull player uses kestrel-artifact-pull-iter11.mp4 (3:26). The Intake Checker player has been restored to step1_checker_public_demo_v14.mp4 (0:45).
 
 ## 2026-12-12 — Kestrel voice update
 
