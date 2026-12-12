@@ -36,3 +36,10 @@
 - Artifact Pull web SHA-256     418fd0acefb66c954ae2e5a722b329263e8695e5ea405961e8d7a772a87e98a0
 - Artifact Pull master SHA-256  c0ce0293c6c6198e205ad1eb79a7b4361d477bf505c66cf8c8560c2c051bc85b
 - Archived 1:22 Intake Checker SHA-256        fbd2fa8753760e0412c83804c03987320e0c0900f9aaf88033019ff079f034a0
+
+## Iteration 12, 2026-12-12
+
+The original stereo exchange opens the film again. The ten subsequent questions and six closing lines use a new male voice. The picture edit and ten chapters are unchanged.
+
+- Web MP4 SHA-256 70635b8b2de352123e3eeec098aca3bf6595a1860b3d621c4c203e7b72bde945
+- Master MP4 SHA-256 4a09d6071767f41f93267d5b4d93d71b1d89d3b812d135ba97f41085bff43f73

@@ -1,5 +1,9 @@
 # ConteWorks site iterations
 
+## 2026-12-12 — Kestrel Step 1 trilogy
+
+Restored the original Artifact Pull opening and replaced the 16 off-camera male lines. Added the 1:45 Primary Source Gate film, chapters, transcript and captions. The 45-second Intake Checker and all intake rules are unchanged.
+
 ## 2026-12-12 — Step 1 videos
 
 The Artifact Pull player uses kestrel-artifact-pull-iter11.mp4 (3:26). The Intake Checker player has been restored to step1_checker_public_demo_v14.mp4 (0:45).

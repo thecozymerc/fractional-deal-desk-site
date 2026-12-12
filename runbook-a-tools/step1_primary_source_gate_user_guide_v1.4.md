@@ -27,4 +27,4 @@ GREEN intake is not approval of the deal. The checker and manual gate have diffe
 The [checker](step1_tool_artifact_intake_checker.py) audits the folder and writes the Google Sheets-compatible register. The gate handles the live session, human receipt attestation, claims and sign-offs. The inventory is the shared expected-document contract.
 
 ## WATCH IT RUN
-The v1.3 video is historical. Replace it only after the v1.4 release is verified and merged.
+[Watch the Kestrel Primary Source Gate (1:45)](step1_primary_source_gate_video_v14.html). The film shows nine receipts and a red stop. The [worked example](step1_sample_kestrel_primary_source_gate.html) assumes all ten receipts and completed sign-offs.

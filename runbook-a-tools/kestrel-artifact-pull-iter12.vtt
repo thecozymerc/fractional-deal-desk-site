@@ -1,0 +1,234 @@
+WEBVTT
+
+00:00.180 --> 00:01.695
+Kestrel’s stuck in Legal.
+
+00:01.750 --> 00:03.925
+I was told the VP signed off on pricing.
+
+00:04.420 --> 00:05.815
+I believe you.
+
+00:06.000 --> 00:07.615
+Files are the record.
+
+00:07.650 --> 00:10.315
+Then let’s ask for the approval thread.
+
+00:10.360 --> 00:13.295
+Until we have it, log that as unverified.
+
+00:13.390 --> 00:16.005
+Got it. I’ll start with
+the evidence request.
+
+00:16.340 --> 00:19.047
+At least 24 hours before the diagnostic,
+
+00:19.062 --> 00:22.653
+you send the Pull Script
+v1.4 email with the account,
+
+00:22.668 --> 00:26.395
+your name as reviewer,
+and a read-only evidence folder.
+
+00:26.810 --> 00:27.990
+Why read-only?
+
+00:28.356 --> 00:31.711
+It keeps files from getting
+quietly edited later.
+
+00:31.851 --> 00:34.571
+Before anything arrives, we copy in
+
+00:34.586 --> 00:36.602
+step1_intake_manifest.json
+
+00:36.617 --> 00:40.196
+to list what we expect,
+so “missing” is exact.
+
+00:40.481 --> 00:43.426
+Day of, you send a reminder asking for
+
+00:43.441 --> 00:45.996
+six categories of raw files only.
+
+00:46.194 --> 00:47.760
+No summary slides?
+
+00:47.905 --> 00:52.240
+We skip summary slides, and I reply that
+the files are going into the folder now.
+
+00:52.455 --> 00:55.830
+First, we open the native
+CRM record, not a recap.
+
+00:55.845 --> 01:00.440
+Its stage and close-date history
+show every push in the audit trail.
+
+01:00.634 --> 01:02.644
+Even if the CRM’s stale?
+
+01:02.958 --> 01:06.932
+We still keep it, because what
+CRM says today is the evidence,
+
+01:06.947 --> 01:08.283
+even when it’s stale.
+
+01:08.418 --> 01:12.683
+Category B has two files that
+disagree, so we keep both.
+
+01:12.718 --> 01:14.993
+The filename says live quote,
+
+01:15.008 --> 01:17.443
+but the document says draft,
+not submitted,
+
+01:17.458 --> 01:20.343
+at $798,400.
+
+01:20.484 --> 01:22.113
+Ignore the file name?
+
+01:22.228 --> 01:24.613
+You always believe the document.
+
+01:24.738 --> 01:29.443
+Version 7 of the workbook shows $783,900,
+
+01:29.458 --> 01:31.213
+and the total’s a live formula,
+
+01:31.228 --> 01:32.513
+not a typed number.
+
+01:32.870 --> 01:34.020
+Which one did they get?
+
+01:34.498 --> 01:37.793
+We prove that from the sent record
+in the thread, where we’re headed.
+
+01:38.658 --> 01:42.040
+Next, we check the latest redline
+returned by the buyer’s side.
+
+01:42.055 --> 01:45.760
+Tracked changes and comments have
+to be visible, or it doesn’t count.
+
+01:45.908 --> 01:47.438
+Same for the order form?
+
+01:47.670 --> 01:50.842
+No, the order form is separate,
+so it gets its own line.
+
+01:50.857 --> 01:52.435
+Two files mean two receipts.
+
+01:52.640 --> 01:56.703
+Here’s the approval thread as
+one unedited, timestamped export
+
+01:56.718 --> 01:59.465
+with approvals, holds, and buyer messages.
+
+01:59.535 --> 02:01.545
+What about that VP approval?
+
+02:01.625 --> 02:04.579
+That sits in the unverified log,
+not the receipts.
+
+02:04.594 --> 02:06.420
+Once a file backs it, it moves.
+
+02:06.515 --> 02:10.864
+Next, we pull the official price book
+and the discount rules as their own file,
+
+02:10.879 --> 02:13.460
+reading the version
+and date off the documents.
+
+02:13.820 --> 02:16.960
+What if the rules are on a wiki?
+Can I send a screenshot?
+
+02:17.463 --> 02:22.268
+A screenshot isn’t a receipt, so you need
+a dated, versioned wiki export instead.
+
+02:22.423 --> 02:26.109
+Our last category is
+the governing pricing playbooks.
+
+02:26.124 --> 02:30.438
+First, we check if they’re combined,
+separate, or per product.
+
+02:30.473 --> 02:31.768
+Kestrel’s are separate.
+
+02:32.120 --> 02:35.230
+The Sales book opened.
+Why’s the Pricing one locked?
+
+02:35.671 --> 02:39.416
+That’s the restricted Pricing book,
+and Sales never forwards it
+
+02:39.431 --> 02:43.296
+because it’s not ours to send.
+We ask the Pricing owner directly.
+
+02:43.370 --> 02:44.866
+I’ll send it directly.
+
+02:45.065 --> 02:47.185
+What if there’s no separate Pricing book?
+
+02:47.484 --> 02:50.719
+Then we file the Pricing
+Lead’s written CONFIRMED_NONE
+
+02:50.734 --> 02:54.089
+beside the governing book,
+though it never replaces one.
+
+02:54.224 --> 02:56.969
+One file is still missing,
+
+02:56.984 --> 02:59.469
+so I’m drafting the follow-up now.
+
+03:00.106 --> 03:02.826
+Now we know what came in,
+and what’s still missing.
+
+03:03.720 --> 03:06.240
+One file short? That’s pretty normal.
+
+03:07.190 --> 03:11.090
+Write down what’s missing, who you
+asked, and when you asked for it.
+
+03:12.104 --> 03:14.730
+When it comes in, log it.
+Then check again.
+
+03:15.820 --> 03:19.270
+For now, that Pricing book
+stays on the missing list.
+
+03:20.290 --> 03:22.890
+Next up, the Artifact Intake Checker.
