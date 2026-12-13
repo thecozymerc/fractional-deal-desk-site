@@ -4,6 +4,8 @@ This is the master file (Code Labeling System, Rule 1). One entry per file or fo
 If it is not on this map, it does not belong. Updated in the same change as the code — never later (Rule 3).
 Every change is also recorded in CHANGELOG.md.
 
+**2026-12-12 — Complete Step 1.** Both Runbook A hubs link to step1_complete_v14.html and the #preview jump to Step 2. The player uses kestrel-step-1-complete.mp4, .jpg and .vtt, kestrel-step-1-still.jpg, nine chapters, a transcript and a six-item checklist. All three individual films remain available.
+
 **2026-12-12 — Kestrel films.** In runbook-a-tools, step1_artifact_pull_story_v14.html plays kestrel-artifact-pull-iter12.mp4 with its .vtt captions. The restored 45-second Checker remains in the middle. The final player is step1_primary_source_gate_video_v14.html with kestrel-primary-source-gate-v14.mp4, .jpg and .vtt. Both hub pages and the v1.4 Gate guide link to the new player.
 
 **2026-12-12 — Step 1 videos.** The Artifact Pull player uses kestrel-artifact-pull-iter11.mp4 (3:26). The Intake Checker player has been restored to step1_checker_public_demo_v14.mp4 (0:45).

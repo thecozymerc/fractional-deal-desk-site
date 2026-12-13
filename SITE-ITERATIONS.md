@@ -1,5 +1,9 @@
 # ConteWorks site iterations
 
+## 2026-12-12 — Complete Step 1 and Step 2 preview
+
+Joined the existing Artifact Pull, Intake Checker and Primary Source Gate films. Matched the three Checker results to their narration in the combined edit. Added the 31-second “Who can sign?” scene, captions, chapter links and a checklist. The individual videos and gate logic are unchanged.
+
 ## 2026-12-12 — Kestrel Step 1 trilogy
 
 Restored the original Artifact Pull opening and replaced the 16 off-camera male lines. Added the 1:45 Primary Source Gate film, chapters, transcript and captions. The 45-second Intake Checker and all intake rules are unchanged.
