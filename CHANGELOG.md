@@ -1,3 +1,11 @@
+## 2026-12-15 — Deal Desk Test-Drive offer page built (branch only, NOT deployed)
+
+- New top-level page /test-drive/ (P04): the $99 one-time Deal Desk Test-Drive, Offer #5 from Carbon's Automated Deal Desk plan (Dec 12, 2026). Owner ruling Dec 15, 2026: Option B — build this offer first. Copy is Carbon's definition: the buyer pastes ONE contract (plus name, company, deal size, and pricing/redlines/both) and gets back a full Deal Card — Deal Summary, Pricing (margin, discount, true cost), Redlines (before/after), Risk Score 0–100 with the top 3 risks, and Next Steps. Price shown plainly at $99 one-time, no discounts.
+- Checkout is NOT wired: the Stripe connector sign-in has lapsed, so no live payment link exists. The buy button is held in a comment on the page (the site's held-CTA pattern) and the page states plainly that checkout opens at launch and nothing is charged from the page today.
+- Fulfillment is not part of this change: the intake endpoint (T-15, /api/deals/intake) and the Deal Card pipeline are later build steps in Carbon's plan.
+- Files: test-drive/P04-test-drive.html + test-drive/index.html (byte copy) + test-drive/LABEL.md. CODE-MAP bumped to v87 in the same change. Sitemap and search index regenerated with scripts/build_site_index.py.
+- Branch claude/test-drive-offer-2026-12-15 only. No merge, no deploy — both wait on Lucky's ruling.
+
 ## 2026-12-12 — Complete Step 1 and Step 2 preview
 
 Joined the existing Artifact Pull, Intake Checker and Primary Source Gate films. Matched the three Checker results to their narration in the combined edit. Added the 31-second “Who can sign?” scene, captions, chapter links and a checklist. The individual videos and gate logic are unchanged.

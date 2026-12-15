@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     LABEL — P04 — Deal Desk Test-Drive (address: /test-drive/)
+     What this file is: the product purchase page for the $99 Deal
+     Desk Test-Drive — Offer #5 in Carbon's Automated Deal Desk plan
+     (Dec 12, 2026, carbon-answer-1-plan.md, Section 5). The offer,
+     the intake, and the Deal Card contents are Carbon's definitions
+     (plan Section 4, Steps 1 and 4); the price is $99 one-time,
+     shown plainly, no discounts (one-price rule). Owner ruling
+     Dec 15, 2026: Option B — build this offer first.
+     Checkout: the Stripe payment link is NOT wired yet — the Stripe
+     connector sign-in has lapsed, so no live payment link exists.
+     The buy button markup is held in a comment below, in the same
+     held-CTA pattern as /services/, and the page says plainly that
+     checkout opens at launch. Nothing is charged from this page.
+     Fulfillment: the intake endpoint (T-15, /api/deals/intake) is a
+     later build step in Carbon's plan and is not part of this page.
+     Rule: any change to this file is recorded in ../CHANGELOG.md,
+     and the CODE-MAP entry is updated in the same change (Rule 3).
+     ========================================================================== -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../favicon.svg" />
+<title>Deal Desk Test-Drive — $99 · Fractional Deal Desk &amp; Contract Management</title>
+  <link rel="canonical" href="https://fractional-deal-desk-site.pages.dev/test-drive/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deal Desk Test-Drive — $99 · Fractional Deal Desk &amp; Contract Management">
+  <meta property="og:description" content="Paste one contract into the Automated Deal Desk and get back a full Deal Card — pricing, redlines, and a 0–100 risk score — for $99, one time.">
+  <meta property="og:url" content="https://fractional-deal-desk-site.pages.dev/test-drive/">
+  <meta property="og:image" content="https://fractional-deal-desk-site.pages.dev/assets/business-photo.jpg">
+<meta name="description" content="Paste one contract into the Automated Deal Desk and get back a full Deal Card — pricing, redlines, and a 0–100 risk score — for $99, one time.">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <span class="brand">Fractional Deal Desk &amp; Contract Management</span>
+    <nav>
+      <a href="../">Home</a>
+      <a href="../services/">Services &amp; Pricing</a>
+      <a href="../tools/">Proof of Work</a>
+      <a href="../search/">Search</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">The Automated Deal Desk — Test-Drive</p>
+      <h1>Deal Desk Test-Drive</h1>
+      <div class="reading">
+        <p class="price-line">$99 — one contract, one Deal Card. One-time. No discounts.</p>
+        <p>Paste one contract into the Automated Deal Desk and get back a full Deal Card: the pricing read, the redlines, and a risk score. You do not have to trust anyone’s expertise first — test the product on your own paper for $99 and see if it works.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What you send</h2>
+      <div class="reading">
+        <p>One contract, and four short answers:</p>
+      </div>
+        <ul>
+          <li>The contract — paste the text, or upload the PDF.</li>
+          <li>Your name and company.</li>
+          <li>The deal size.</li>
+          <li>What you want back: pricing, redlines, or both.</li>
+        </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What you get: the Deal Card</h2>
+      <div class="reading">
+        <p>Every Test-Drive returns one Deal Card with five parts:</p>
+      </div>
+        <ul>
+          <li><strong>Deal Summary</strong> — the parties, the size, the term.</li>
+          <li><strong>Pricing</strong> — margin, discount, and true cost.</li>
+          <li><strong>Redlines</strong> — the exact clauses to change, with before and after.</li>
+          <li><strong>Risk Score</strong> — 0 to 100, with the top 3 risks highlighted.</li>
+          <li><strong>Next Steps</strong> — what to do next.</li>
+        </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Why the numbers hold up</h2>
+      <div class="reading">
+        <p>The pricing math runs on deterministic engines, not a language model — the math cannot hallucinate a number. The read of the contract follows one hard rule: if a term is not in the text, the Deal Card says MISSING. It never invents a term.</p>
+        <p>Redlines come back as a draft. A human approves the draft before anything is sent anywhere. That approval gate is not a limitation — it is why the Deal Desk is safe to put in front of a legal team.</p>
+        <p>Commercial deal operations triage — not legal advice. Human sign-off is required before any external send.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>See the machinery first</h2>
+      <div class="reading">
+        <p>Two of the engines behind the Deal Desk are already live and free to run: <a href="../tools/deal-check/">the Deal Check</a> and <a href="../tools/contract-analyzer/">the Contract Analyzer</a>. Run your paper through them now — the Test-Drive is the full Deal Card built on the same machinery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Price, and what comes after</h2>
+      <div class="reading">
+        <p class="price-line">$99, one time. One price. No discounts. No bargaining.</p>
+        <p>The Test-Drive is the entry point to the Automated Deal Desk subscription at $299/month — the desk that keeps every deal, every redline, and every approval on record. Judge the subscription from a real result on your own contract first.</p>
+        <p><!-- CTA HELD 2026-12-15 (checkout not wired): the Stripe connector sign-in has lapsed, so no live $99 payment link exists yet. Wire the Stripe payment link here the moment the connector is reconnected and the link is created. Held markup: <a class="btn btn-primary" href="STRIPE_PAYMENT_LINK">Buy the Test-Drive — $99</a> -->Checkout opens at launch: the $99 buy button lands here, wired to Stripe. Nothing is charged from this page today.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Fractional Deal Desk, Contract Management &amp; Quote-to-Cash Builds.</p>
+    <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeV6SY1DGW7XbkmDcwWAbvtW3XK-EGxbCaYQJqc-8K7kxGr7w/viewform?usp=publish-editor">Send a written inquiry</a></p>
+    <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSedKetXalbE5LY6F-_OxLPrs-LuPz5g7Vj1gmCnJSQ2uymawg/viewform">Something broken? Tell me</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

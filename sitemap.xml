@@ -4,11 +4,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fractional-deal-desk-site.pages.dev/about/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://fractional-deal-desk-site.pages.dev/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://fractional-deal-desk-site.pages.dev/runbook-a-tools/</loc>
@@ -60,7 +60,10 @@
   </url>
   <url>
     <loc>https://fractional-deal-desk-site.pages.dev/services/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://fractional-deal-desk-site.pages.dev/test-drive/</loc>
   </url>
   <url>
     <loc>https://fractional-deal-desk-site.pages.dev/tools/bundling-sandbox/</loc>
