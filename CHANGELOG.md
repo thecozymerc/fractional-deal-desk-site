@@ -18,6 +18,12 @@ Iteration 10 replaces the processed male lines in Step 1. The existing watch lin
 
 Published Kestrel Artifact Pull iteration 09 with synchronized captions, transcript, chapter jumps and copyable request text. Updated the Step 1 hub mirrors, v1.4 request wording, search listing and sitemap. No changes to intake decisions or checker logic.
 
+## 2026-12-08 — Public Step 1 Checker video: narrated MP4 (PR #43, merged + deployed)
+
+- PUB-02 (runbook-a-tools/step1_checker_public_demo_v14.mp4): the silent Artifact Intake Checker demo was replaced at its existing URL with the exact narrated MP4 the owner supplied and approved. PUB-01/Deal is unchanged. The prior silent version is retained in Git history and its verified Drive backup; rollback is reverting this single-asset change.
+- Verified before merge: owner file SHA-256 e7b35456f309d06665c08a77ad2c6136f89bdfb6187a2093ab09f26cc12339d6; H.264/AAC decode passes; decoded video frame hash and 44.833s visual runtime match the silent original; 31 Python tests, 22 gate scenarios, and site-index verification pass. Owner export used as-is, without re-timing.
+- Merged to main as 0dacf13c64fa8ec8fdc82903e08bf88d8301b74c (Dec 8, 2026, 8:30 PM PT) and deployed to both hosts per the board record. This entry was owed since Dec 8 and was added Dec 18, 2026 on branch claude/changelog-pr43-2026-12-18 to close the gap.
+
 ## 2026-12-04 — Site search + findability (PR #37, merged + deployed)
 
 - The site is now searchable: a /search/ page (search/index.html) with a native GET form, category pills, weighted results with snippets and capability chips, and a statically rendered directory of all 38 indexed pages that works with JavaScript off. Search nav links on all 28 core/tools pages; native search forms on /tools/ and the 404 page; a Runbook A card on /tools/.
